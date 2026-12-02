@@ -13,6 +13,8 @@ window.SITE = {
   sousTitre: "Découvrez les parcours, méthodes et convictions des talents qui font bouger le digital commerce.",
   projetCourt: "Des conversations sans filtre sur leur parcours, leurs réussites, leurs échecs, leurs inspirations et leur vision du e-commerce de demain.",
   promoActuelle: "2026",
+  // Prochains portraits (prénoms seulement) : tuiles « Portrait à venir » sur l'accueil
+  prochainsPortraits: ["Baptiste", "Chaza", "Laurine"],
 
   // Adresse publique du site (sans / final) : canoniques, sitemap, aperçus LinkedIn, JSON-LD.
   url: "https://ecrommerce-nextgen.fr",
@@ -32,10 +34,10 @@ window.SITE = {
     action: "https://buttondown.com/api/emails/embed-subscribe/RobinCRO",
     referral: "https://buttondown.com/refer/RobinCRO",
     surtitre: "Newsletter",
-    titre: "Ne ratez aucun Talent",
-    texte: "Les nouveaux portraits de la Next Gen, directement dans votre boîte mail. Pas de spam, désinscription en un clic.",
-    bouton: "Je m'abonne",
-    merci: "C'est noté, bienvenue dans la Next Gen ! Pensez à vérifier votre boîte mail (et vos spams) pour confirmer votre inscription."
+    titre: "La newsletter arrive bientôt",
+    texte: "Les nouveaux portraits et les offres, dans ta boîte mail. Laisse ton adresse pour être prévenu(e) du lancement.",
+    bouton: "Me prévenir",
+    merci: "C'est noté, bienvenue dans la Next Gen ! Vérifie ta boîte mail (et tes spams) pour confirmer ton adresse."
   },
 
   liens: {
@@ -53,7 +55,7 @@ window.SITE = {
   seuilPageOutil: 2,
 
   footer: {
-    gauche: "#eCROmmerce NextGen — une série de Robin Aubry, CRO · UX · E-commerce @ Air360",
+    gauche: "© eCROmmerce NextGen · une série indépendante de Robin Aubry · Les outils et recommandations sont choisis librement par les talents.",
     droite: "#Stay Tuned · prochain portrait à venir…"
   },
 

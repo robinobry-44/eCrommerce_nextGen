@@ -22,13 +22,13 @@ window.EN = {
     sousTitre: "Discover the career paths, methods and convictions of the talents shaping digital commerce.",
     projetCourt: "Unfiltered conversations about their journey, their wins, their failures, their inspirations and their vision of tomorrow's e-commerce.",
     newsletter: {
-      titre: "Never miss a Talent",
-      texte: "New Next Gen portraits, straight to your inbox. No spam, unsubscribe in one click.",
-      bouton: "Subscribe",
+      titre: "The newsletter is coming soon",
+      texte: "New portraits and job offers in your inbox. Leave your email to be told when it launches.",
+      bouton: "Notify me",
       merci: "You're in, welcome to the Next Gen! Check your inbox (and your spam folder) to confirm your subscription."
     },
     footer: {
-      gauche: "#eCROmmerce NextGen — a series by Robin Aubry, CRO · UX · E-commerce @ Air360",
+      gauche: "© eCROmmerce NextGen · an independent series by Robin Aubry · Tools and recommendations are freely chosen by the talents.",
       droite: "#Stay Tuned · next portrait coming soon…"
     },
     apropos: {

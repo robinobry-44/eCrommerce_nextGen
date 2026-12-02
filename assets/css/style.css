@@ -777,3 +777,15 @@ html{overflow-x:clip}
 .st3-art{align-items:center}
 .st3-art .croc{height:100%;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 @media (max-width:900px){.nav{flex-wrap:wrap;overflow:visible;gap:4px 8px}.nav a.nav-cta{margin-left:0}}
+
+/* petits éclats rose (décor) */
+.spark{width:54px;height:46px;color:var(--pink);flex:none;display:block;overflow:visible}
+.hero3-txt,.page-head{--sx:0}
+.hero3-txt{position:relative}
+.sp-hero{position:absolute;right:-6px;top:-44px;width:62px;height:54px}
+.page-head .sp-hero{position:absolute;left:min(calc(var(--bleed) + 430px),46vw);top:70px;right:auto;width:62px;height:54px;z-index:4}
+.sp-ib{width:48px;height:42px;margin:0 0 -2px}
+.sp-st{width:48px;height:42px;margin:0 0 -4px}
+.steps3 .h2s{margin-top:0}
+.offer-teaser .offer-more-l{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+@media (max-width:900px){.sp-hero,.page-head .sp-hero{right:8px;left:auto;top:-30px;width:46px;height:40px}.page-head .sp-hero{top:16px}}

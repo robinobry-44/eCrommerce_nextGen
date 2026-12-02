@@ -629,12 +629,25 @@ function buildSite(SITE, RAW, opts) {
       ].filter(Boolean) }],
     main: L => {
       const secs = [MENTORS.length && ['people', 'People to Follow', MENTORS.length], TOOLS.length && ['toolbox', 'Toolbox', TOOLS.length], RESS.length && ['rwl', 'Read · Watch · Listen', RESS.length]].filter(Boolean);
+      const IDEAS = [];
+      ALL.forEach(p => {
+        if (p.methode) IDEAS.push({ kind: tr('Méthode', 'Method'), titre: p.methode.titre || '', texte: p.methode.intro || list(p.methode.etapes).map(e => e.titre).filter(Boolean).slice(0, 4).join(' → '), p });
+        if (p.aRetenir) list(p.aRetenir.points).slice(0, 2).forEach(x => IDEAS.push({ kind: tr('Idée', 'Idea'), titre: x.titre, texte: x.texte || '', p }));
+      });
+      if (IDEAS.length) secs.push(['ideas', tr('Méthodes & idées', 'Methods & ideas'), IDEAS.length]);
+      const recent = [].concat(
+        RESS.map(r => ({ d: r.by[0].p, kind: TYPES_FR[r.type] ? tr({ book: 'Livre', podcast: 'Podcast', newsletter: 'Newsletter', video: 'Vidéo', website: 'Site', media: 'Média' }[r.type], TYPES[r.type]) : '', titre: r.titre, sub: r.auteur, href: '#r-' + r.slug, vis: r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="56" height="76" loading="lazy">` : `<span class="rc-t">${esc(initials(r.titre))}</span>`, cls: 'bk' })),
+        MENTORS.map(m => ({ d: m.by[0].p, kind: tr('Personne à suivre', 'Person to follow'), titre: m.nom, sub: [m.expertise, m.organisation].filter(Boolean).join(', '), href: '#p-' + m.slug, vis: m.photo ? `<img src="${esc(L.a(m.photo))}" alt="${esc(m.nom)}" width="68" height="68" loading="lazy">` : `<span class="rc-t">${esc(initials(m.nom))}</span>`, cls: 'pe' })),
+        TOOLS.map(t => ({ d: t.by[0].p, kind: tr('Outil', 'Tool'), titre: t.name, sub: t.count > 1 ? tr('Mentionné par ' + t.count + ' talents', 'Mentioned by ' + t.count + ' talents') : '', href: '#t-' + t.slug, vis: `<span class="rc-t">${esc(initials(t.name))}</span>`, cls: 'to' }))
+      ).sort((a, b) => String(b.d.maj || b.d.date || '').localeCompare(String(a.d.maj || a.d.date || ''))).slice(0, 5);
       const kinds = [].concat(MENTORS.length ? [tr('personnes à suivre', 'people to follow')] : [], TOOLS.length ? [tr('outils', 'tools')] : [], Object.keys(TYPES).filter(t => RESS.some(r => r.type === t)).map(t => TYPES_FR[t]));
       let h = `<section class="page-head insp-head"><p class="eyebrow pinkd">${tr("Le carnet d'inspirations de la Promo", "The class's inspiration notebook")}</p>${SPARK(-8, 'sp-hero')}<h1 class="h1">${tr('Inspirations de la Next Gen', 'Next Gen Inspirations')}</h1>` +
         `<p class="insp-acc">${tr("Ceux qu'ils suivent. Les outils qu'ils utilisent. Les contenus qui nourrissent leur pratique.", 'Who they follow. The tools they use. The content that feeds their practice.')}</p>` +
         `<p class="lead">${ENG ? `Discover the CRO and e-commerce experts, tools and resources cited by the ${plural(N, 'professional', 'professionals')} interviewed on ${esc(BRAND)}${kinds.length ? ': ' + kinds.join(', ') : ''}.` : `Découvrez les experts, outils et ressources CRO et e-commerce cités par les ${plural(N, 'professionnel interviewé', 'professionnels interviewés')} sur ${esc(BRAND)}${kinds.length ? ' : ' + kinds.join(', ') : ''}.`}</p>` +
         `<span class="fchips" aria-hidden="true"><b>${tr('Livres', 'Books')}</b><b>Podcasts</b><b>${tr('Outils', 'Tools')}</b></span></section>` +
-        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span><strong>${s[1]}</strong><small>${s[2]} ${i === 0 ? (s[2] > 1 ? tr('personnes', 'people') : tr('personne', 'person')) : i === 1 ? (s[2] > 1 ? tr('outils', 'tools') : tr('outil', 'tool')) : (s[2] > 1 ? tr('ressources', 'resources') : tr('ressource', 'resource'))}</small></a>`).join('')}</nav>` : '');
+        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span><strong>${s[1]}</strong><small>${s[2]} ${s[0] === 'people' ? (s[2] > 1 ? tr('personnes', 'people') : tr('personne', 'person')) : s[0] === 'toolbox' ? (s[2] > 1 ? tr('outils', 'tools') : tr('outil', 'tool')) : s[0] === 'ideas' ? (s[2] > 1 ? tr('idées', 'ideas') : tr('idée', 'idea')) : (s[2] > 1 ? tr('ressources', 'resources') : tr('ressource', 'resource'))}</small></a>`).join('')}</nav>` : '');
+      if (recent.length) h += `<section class="latest" aria-labelledby="lt-h"><h2 class="h2s" id="lt-h">${tr('Les dernières recommandations', 'Latest recommendations')}</h2><ul class="lt-list">${recent.map(x => `<li class="lt-i ${x.cls}"><span class="lt-v">${x.vis}</span><div class="lt-t"><h3>${esc(x.titre)}</h3><p>${esc(x.kind)}${x.sub ? ' · ' + esc(x.sub) : ''}</p><a class="link-arrow" href="${x.href}">${tr('Découvrir', 'Discover')} →</a></div>` +
+        `<a class="lt-by" href="${L(x.d.path)}">${x.d.photo ? `<img src="${esc(L.a(x.d.photo))}" alt="" width="44" height="44" loading="lazy">` : ''}<span>${tr('Recommandé par', 'Recommended by')} <b>${esc(x.d.nom)}</b><small>${esc(x.d.poste)} · ${esc(x.d.entreprise)}</small></span></a></li>`).join('')}</ul></section>`;
       let k = 0;
       if (MENTORS.length) {
         k++;
@@ -656,6 +669,11 @@ function buildSite(SITE, RAW, opts) {
           RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
             `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
             r.by.map(x => `${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a>`).join('') + '</article>').join('') + '</div></section>';
+      }
+      if (IDEAS.length) {
+        k++;
+        h += `<section class="ideas" id="ideas" aria-labelledby="ideas-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="ideas-h">${tr('Méthodes & idées', 'Methods & ideas')}</h2><p class="note">${tr("Les méthodes et les idées à retenir des interviews NextGen, synthétisées par la rédaction à partir des réponses des talents.", 'The methods and key ideas from NextGen interviews, summarised by the editorial team from the talents’ answers.')}</p></div><div class="ideas-grid">` +
+          IDEAS.map(x => `<article class="idea"><p class="rtype">${esc(x.kind)}</p><h3>${esc(x.titre)}</h3>${x.texte ? `<p>${esc(x.texte)}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${tr('Par', 'By')} ${esc(x.p.nom)} →</a></article>`).join('') + '</div></section>';
       }
       h += `<p class="insp-end">${tr('Chaque nouvelle interview enrichit ce carnet.', 'Every new interview adds to this notebook.')} <a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`;
       return h;

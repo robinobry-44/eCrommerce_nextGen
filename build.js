@@ -633,7 +633,8 @@ function buildSite(SITE, RAW, opts) {
       let h = `<section class="page-head insp-head"><p class="eyebrow pinkd">${tr("Le carnet d'inspirations de la Promo", "The class's inspiration notebook")}</p>${SPARK(-8, 'sp-hero')}<h1 class="h1">${tr('Inspirations de la Next Gen', 'Next Gen Inspirations')}</h1>` +
         `<p class="insp-acc">${tr("Ceux qu'ils suivent. Les outils qu'ils utilisent. Les contenus qui nourrissent leur pratique.", 'Who they follow. The tools they use. The content that feeds their practice.')}</p>` +
         `<p class="lead">${ENG ? `Discover the CRO and e-commerce experts, tools and resources cited by the ${plural(N, 'professional', 'professionals')} interviewed on ${esc(BRAND)}${kinds.length ? ': ' + kinds.join(', ') : ''}.` : `Découvrez les experts, outils et ressources CRO et e-commerce cités par les ${plural(N, 'professionnel interviewé', 'professionnels interviewés')} sur ${esc(BRAND)}${kinds.length ? ' : ' + kinds.join(', ') : ''}.`}</p>` +
-        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span>${s[1]}<small>${s[2]}</small></a>`).join('')}</nav>` : '') + '</section>';
+        `<span class="fchips" aria-hidden="true"><b>${tr('Livres', 'Books')}</b><b>Podcasts</b><b>${tr('Outils', 'Tools')}</b></span></section>` +
+        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span><strong>${s[1]}</strong><small>${s[2]} ${i === 0 ? (s[2] > 1 ? tr('personnes', 'people') : tr('personne', 'person')) : i === 1 ? (s[2] > 1 ? tr('outils', 'tools') : tr('outil', 'tool')) : (s[2] > 1 ? tr('ressources', 'resources') : tr('ressource', 'resource'))}</small></a>`).join('')}</nav>` : '');
       let k = 0;
       if (MENTORS.length) {
         k++;

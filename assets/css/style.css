@@ -1,5 +1,5 @@
 /* #eCROmmerce NextGen — direction éditoriale (People / magazine) sur le design system rose */
-:root{--bg:#FFF7FA;--ink:#2A1E26;--pink:#E3437E;--pink-d:#C72C68;--soft:#FFE3EE;--line:#F4D6E2;--muted:#8A6A7A;--muted2:#6A5260;--text2:#4A3A44;--rosy:#FF8DB8;--ini:#F0B9CF;--mono:'JetBrains Mono',monospace;--round:'Nunito',sans-serif;--sans:'Bricolage Grotesque',sans-serif;--pad:clamp(20px,4vw,40px)}
+:root{--bg:#FFF3F7;--ink:#242326;--pink:#E877A5;--pink-d:#B93C73;--soft:#FBDDE9;--line:#F1D8E1;--muted:#7E6A75;--muted2:#6E5D68;--text2:#3F383D;--serif:'Fraunces',Georgia,serif;--grad:linear-gradient(135deg,#FFE8F0,#F9C8DB);--btn:linear-gradient(135deg,#F79BBF,#E8709F);--glow:0 14px 34px rgba(224,100,150,.20);--rosy:#FF8DB8;--ini:#F0B9CF;--mono:'JetBrains Mono',monospace;--round:'Nunito',sans-serif;--sans:'Bricolage Grotesque',sans-serif;--pad:clamp(20px,4vw,40px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5}
@@ -555,3 +555,88 @@ a.chip:hover{background:var(--pink);color:#fff}
 
 .offer-list{margin:0;padding-left:1.2em;list-style:disc;display:flex;flex-direction:column;gap:10px;font-size:clamp(17px,1.4vw,19px);line-height:1.6}
 .offer-list li::marker{color:var(--pink-d)}
+
+
+/* ==========================================================================
+   Refonte « rose soyeux » : calque de style (le HTML, les titres, les liens et
+   les données structurées restent inchangés ; seuls l'habillage et le décor changent)
+   ========================================================================== */
+body{background:linear-gradient(180deg,#FFF3F7 0%,#FCEFF3 100%);min-height:100vh;color:var(--text2)}
+h1,h2,h3{color:var(--ink)}
+.hdr{background:rgba(255,243,247,.82);border-bottom:1px solid rgba(241,216,225,.8)}
+.brand-name{color:var(--pink-d)}
+.nav a{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--ink)}
+.nav a:hover{background:rgba(247,155,191,.22)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.nav-cta,.btn{background:var(--btn);color:var(--ink);box-shadow:0 8px 20px rgba(224,100,150,.28)}
+.nav a.nav-cta:hover,.btn:hover{background:linear-gradient(135deg,#F48BB4,#E25F93);color:var(--ink)}
+.btn.white{background:#fff;color:var(--ink);box-shadow:none}.btn.white:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:none}.btn.dark:hover{background:var(--pink-d);color:#fff}
+.nav a.nav-cta[aria-current]{background:var(--ink);color:#fff}
+.nav a.lang{border-color:rgba(36,35,38,.55)}
+.link-arrow{color:var(--pink-d)}
+.pink{color:var(--pink-d)}
+.eyebrow{letter-spacing:.1em}
+.display,.h1,.h2,.feat-name,.ph-name,.join-h,.nl-h{font-weight:800;letter-spacing:-.045em}
+blockquote p,.feat-q p,.ph-q p,.pc-q{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.feat-q p,.ph-q p{font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+
+/* hero d'accueil : texte à gauche, mascotte sur un halo rose à droite */
+.hero{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(36px,5vw,72px) 0 clamp(36px,4vw,56px)}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.hero-glow{position:absolute;inset:6% 2% 4% 8%;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;background:var(--grad);box-shadow:var(--glow)}
+.croc{position:relative;display:block;height:auto;max-width:100%;filter:drop-shadow(0 18px 24px rgba(185,60,115,.22))}
+.hero-croc{width:min(100%,520px);z-index:1}
+.join{background:var(--grad);color:var(--ink);box-shadow:var(--glow);border-radius:40px}
+.join p{color:var(--text2)}
+.join .eyebrow{color:var(--pink-d)}
+.join-croc{width:clamp(180px,24vw,320px);justify-self:end;margin:-24px 0 -clamp(28px,5vw,64px)}
+.join .mascot{display:none}
+
+/* cartes : dégradé rose, ombre douce, coins arrondis */
+.portrait{background:var(--grad);border-radius:26px;box-shadow:var(--glow)}
+.portrait.sm{border-radius:18px;box-shadow:none}
+.portrait .ini{color:#fff;opacity:.85}
+.pc-num,.fp-k,.tb-cat,.job-why span,.offer-facts dt{color:var(--pink-d)}
+.pc:hover .pc-name{color:var(--pink-d)}
+.xps li,.chip{background:#fff;color:var(--pink-d)}
+.side,.tlist,.tb-list,.ins-list{border-top-color:var(--line)}
+.career,.steps li,.fmt li,.fp-i,.job,.offer-aside,.offer-more-l a,.hot{background:rgba(255,255,255,.74);border-color:var(--line)}
+.career,.steps li,.fmt li{box-shadow:0 8px 24px rgba(224,100,150,.10)}
+.job{border-radius:28px;box-shadow:0 8px 24px rgba(224,100,150,.10)}
+.job:hover{border-color:var(--pink);box-shadow:var(--glow)}
+.job-badge{background:var(--btn);color:var(--ink)}
+.job.c-alternance .job-badge{background:var(--ink);color:#fff}
+.job-co{color:var(--pink-d)}
+.job-why{background:rgba(255,243,247,.9)}
+.filter{background:rgba(255,255,255,.8);border-color:var(--line);font-family:var(--sans);font-weight:600}
+.filter.on{background:var(--btn);border-color:transparent;color:var(--ink)}
+.search{border-color:var(--line);background:rgba(255,255,255,.9)}
+.searchbar{background:rgba(255,243,247,.92)}
+.li-cta{background:var(--grad)}
+.xxl,.mind{background:var(--grad);color:var(--ink)}
+.mind .eyebrow{color:var(--pink-d)}.mind-q p{color:var(--pink-d)}.mind-a{color:var(--text2)}
+.wall,.itb{background:var(--ink)}
+.hot-a>div.yes{background:var(--btn);color:var(--ink)}
+.r-n,.career li:last-child strong{color:var(--pink-d)}
+
+/* newsletter */
+.nl{background:var(--grad);color:var(--ink);box-shadow:var(--glow)}
+.nl .eyebrow{color:var(--pink-d)}
+.nl-txt p:not(.eyebrow){color:var(--text2)}
+.nl-field{background:#fff;box-shadow:0 6px 18px rgba(224,100,150,.16)}
+.nl-note a{color:var(--pink-d)}.nl-note a:hover{color:var(--ink)}
+
+/* pied de page */
+.ftr{border-top:1px solid var(--line);background:rgba(255,255,255,.45)}
+.ftr-nav a{font-weight:600}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:240px;order:2}
+  .hero-croc{width:min(86%,420px)}
+}
+@media (max-width:640px){
+  .hero-mascot{display:none}
+  .join-croc{justify-self:center;width:200px;margin:8px 0 -24px}
+}

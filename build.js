@@ -302,6 +302,9 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- fragments ---------- */
   const MASCOT_ALT = tr('Mascotte ' + NAME + ', un petit crocodile rose', NAME + ' mascot, a little pink crocodile');
   const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascotte.png')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 246 / 349)}" loading="lazy" decoding="async">`;
+  // Mascotte HD (WebP, fond transparent) : poses « wave », « laptop », « thumb »
+  const MASC_HD = { wave: [720, 376], laptop: [720, 558], thumb: [720, 569] };
+  const mascotHD = (L, pose, cls, o) => { o = o || {}; const d = MASC_HD[pose]; return `<img class="${cls || 'croc'}" src="${L.a('images/mascotte-' + pose + '.webp')}" alt="${esc(MASCOT_ALT)}" width="${d[0]}" height="${d[1]}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`; };
   function portrait(p, L, o) {
     o = o || {};
     let img = '';
@@ -397,7 +400,7 @@ function buildSite(SITE, RAW, opts) {
       (has(SITE.umami) ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umami)}"${BASE ? ` data-domains="${esc(BASE.replace(/^https?:\/\//, ''))}"` : ''}></script>\n` : '') +
       (o.preload ? `<link rel="preload" as="image" href="${esc(L.a(o.preload))}" fetchpriority="high">\n` : '') +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Fraunces:ital,wght@1,500;1,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">\n' +
       `<link rel="stylesheet" href="${L.a('assets/css/style.css')}${VER}">\n<script>document.documentElement.classList.add('js')</script>\n` +
       (graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : '') +
       '</head>\n<body>\n<a class="skip" href="#main">' + tr('Aller au contenu', 'Skip to content') + '</a>\n<div class="wrap">\n' +
@@ -416,9 +419,9 @@ function buildSite(SITE, RAW, opts) {
   const proposeBtn = (L, cls) => EMAIL ? `<a class="btn ${cls}" href="${L('proposer-un-talent/')}" data-umami-event="proposer-talent">${tr('Proposer un talent →', 'Suggest a talent →')}</a>` : PROPOSER ? `<a class="btn ${cls}" href="${esc(PROPOSER)}" target="_blank" rel="noopener" data-umami-event="proposer-talent">${tr('Proposer un talent →', 'Suggest a talent →')}</a>` : '';
   const joinBlock = (L, title) => !COMMU ? `<section class="join" aria-labelledby="join-h"><div class="join-txt"><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h2 class="join-h" id="join-h">${title || tr('Qui sera la prochaine Next Gen ?', 'Who will be the next Next Gen?')}</h2>` +
     `<p>${tr("Vous connaissez une future pépite du CRO ou de l'e-commerce ? Envoyez son profil LinkedIn : la prochaine Next Gen est peut-être déjà dans votre réseau.", 'Know a rising star in CRO or e-commerce? Send us their LinkedIn profile: the next Next Gen may already be in your network.')}</p>` +
-    `<div class="ctas">${proposeBtn(L, 'dark')}</div></div>${mascot(L, 260)}</section>` : `<section class="join" aria-labelledby="join-h"><div class="join-txt"><p class="eyebrow">${tr('Communauté', 'Community')}</p><h2 class="join-h" id="join-h">${title || 'Join the Next Gen'}</h2>` +
+    `<div class="ctas">${proposeBtn(L, 'dark')}</div></div>${mascotHD(L, 'thumb', 'croc join-croc')}</section>` : `<section class="join" aria-labelledby="join-h"><div class="join-txt"><p class="eyebrow">${tr('Communauté', 'Community')}</p><h2 class="join-h" id="join-h">${title || 'Join the Next Gen'}</h2>` +
     `<p>${tr("Vous connaissez une future pépite du CRO ou de l'e-commerce ? Proposez-la. Vous voulez échanger avec les Talents et les passionnés de CRO ? Rejoignez la communauté.", 'Know a rising star in CRO or e-commerce? Suggest them. Want to connect with the Talents and fellow CRO enthusiasts? Join the community.')}</p>` +
-    `<div class="ctas">${proposeBtn(L, 'dark')}<a class="btn white" href="${L('communaute/')}">${tr('Rejoindre la communauté', 'Join the community')}</a></div></div>${mascot(L, 260)}</section>`;
+    `<div class="ctas">${proposeBtn(L, 'dark')}<a class="btn white" href="${L('communaute/')}">${tr('Rejoindre la communauté', 'Join the community')}</a></div></div>${mascotHD(L, 'thumb', 'croc join-croc')}</section>`;
 
   /* ---------- ACCUEIL ---------- */
   page({
@@ -432,7 +435,7 @@ function buildSite(SITE, RAW, opts) {
       const f = FEATURED[0], side = FEATURED.slice(1, 4);
       let h = `<section class="hero"><div class="hero-txt"><p class="eyebrow pinkd">${PROMO}${esc(SITE.promoActuelle || '')} · ${tr('une série de', 'a series by')} ${esc(AUTHOR.nom || '')}</p>` +
         `<h1 class="display">${esc(SITE.baseline || '').replace(/CRO/, '<span class="pink">CRO</span>')}</h1><p class="hero-sub">${esc(SITE.sousTitre || '')}</p>` +
-        `<div class="ctas"><a class="btn" href="${L('talents/')}">${tr('Découvrir les Talents →', 'Discover the Talents →')}</a><a class="link-arrow" href="${L('a-propos/')}">${tr('À propos du projet', 'About the project')}</a></div></div>${mascot(L, 220, 'mascot hero-mascot')}</section>`;
+        `<div class="ctas"><a class="btn" href="${L('talents/')}">${tr('Découvrir les Talents →', 'Discover the Talents →')}</a><a class="link-arrow" href="${L('a-propos/')}">${tr('À propos du projet', 'About the project')}</a></div></div><div class="hero-art" aria-hidden="false"><span class="hero-glow" aria-hidden="true"></span>${mascotHD(L, 'laptop', 'croc hero-croc', { eager: true })}</div></section>`;
       if (f) {
         h += `<section class="feat" aria-labelledby="feat-h"><h2 class="eyebrow rule" id="feat-h">Featured Talents</h2><div class="feat-grid">` +
           `<a class="feat-photo" href="${L(f.path)}" tabindex="-1" aria-hidden="true">${portrait(f, L, { eager: true, cls: 'xl', sizes: '(max-width: 900px) 100vw, 55vw' })}<span class="num-badge">NEXTGEN #${f.num}</span></a>` +

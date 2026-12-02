@@ -567,20 +567,20 @@ function buildSite(SITE, RAW, opts) {
         // Toolbox
         if (p.outils.length) {
           n++;
-          h += `<section class="tb" aria-labelledby="tb-h"><div class="sec-l"><p class="eyebrow pinkd">${pad(n)} — Toolbox</p><h2 class="sec-h" id="tb-h">${tr(`Quels outils ${esc(P)} utilise au quotidien`, `The tools ${esc(P)} uses every day`)}</h2><p class="note">${tr(`${p.outils.length} outils, et l'usage qu'en fait ${esc(P)} selon l'interview.`, `${plural(p.outils.length, 'tool', 'tools')}, and how ${esc(P)} uses ${p.outils.length > 1 ? 'them' : 'it'}, according to the interview.`)} <a href="${L('inspirations/')}#toolbox">${tr('Toute la toolbox de la Promo →', 'The whole class toolbox →')}</a></p></div><div class="tb-list">` +
+          h += `<section class="tb" aria-labelledby="tb-h"><div class="sec-l"><p class="eyebrow pinkd">${pad(n)} — Toolbox</p><h2 class="sec-h" id="tb-h">${tr(`Quels outils ${esc(P)} utilise au quotidien`, `The tools ${esc(P)} uses every day`)}</h2><p class="note">${tr(`${p.outils.length} outils, et l'usage qu'en fait ${esc(P)} selon l'interview.`, `${plural(p.outils.length, 'tool', 'tools')}, and how ${esc(P)} uses ${p.outils.length > 1 ? 'them' : 'it'}, according to the interview.`)} <a href="${L('inspirations/toolbox/')}">${tr('Toute la toolbox de la Promo →', 'The whole class toolbox →')}</a></p></div><div class="tb-list">` +
             p.outils.map(o => { const t = toolOf(o.nom), cat = TOOLCAT[norm(o.nom)]; return `<div class="tb-i">${logo(o.nom, 44)}<div><h3>${t && t.page ? `<a href="${L(t.path)}">${esc(o.nom)}</a>` : esc(o.nom)}</h3>${cat ? `<p class="tb-cat">${esc(cat)}</p>` : ''}${o.usage ? `<p>${esc(o.usage)}</p>` : ''}</div></div>`; }).join('') + '</div></section>';
         }
         // Inspirations
         if (p.mentors.length) {
           h += sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
-            return `<div class="insp-i">${avatar(m.nom, m.photo, 56, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
+            return `<div class="insp-i">${avatar(m.nom, m.photo, 56, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/people-to-follow/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
               ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
               (m.citation ? `<p>${esc(m.citation)}</p>` : '') + `<a class="mono small" href="${esc(m.lienLinkedin || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></div>`;
           }).join('')}</div>`, 'sec-insp');
         }
         if (p.ressources.length) {
-          h += sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="96" height="125" loading="lazy">` : ''}<span class="rtype">${TYPES[r.type]}</span><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}<p class="rel">${REL[r.relation].tag}</p></div>`; }).join('')}</div>`);
+          h += sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="96" height="125" loading="lazy">` : ''}<span class="rtype">${TYPES[r.type]}</span><h3><a href="${L('inspirations/read-watch-listen/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}<p class="rel">${REL[r.relation].tag}</p></div>`; }).join('')}</div>`);
         }
         // Sections libres
         const KNOWN = ['parcours', 'declic', 'mindset', 'conseil', 'hottake'];
@@ -616,6 +616,47 @@ function buildSite(SITE, RAW, opts) {
     });
   });
 
+  const IDEAS = [];
+  ALL.forEach(p => {
+    if (p.methode) IDEAS.push({ kind: tr('Méthode', 'Method'), titre: p.methode.titre || '', texte: p.methode.intro || list(p.methode.etapes).map(e => e.titre).filter(Boolean).slice(0, 4).join(' → '), p });
+    if (p.aRetenir) list(p.aRetenir.points).slice(0, 2).forEach(x => IDEAS.push({ kind: tr('Idée', 'Idea'), titre: x.titre, texte: x.texte || '', p }));
+  });
+  const INSP_PAGES = [
+    MENTORS.length && { id: 'people', path: 'inspirations/people-to-follow/', name: 'People to Follow', n: MENTORS.length, unit: [tr('personne', 'person'), tr('personnes', 'people')],
+      title: tr('People to Follow : les experts CRO et e-commerce que suivent les talents | ', 'People to Follow: the CRO and e-commerce experts talents follow | ') + BRAND,
+      desc: tr('Les experts, mentors et créateurs cités comme références par les jeunes talents du CRO et du e-commerce interviewés sur ', 'The experts, mentors and creators cited as references by the young CRO and e-commerce talents interviewed on ') + BRAND + '.',
+      note: tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.'),
+      ld: () => ({ '@type': 'ItemList', name: 'People to Follow', numberOfItems: MENTORS.length, itemListElement: MENTORS.map((m, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/people-to-follow/') + '#p-' + m.slug, item: { '@type': 'Person', name: m.nom, jobTitle: m.expertise || undefined, sameAs: m.lien ? [m.lien] : undefined } })) }),
+      body: L => `<section class="ip" aria-label="People to Follow"><div class="ip-grid">` +
+        MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h2>${esc(m.nom)}</h2>` +
+          ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
+          m.by.map(x => `<div class="ip-cite">${x.citation ? `<p>${OQ}${esc(x.citation)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a></div>`).join('') +
+          `<a class="mono small" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></article>`).join('') + '</div></section>' },
+    TOOLS.length && { id: 'toolbox', path: 'inspirations/toolbox/', name: 'Toolbox', n: TOOLS.length, unit: [tr('outil', 'tool'), tr('outils', 'tools')],
+      title: tr('Toolbox : les outils CRO et e-commerce utilisés par les talents | ', 'Toolbox: the CRO and e-commerce tools used by talents | ') + BRAND,
+      desc: tr("Les outils d'analytics, de test, d'UX et de productivité utilisés au quotidien par les jeunes professionnels du CRO et du e-commerce, et l'usage qu'ils en décrivent.", 'The analytics, testing, UX and productivity tools used daily by young CRO and e-commerce professionals, and how they describe using them.'),
+      note: tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.'),
+      ld: () => ({ '@type': 'ItemList', name: 'Toolbox', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, k) => ({ '@type': 'ListItem', position: k + 1, url: t.page ? U(t.path) : abs('inspirations/toolbox/') + '#t-' + t.slug, item: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined } })) }),
+      body: L => `<section class="itb" aria-label="Toolbox"><ol class="itb-list">` +
+        TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 40)}<h2>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h2></div><div class="itb-meta">${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}<span class="mono small">${plural(t.count, 'talent', 'talents')}</span></div>` +
+          `<ul class="itb-uses">${t.by.map(x => `<li>${x.usage ? `<p>${esc(x.usage)}</p>` : ''}<a href="${L(x.p.path)}">${tr('Utilisé par', 'Used by')} ${esc(x.p.nom)} →</a></li>`).join('')}</ul></li>`).join('') + '</ol></section>' },
+    RESS.length && { id: 'rwl', path: 'inspirations/read-watch-listen/', name: 'Read · Watch · Listen', n: RESS.length, unit: [tr('ressource', 'resource'), tr('ressources', 'resources')],
+      title: tr('Read · Watch · Listen : livres, podcasts et newsletters CRO recommandés | ', 'Read · Watch · Listen: recommended CRO books, podcasts and newsletters | ') + BRAND,
+      desc: tr('Les livres, podcasts, newsletters et contenus CRO et e-commerce cités par les talents NextGen, avec leurs recommandations.', 'The CRO and e-commerce books, podcasts, newsletters and content cited by NextGen talents, with their recommendations.'),
+      note: tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.'),
+      ld: () => ({ '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/read-watch-listen/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) }),
+      body: L => `<section class="rwl" aria-label="Read · Watch · Listen"><div class="rwl-grid">` +
+        RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
+          `<span class="rtype">${TYPES[r.type]}</span><h2>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h2>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
+          r.by.map(x => `${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a>`).join('') + '</article>').join('') + '</div></section>' },
+    IDEAS.length && { id: 'ideas', path: 'inspirations/methods-ideas/', name: tr('Méthodes & idées', 'Methods & ideas'), n: IDEAS.length, unit: [tr('idée', 'idea'), tr('idées', 'ideas')],
+      title: tr('Méthodes & idées : ce qu’il faut retenir des interviews CRO | ', 'Methods & ideas: key takeaways from the CRO interviews | ') + BRAND,
+      desc: tr('Les méthodes et les idées à retenir des interviews de jeunes talents du CRO et du e-commerce, synthétisées par la rédaction NextGen.', 'The methods and key ideas from interviews with young CRO and e-commerce talents, summarised by the NextGen editorial team.'),
+      note: tr("Les méthodes et les idées à retenir des interviews NextGen, synthétisées par la rédaction à partir des réponses des talents.", 'The methods and key ideas from NextGen interviews, summarised by the editorial team from the talents’ answers.'),
+      ld: () => null,
+      body: L => `<section class="ideas" aria-label="${tr('Méthodes & idées', 'Methods & ideas')}"><div class="ideas-grid">` +
+        IDEAS.map(x => `<article class="idea"><p class="rtype">${esc(x.kind)}</p><h2>${esc(x.titre)}</h2>${x.texte ? `<p>${esc(x.texte)}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${tr('Par', 'By')} ${esc(x.p.nom)} →</a></article>`).join('') + '</div></section>' }
+  ].filter(Boolean);
   /* ---------- INSPIRATIONS (People to Follow · Toolbox · Read Watch Listen) + pages outil ---------- */
   page({
     path: 'inspirations/', nav: 'inspirations', priority: '0.8', crumbs: [['Inspirations', 'inspirations/']],
@@ -623,61 +664,38 @@ function buildSite(SITE, RAW, opts) {
     desc: tr('Découvrez les experts, outils, livres, podcasts et newsletters cités par les professionnels du CRO et du e-commerce interviewés sur ', 'Discover the experts, tools, books, podcasts and newsletters cited by the CRO and e-commerce professionals interviewed on ') + BRAND + '.',
     ld: [{ '@type': 'CollectionPage', name: tr('Inspirations de la Next Gen', 'Next Gen Inspirations'), url: U('inspirations/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') },
       hasPart: [
-        MENTORS.length && { '@type': 'ItemList', name: 'People to Follow', numberOfItems: MENTORS.length, itemListElement: MENTORS.map((m, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#p-' + m.slug, item: { '@type': 'Person', name: m.nom, jobTitle: m.expertise || undefined, sameAs: m.lien ? [m.lien] : undefined } })) },
-        TOOLS.length && { '@type': 'ItemList', name: 'Toolbox', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, k) => ({ '@type': 'ListItem', position: k + 1, url: t.page ? U(t.path) : abs('inspirations/') + '#t-' + t.slug, item: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined } })) },
-        RESS.length && { '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) }
+        MENTORS.length && { '@type': 'ItemList', name: 'People to Follow', numberOfItems: MENTORS.length, itemListElement: MENTORS.map((m, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/people-to-follow/') + '#p-' + m.slug, item: { '@type': 'Person', name: m.nom, jobTitle: m.expertise || undefined, sameAs: m.lien ? [m.lien] : undefined } })) },
+        TOOLS.length && { '@type': 'ItemList', name: 'Toolbox', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, k) => ({ '@type': 'ListItem', position: k + 1, url: t.page ? U(t.path) : abs('inspirations/toolbox/') + '#t-' + t.slug, item: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined } })) },
+        RESS.length && { '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/read-watch-listen/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) }
       ].filter(Boolean) }],
     main: L => {
-      const secs = [MENTORS.length && ['people', 'People to Follow', MENTORS.length], TOOLS.length && ['toolbox', 'Toolbox', TOOLS.length], RESS.length && ['rwl', 'Read · Watch · Listen', RESS.length]].filter(Boolean);
-      const IDEAS = [];
-      ALL.forEach(p => {
-        if (p.methode) IDEAS.push({ kind: tr('Méthode', 'Method'), titre: p.methode.titre || '', texte: p.methode.intro || list(p.methode.etapes).map(e => e.titre).filter(Boolean).slice(0, 4).join(' → '), p });
-        if (p.aRetenir) list(p.aRetenir.points).slice(0, 2).forEach(x => IDEAS.push({ kind: tr('Idée', 'Idea'), titre: x.titre, texte: x.texte || '', p }));
-      });
-      if (IDEAS.length) secs.push(['ideas', tr('Méthodes & idées', 'Methods & ideas'), IDEAS.length]);
-      const recent = [].concat(
-        RESS.map(r => ({ d: r.by[0].p, kind: TYPES_FR[r.type] ? tr({ book: 'Livre', podcast: 'Podcast', newsletter: 'Newsletter', video: 'Vidéo', website: 'Site', media: 'Média' }[r.type], TYPES[r.type]) : '', titre: r.titre, sub: r.auteur, href: '#r-' + r.slug, vis: r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="56" height="76" loading="lazy">` : `<span class="rc-t">${esc(initials(r.titre))}</span>`, cls: 'bk' })),
-        MENTORS.map(m => ({ d: m.by[0].p, kind: tr('Personne à suivre', 'Person to follow'), titre: m.nom, sub: [m.expertise, m.organisation].filter(Boolean).join(', '), href: '#p-' + m.slug, vis: m.photo ? `<img src="${esc(L.a(m.photo))}" alt="${esc(m.nom)}" width="68" height="68" loading="lazy">` : `<span class="rc-t">${esc(initials(m.nom))}</span>`, cls: 'pe' })),
-        TOOLS.map(t => ({ d: t.by[0].p, kind: tr('Outil', 'Tool'), titre: t.name, sub: t.count > 1 ? tr('Mentionné par ' + t.count + ' talents', 'Mentioned by ' + t.count + ' talents') : '', href: '#t-' + t.slug, vis: `<span class="rc-t">${esc(initials(t.name))}</span>`, cls: 'to' }))
-      ).sort((a, b) => String(b.d.maj || b.d.date || '').localeCompare(String(a.d.maj || a.d.date || ''))).slice(0, 5);
-      const kinds = [].concat(MENTORS.length ? [tr('personnes à suivre', 'people to follow')] : [], TOOLS.length ? [tr('outils', 'tools')] : [], Object.keys(TYPES).filter(t => RESS.some(r => r.type === t)).map(t => TYPES_FR[t]));
       let h = `<section class="page-head insp-head"><p class="eyebrow pinkd">${tr("Le carnet d'inspirations de la Promo", "The class's inspiration notebook")}</p>${SPARK(-8, 'sp-hero')}<h1 class="h1">${tr('Inspirations de la Next Gen', 'Next Gen Inspirations')}</h1>` +
         `<p class="insp-acc">${tr("Ceux qu'ils suivent. Les outils qu'ils utilisent. Les contenus qui nourrissent leur pratique.", 'Who they follow. The tools they use. The content that feeds their practice.')}</p>` +
-        `<p class="lead">${ENG ? `Discover the CRO and e-commerce experts, tools and resources cited by the ${plural(N, 'professional', 'professionals')} interviewed on ${esc(BRAND)}${kinds.length ? ': ' + kinds.join(', ') : ''}.` : `Découvrez les experts, outils et ressources CRO et e-commerce cités par les ${plural(N, 'professionnel interviewé', 'professionnels interviewés')} sur ${esc(BRAND)}${kinds.length ? ' : ' + kinds.join(', ') : ''}.`}</p>` +
-        `<span class="fchips" aria-hidden="true"><b>${tr('Livres', 'Books')}</b><b>Podcasts</b><b>${tr('Outils', 'Tools')}</b></span></section>` +
-        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span><strong>${s[1]}</strong><small>${s[2]} ${s[0] === 'people' ? (s[2] > 1 ? tr('personnes', 'people') : tr('personne', 'person')) : s[0] === 'toolbox' ? (s[2] > 1 ? tr('outils', 'tools') : tr('outil', 'tool')) : s[0] === 'ideas' ? (s[2] > 1 ? tr('idées', 'ideas') : tr('idée', 'idea')) : (s[2] > 1 ? tr('ressources', 'resources') : tr('ressource', 'resource'))}</small></a>`).join('')}</nav>` : '');
+        `<p class="lead">${ENG ? `Discover the CRO and e-commerce experts, tools and resources cited by the ${plural(N, 'professional', 'professionals')} interviewed on ${esc(BRAND)}.` : `Découvrez les experts, outils et ressources CRO et e-commerce cités par les ${plural(N, 'professionnel interviewé', 'professionnels interviewés')} sur ${esc(BRAND)}.`}</p>` +
+        `<span class="fchips" aria-hidden="true"><b>${tr('Livres', 'Books')}</b><b>Podcasts</b><b>${tr('Outils', 'Tools')}</b></span></section>`;
+      h += `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${INSP_PAGES.map(x => `<a href="${L(x.path)}"><strong>${esc(x.name)}</strong><small>${x.n} ${x.n > 1 ? x.unit[1] : x.unit[0]}</small><span class="insp-go">${tr('Explorer', 'Explore')} →</span></a>`).join('')}</nav>`;
+      const recent = [].concat(
+        RESS.map(r => ({ d: r.by[0].p, kind: tr({ book: 'Livre', podcast: 'Podcast', newsletter: 'Newsletter', video: 'Vidéo', website: 'Site', media: 'Média' }[r.type], TYPES[r.type]), titre: r.titre, sub: r.auteur, href: L('inspirations/read-watch-listen/') + '#r-' + r.slug, vis: r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="56" height="76" loading="lazy">` : `<span class="rc-t">${esc(initials(r.titre))}</span>`, cls: 'bk' })),
+        MENTORS.map(m => ({ d: m.by[0].p, kind: tr('Personne à suivre', 'Person to follow'), titre: m.nom, sub: [m.expertise, m.organisation].filter(Boolean).join(', '), href: L('inspirations/people-to-follow/') + '#p-' + m.slug, vis: m.photo ? `<img src="${esc(L.a(m.photo))}" alt="${esc(m.nom)}" width="68" height="68" loading="lazy">` : `<span class="rc-t">${esc(initials(m.nom))}</span>`, cls: 'pe' })),
+        TOOLS.map(t => ({ d: t.by[0].p, kind: tr('Outil', 'Tool'), titre: t.name, sub: t.count > 1 ? tr('Mentionné par ' + t.count + ' talents', 'Mentioned by ' + t.count + ' talents') : '', href: t.page ? L(t.path) : L('inspirations/toolbox/') + '#t-' + t.slug, vis: `<span class="rc-t">${esc(initials(t.name))}</span>`, cls: 'to' }))
+      ).sort((a, b) => String(b.d.maj || b.d.date || '').localeCompare(String(a.d.maj || a.d.date || ''))).slice(0, 5);
       if (recent.length) h += `<section class="latest" aria-labelledby="lt-h"><h2 class="h2s" id="lt-h">${tr('Les dernières recommandations', 'Latest recommendations')}</h2><ul class="lt-list">${recent.map(x => `<li class="lt-i ${x.cls}"><span class="lt-v">${x.vis}</span><div class="lt-t"><h3>${esc(x.titre)}</h3><p>${esc(x.kind)}${x.sub ? ' · ' + esc(x.sub) : ''}</p><a class="link-arrow" href="${x.href}">${tr('Découvrir', 'Discover')} →</a></div>` +
         `<a class="lt-by" href="${L(x.d.path)}">${x.d.photo ? `<img src="${esc(L.a(x.d.photo))}" alt="" width="44" height="44" loading="lazy">` : ''}<span>${tr('Recommandé par', 'Recommended by')} <b>${esc(x.d.nom)}</b><small>${esc(x.d.poste)} · ${esc(x.d.entreprise)}</small></span></a></li>`).join('')}</ul></section>`;
-      let k = 0;
-      if (MENTORS.length) {
-        k++;
-        h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="people-h">People to Follow</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
-          MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
-            ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
-            m.by.map(x => `<div class="ip-cite">${x.citation ? `<p>${OQ}${esc(x.citation)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a></div>`).join('') +
-            `<a class="mono small" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></article>`).join('') + '</div></section>';
-      }
-      if (TOOLS.length) {
-        k++;
-        h += `<section class="itb" id="toolbox" aria-labelledby="toolbox-h"><div class="ip-head"><p class="eyebrow">${pad(k)}</p><h2 class="h2" id="toolbox-h">Toolbox</h2><p class="note">${tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.')}</p></div><ol class="itb-list">` +
-          TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 40)}<h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3></div><div class="itb-meta">${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}<span class="mono small">${plural(t.count, 'talent', 'talents')}</span></div>` +
-            `<ul class="itb-uses">${t.by.map(x => `<li>${x.usage ? `<p>${esc(x.usage)}</p>` : ''}<a href="${L(x.p.path)}">${tr('Utilisé par', 'Used by')} ${esc(x.p.nom)} →</a></li>`).join('')}</ul></li>`).join('') + '</ol></section>';
-      }
-      if (RESS.length) {
-        k++;
-        h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="rwl-h">Read · Watch · Listen</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div><div class="rwl-grid">` +
-          RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
-            `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
-            r.by.map(x => `${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a>`).join('') + '</article>').join('') + '</div></section>';
-      }
-      if (IDEAS.length) {
-        k++;
-        h += `<section class="ideas" id="ideas" aria-labelledby="ideas-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="ideas-h">${tr('Méthodes & idées', 'Methods & ideas')}</h2><p class="note">${tr("Les méthodes et les idées à retenir des interviews NextGen, synthétisées par la rédaction à partir des réponses des talents.", 'The methods and key ideas from NextGen interviews, summarised by the editorial team from the talents’ answers.')}</p></div><div class="ideas-grid">` +
-          IDEAS.map(x => `<article class="idea"><p class="rtype">${esc(x.kind)}</p><h3>${esc(x.titre)}</h3>${x.texte ? `<p>${esc(x.texte)}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${tr('Par', 'By')} ${esc(x.p.nom)} →</a></article>`).join('') + '</div></section>';
-      }
       h += `<p class="insp-end">${tr('Chaque nouvelle interview enrichit ce carnet.', 'Every new interview adds to this notebook.')} <a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`;
       return h;
     }
+  });
+  /* ---------- Pages dédiées : une page par sujet d'inspiration ---------- */
+  INSP_PAGES.forEach(x => {
+    page({
+      path: x.path, nav: 'inspirations', priority: '0.7', crumbs: [['Inspirations', 'inspirations/'], [x.name, x.path]],
+      title: x.title, desc: x.desc,
+      ld: [{ '@type': 'CollectionPage', name: x.name, url: U(x.path), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, hasPart: [x.ld()].filter(Boolean) }],
+      main: L => `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('inspirations/')}">← Inspirations</a></nav>` +
+        `<section class="page-head insp-sub sub-${x.id}"><p class="eyebrow pinkd">Inspirations · ${x.n} ${x.n > 1 ? x.unit[1] : x.unit[0]}</p>${SPARK(-8, 'sp-hero')}<h1 class="h1">${esc(x.name)}</h1><p class="lead">${esc(x.note)}</p></section>` +
+        x.body(L) +
+        `<nav class="insp-others" aria-label="${tr('Autres inspirations', 'More inspirations')}">${INSP_PAGES.filter(y => y.id !== x.id).map(y => `<a href="${L(y.path)}"><strong>${esc(y.name)}</strong><small>${y.n} ${y.n > 1 ? y.unit[1] : y.unit[0]}</small></a>`).join('')}</nav>`
+    });
   });
   TOOLS.filter(t => t.page).forEach(t => {
     page({
@@ -686,7 +704,7 @@ function buildSite(SITE, RAW, opts) {
       desc: clamp(synth(t) + (ENG ? ' See how ' + t.by.slice(0, 3).map(b => b.p.nom).join(', ') + ' use it day to day.' : ' Découvrez comment ' + t.by.slice(0, 3).map(b => b.p.nom).join(', ') + ' l\'utilisent au quotidien.')),
       ld: [{ '@type': 'CollectionPage', name: t.name, url: U(t.path), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, about: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined },
         mentions: t.by.map(b => ({ '@type': 'Person', name: b.p.nom, url: U(b.p.path) })) }],
-      main: L => `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('inspirations/')}#toolbox">← Toolbox · Inspirations</a></nav>` +
+      main: L => `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('inspirations/toolbox/')}">← Toolbox · Inspirations</a></nav>` +
         `<section class="page-head"><div class="row">${logo(t.name, 72)}${t.cat ? `<p class="eyebrow pinkd">${esc(t.cat)}</p>` : ''}</div><h1 class="h1">${esc(t.name)}</h1><p class="lead">${esc(synth(t))}</p></section>` +
         `<section><h2 class="eyebrow rule">${tr('Comment ils utilisent', 'How they use')} ${esc(t.name)}</h2><div class="uses">${t.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(b.p.poste)}</p>${co(b.p.entreprise, 24)}${b.usage ? `<blockquote><p>${OQ}${esc(b.usage)}${CQ}</p></blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}#tb-h">${tr('Voir la toolbox de ' + esc(b.p.prenom), 'See ' + esc(poss(b.p.prenom)) + ' toolbox')} →</a></div></div>`).join('')}</div></section>` +
         offersBlock(L, JOBS.filter(j => j.outils.some(o => norm(o) === norm(t.name))).slice(0, 3), tr('Premier job : offres qui citent ', 'First job: offers that mention ') + esc(t.name), 'pj-h')
@@ -908,7 +926,7 @@ function buildSite(SITE, RAW, opts) {
     (BILINGUE ? (ENG ? `French original: ${abs('llms.txt')}\n\n` : `English version: ${abs('en/llms.txt')}\n\n`) : '') +
     tr('Chaque profil (« Talent ») documente une personne : rôle, entreprise, expertises, parcours, déclic CRO, mentors, toolbox (outil + usage réel), conseil, hot take et mot de la fin (« Le CRO sans … ce n\'est pas du CRO »). Les citations sont attribuées et les synthèses rédigées par NextGen sont signalées. Toutes les pages sont en HTML statique.\n\n', 'Each profile (“Talent”) documents one person: role, company, expertise, career path, how they got into CRO, mentors, toolbox (tool + actual use), advice, hot take and final word (“CRO without … isn\'t CRO”). Quotes are attributed and summaries written by NextGen are flagged. All pages are static HTML.\n\n') +
     '## Talents\n\n' + ALL.map(p => `- [${p.nom} — ${p.poste}, ${p.entreprise}](${U(p.path)})${p.date ? ' (' + p.date + ')' : ''}${p.expertises.length ? ' · ' + p.expertises.join(', ') : ''}${p.citation ? tr(' : « ', ': “') + p.citation + CQ : ''}${p.exemple ? tr(' [profil d\'exemple]', ' [sample profile]') : ''}`).join('\n') + '\n\n' +
-    tr('## Pages principales\n\n', '## Main pages\n\n') + [[tr('Accueil', 'Home'), ''], [tr('Meet the Next Gen (tous les Talents)', 'Meet the Next Gen (all Talents)'), 'talents/'], [tr('Inspirations : experts, outils et ressources cités', 'Inspirations: experts, tools and resources cited'), 'inspirations/'], [tr('Mur des mots', 'Word wall'), 'mur-de-mots/'], [tr('À propos', 'About'), 'a-propos/']].concat(JOBS_RAW ? [[tr('Premier job : premiers pas des talents et offres juniors sélectionnées', 'First job: how the talents started and hand-picked junior offers'), 'premier-job/']] : [], COMMU ? [[tr('Communauté', 'Community'), 'communaute/']] : [], EMAIL ? [[tr('Proposer un talent', 'Suggest a talent'), 'proposer-un-talent/']] : []).concat(INSIGHTS.length ? [['Insights', 'insights/']] : []).map(x => `- [${x[0]}](${U(x[1])})`).join('\n') + '\n\n' +
+    tr('## Pages principales\n\n', '## Main pages\n\n') + [[tr('Accueil', 'Home'), ''], [tr('Meet the Next Gen (tous les Talents)', 'Meet the Next Gen (all Talents)'), 'talents/'], [tr('Inspirations : experts, outils et ressources cités', 'Inspirations: experts, tools and resources cited'), 'inspirations/'], ...INSP_PAGES.map(x => [x.name + ' (Inspirations)', x.path]), [tr('Mur des mots', 'Word wall'), 'mur-de-mots/'], [tr('À propos', 'About'), 'a-propos/']].concat(JOBS_RAW ? [[tr('Premier job : premiers pas des talents et offres juniors sélectionnées', 'First job: how the talents started and hand-picked junior offers'), 'premier-job/']] : [], COMMU ? [[tr('Communauté', 'Community'), 'communaute/']] : [], EMAIL ? [[tr('Proposer un talent', 'Suggest a talent'), 'proposer-un-talent/']] : []).concat(INSIGHTS.length ? [['Insights', 'insights/']] : []).map(x => `- [${x[0]}](${U(x[1])})`).join('\n') + '\n\n' +
     (TOOLS.length ? tr('## Outils les plus cités\n\n', '## Most cited tools\n\n') + TOOLS.slice(0, 10).map(t => `- ${t.page ? `[${t.name}](${U(t.path)})` : t.name}${tr(' : ', ': ')}${synth(t)}`).join('\n') + '\n' : '') +
     (MENTORS.length ? tr('\n## People to Follow (cités par les talents)\n\n', '\n## People to Follow (cited by the talents)\n\n') + MENTORS.map(m => `- ${m.nom}${m.expertise ? ' (' + m.expertise + ')' : ''}${tr(' : ', ': ')}${m.by.map(x => REL[x.relation].by.toLowerCase() + ' ' + x.p.nom).join(', ')}`).join('\n') + '\n' : '') +
     (RESS.length ? '\n## Read · Watch · Listen\n\n' + RESS.map(r => `- ${r.titre} [${TYPES[r.type]}]${r.auteur ? ', ' + r.auteur : ''}${tr(' : ', ': ')}${r.by.map(x => REL[x.relation].by.toLowerCase() + ' ' + x.p.nom).join(', ')}`).join('\n') + '\n' : '') +

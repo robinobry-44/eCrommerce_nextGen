@@ -453,7 +453,7 @@ function buildSite(SITE, RAW, opts) {
       const NEXT = list(SITE.prochainsPortraits);
       if (FEATURED.length) {
         h += `<section class="meet" aria-labelledby="meet-h"><div class="row-between"><div class="stack"><p class="eyebrow pinkd">${PROMO}${esc(SITE.promoActuelle || '')}</p><h2 class="h2s" id="meet-h">Meet the Next Gen</h2></div>` +
-          `<a class="link-arrow" href="${L('talents/')}">${tr('Voir tous les portraits →', 'See all portraits →')}</a></div><div class="tgrid">${ALL.slice(0, 6).map(tcard).join('')}</div>` +
+          `<a class="link-arrow" href="${L('talents/')}">${tr('Voir tous les portraits →', 'See all portraits →')}</a></div><div class="tgrid">${ALL.slice(0, 8).map(tcard).join('')}${NEXT.slice(0, (4 - Math.min(ALL.length, 8) % 4) % 4).map(n => `<div class="tc tc-next" aria-label="${tr('Prochain portrait', 'Next portrait')} : ${esc(n)}"><span class="tc-ph"><span class="ini" aria-hidden="true">?</span><span class="tc-cat">${tr('Bientôt', 'Soon')}</span></span><h3 class="tc-n">${esc(n)}</h3><p class="tc-r">${tr('Prochain portrait de la Next Gen', 'Next Next Gen portrait')}</p><p class="tc-q">#Stay Tuned</p></div>`).join('')}</div>` +
           ''+ '</section>';
         const r0 = RESS[0], t0 = TOOLS[0];
         h += `<section class="insp-band" aria-labelledby="ib-h"><div class="ib-txt">${SPARK(-6, 'sp-ib')}<h2 class="h2s" id="ib-h">${tr('Leurs inspirations, <em>à portée de main.</em>', 'Their inspirations, <em>within reach.</em>')}</h2><p>${tr("Les livres, outils et experts qui ont fait grandir chaque talent.", 'The books, tools and experts that helped each talent grow.')}</p><a class="btn dark" href="${L('inspirations/')}">${tr('Explorer les ressources →', 'Explore the resources →')}</a></div>` +

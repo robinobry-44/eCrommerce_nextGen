@@ -139,7 +139,7 @@ function buildSite(SITE, RAW, opts) {
       typeProfil: norm(it.typeProfil), date, maj: /^\d{4}-\d{2}-\d{2}$/.test(it.dateMiseAJour || '') ? it.dateMiseAJour : '',
       promo: String(it.promo || (date ? date.slice(0, 4) : SITE.promoActuelle || '')),
       numeroFixe: +it.numero || 0, featured: !!it.featured, exemple: !!it.exemple,
-      photo: checkImg(it.photo, it.nom || slug), photos: list(it.photos).map(x => checkImg(x, it.nom || slug)).filter(Boolean),
+      photo: checkImg(it.photo, it.nom || slug), banniere: checkImg(it.banniere, it.nom || slug), photos: list(it.photos).map(x => checkImg(x, it.nom || slug)).filter(Boolean),
       lienLinkedin: it.lienLinkedin || '',
       expertises: list(it.expertises).filter(has).map(canon),
       citation: String(it.citation || '').trim().replace(/^[«"“]\s*|\s*[»"”]$/g, ''),
@@ -404,7 +404,7 @@ function buildSite(SITE, RAW, opts) {
       (has(SITE.umami) ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umami)}"${BASE ? ` data-domains="${esc(BASE.replace(/^https?:\/\//, ''))}"` : ''}></script>\n` : '') +
       (o.preload ? `<link rel="preload" as="image" href="${esc(L.a(o.preload))}" fetchpriority="high">\n` : '') +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Fraunces:ital,wght@0,700;0,800;1,600;1,800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=Fraunces:ital,wght@0,700;0,800;0,900;1,600;1,800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">\n' +
       `<link rel="stylesheet" href="${L.a('assets/css/style.css')}${VER}">\n<script>document.documentElement.classList.add('js')</script>\n` +
       (graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : '') +
       '</head>\n<body>\n<a class="skip" href="#main">' + tr('Aller au contenu', 'Skip to content') + '</a>\n<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="blob" clipPathUnits="objectBoundingBox"><path d="M0.17,0.03 C0.19,0 0.2,0 0.22,0 L1,0 L1,0.90 C1,0.96 0.98,1 0.93,1 L0.03,1 C0.02,1 0.01,0.99 0.015,0.97 C0.06,0.80 0.02,0.62 0.07,0.45 C0.10,0.33 0.13,0.18 0.17,0.03 Z"/></clipPath></defs></svg>\n<div class="wrap">\n' +
@@ -523,6 +523,15 @@ function buildSite(SITE, RAW, opts) {
 
         h += `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('talents/')}">${tr('← Tous les Talents', '← All Talents')}</a>${multi ? `<span><a href="${L(prev.path)}">← ${esc(prev.nom)}</a><a href="${L(next.path)}">${esc(next.nom)} →</a></span>` : ''}</nav>`;
         h += '<article class="fiche">';
+        if (p.banniere) {
+          // en-tête « carte talent » : image pleine largeur + voile rose + badge, nom, poste, citation
+          h += `<header class="ph ph-ban"><img class="ph-bg" src="${esc(L.a(p.banniere))}" alt="${tr('Portrait de', 'Portrait of')} ${esc(p.nom)}" width="1920" height="800" fetchpriority="high" decoding="async">` +
+            `<svg class="ph-veil" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none"><defs><filter id="phv" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEAE5"/><stop offset="1" stop-color="#FBDFE1"/></linearGradient></defs><path filter="url(#phv)" fill="url(#phg)" d="M-30 -30 H985 C1000 60 965 125 982 220 C998 315 950 395 930 490 C912 585 940 680 910 790 C895 865 905 935 895 1030 H-30 Z"/></svg>` +
+            `<div class="ph-txt"><p class="ph-badge">Talent NextGen</p>` +
+            `<h1><span class="ph-name">${esc(p.nom).replace(' ', '<br>')}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span aria-hidden="true"> - </span><span class="vh">${tr(' chez ', ' at ')}</span>${esc(p.entreprise)}</span></h1>` +
+            (p.citation ? `<blockquote class="ph-q"><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote>` : '') + sample(p) + `</div></header>` +
+            `<div class="ph-sub"><p class="ph-meta mono">NEXTGEN #${p.num} · ${PROMO}${esc(p.promo)} · ${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a>${p.dateLabel ? ` · <time datetime="${p.date}">${esc(p.dateLabel)}</time>` : ''}</p>${liBtn(p, P, 'hero')}</div>`;
+        } else
         h += `<header class="ph"><div class="ph-txt"><p class="eyebrow pinkd">NEXTGEN #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
           `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span></span>${co(p.entreprise, 40, 'co-lg')}</h1>` +
           xps(p.expertises) + (p.citation ? `<blockquote class="ph-q"><p>${OQ}${esc(p.citation)}${CQ}</p><footer>— ${esc(p.nom)}</footer></blockquote>` : '') + sample(p) +

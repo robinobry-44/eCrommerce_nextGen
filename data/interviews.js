@@ -89,6 +89,7 @@ window.INTERVIEWS = [
     numero: 1,
     featured: true,
     photo: "images/interviews/antoine-vera.jpg",
+    banniere: "images/interviews/antoine-vera-banniere.webp", // en-tête « carte talent » (1920×800, visage à droite)
     photos: [],
     lienLinkedin: "https://www.linkedin.com/in/antoine-v-6950341a4/",
     expertises: ["CRO", "E-commerce", "Experimentation", "Data"],

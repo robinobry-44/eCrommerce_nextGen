@@ -934,3 +934,25 @@ html{overflow-x:clip}
 @media (max-width:1100px){.hdr-croc{display:none}.hdr:has(.hdr-croc) .hdr-in{padding-right:var(--pad)}.insp-band{grid-template-columns:1fr}}
 @media (max-width:900px){.st3-panel{grid-template-columns:1fr}.hero3-ph{height:340px}.nav>a::after{display:none!important}.offer-teaser .offer-more-l{gap:24px}}
 .tgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+
+/* ===== Fiche talent : en-tête « carte talent » (image pleine largeur + voile rose) ===== */
+.ph.ph-ban{gap:0;min-height:0;height:clamp(440px,40vw,620px);padding:0 0 0 var(--bleed);justify-content:center;overflow:hidden;align-items:stretch}
+.ph.ph-ban::before{display:none}
+.ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 0;z-index:0;display:block}
+.ph-veil{position:absolute;left:0;top:0;width:max(49%,calc(var(--bleed) + 600px));height:100%;opacity:.93;z-index:1;pointer-events:none}
+.ph-ban .ph-txt{max-width:min(48%,720px);gap:0;justify-content:center}
+.ph-badge{margin:0;display:inline-block;background:#FC85A3;color:#2A1B20;padding:8px 18px;border-radius:999px;font-size:clamp(12px,1vw,15px);font-weight:800;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+.ph-ban h1{gap:0;margin:clamp(12px,1.2vw,18px) 0 0}
+.ph-ban .ph-name{font-family:var(--serif);font-weight:900;font-size:clamp(56px,7.4vw,112px);line-height:.98;letter-spacing:-.025em;color:#1A1A1A;background:linear-gradient(160deg,#C77894 0%,#1A1A1A 12%,#1A1A1A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph-ban .ph-role{margin-top:clamp(16px,2vw,28px);font-size:clamp(15px,1.3vw,19px);font-weight:700;color:#1F1A1C;line-height:1.3}
+.ph-ban .ph-q{margin:clamp(18px,2.2vw,32px) 0 0;padding:0;border:0;background:none;position:relative;z-index:4}
+.ph-ban .ph-q p{font-family:var(--serif);font-style:italic;font-weight:800;font-size:clamp(24px,2.5vw,36px);line-height:1.18;letter-spacing:-.01em;color:#F06194;max-width:none;width:max-content;max-width:min(62vw,700px);text-wrap:balance}
+.ph-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:18px 0 0}
+.ph-sub .ph-meta{margin:0}
+@media (max-width:900px){
+  .ph.ph-ban{height:auto;padding:0;display:flex;flex-direction:column;gap:0;width:calc(100% + 2 * var(--pad));margin-left:calc(-1 * var(--pad))}
+  .ph-bg{position:relative;height:300px;object-position:74% 0}
+  .ph-veil{display:none}
+  .ph-ban .ph-txt{max-width:none;background:linear-gradient(180deg,#FBEAE5,#FBDFE1);padding:24px var(--pad) 28px}
+  .ph-ban .ph-q p{width:auto;max-width:none}
+}

@@ -360,7 +360,7 @@ window.INTERVIEWS = [
       { nom: "AB Tasty", usage: "Des petits tests nécessitant peu de développement" }
     ],
     mentors: [
-      { nom: "Jérémie Cayla", relation: "mentor", expertise: "", organisation: "Bonduelle", citation: "Mon tuteur d'alternance en master, qui m'a permis de comprendre que j'avais trouvé ma voie. C'est avec lui que j'ai commencé à apprendre le rôle d'expert digital.", lienLinkedin: "", photo: "" }
+      { nom: "Jérémie Cayla", relation: "mentor", expertise: "", organisation: "Bonduelle", citation: "Mon tuteur d'alternance en master, qui m'a permis de comprendre que j'avais trouvé ma voie. C'est avec lui que j'ai commencé à apprendre le rôle d'expert digital.", lienLinkedin: "", photo: "images/inspirations/jeremie-cayla.jpg" }
     ],
     ressources: [
       { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" }

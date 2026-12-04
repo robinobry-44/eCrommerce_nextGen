@@ -40,11 +40,11 @@ window.SITE = {
   newsletter: {
     action: "https://buttondown.com/api/emails/embed-subscribe/RobinCRO",
     referral: "https://buttondown.com/refer/RobinCRO",
-    surtitre: "Newsletter",
-    titre: "Ne ratez aucun Talent",
-    texte: "Les nouveaux portraits de la Next Gen, directement dans votre boîte mail. Pas de spam, désinscription en un clic.",
-    bouton: "Je m'abonne",
-    merci: "C'est noté, bienvenue dans la Next Gen ! Pensez à vérifier votre boîte mail (et vos spams) pour confirmer votre inscription."
+    surtitre: "Newsletter · bientôt",
+    titre: "La newsletter arrive bientôt",
+    texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen. Pas de spam, désinscription en un clic.",
+    bouton: "Rejoindre la liste d'attente",
+    merci: "C'est noté, tu es sur la liste d'attente ! Pense à vérifier ta boîte mail (et tes spams) pour confirmer ton inscription."
   },
 
   liens: {

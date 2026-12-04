@@ -323,7 +323,7 @@ function buildSite(SITE, RAW, opts) {
 
   /* ---------- fragments ---------- */
   const MASCOT_ALT = tr('Mascotte ' + NAME + ', un petit crocodile rose', NAME + ' mascot, a little pink crocodile');
-  const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 330 / 360)}" loading="lazy" decoding="async">`;
+  const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 313 / 360)}" loading="lazy" decoding="async">`;
   function portrait(p, L, o) {
     o = o || {};
     let img = '';
@@ -386,7 +386,7 @@ function buildSite(SITE, RAW, opts) {
   const FOOTLINKS = [['talents/', 'Talents'], ['inspirations/', tr('Ressources', 'Resources')]].concat(JOBS_RAW ? [['premier-job/', tr('Premier job', 'First job')]] : [], [ ['mur-de-mots/', tr('Mur des mots', 'Word wall')], ['a-propos/', tr('À propos', 'About')]]).concat(COMMU ? [['communaute/', tr('Communauté', 'Community')]] : [], EMAIL ? [['proposer-un-talent/', tr('Proposer un talent', 'Suggest a talent')]] : []);
   const NL = SITE.newsletter || {};
   const nlBlock = () => !has(NL.action) ? '' : `<section class="nl" aria-labelledby="nl-h"><div class="nl-txt"><p class="eyebrow">${esc(NL.surtitre || 'Newsletter')}</p><h2 class="nl-h" id="nl-h">${esc(NL.titre || tr('Ne ratez aucun Talent', 'Never miss a Talent'))}</h2>${NL.texte ? `<p>${esc(NL.texte)}</p>` : ''}</div>` +
-    `<form class="nl-form" action="${esc(NL.action)}" method="post" target="_blank"><label class="vh" for="bd-email">${tr('Votre adresse email', 'Your email address')}</label><div class="nl-field"><input type="email" name="email" id="bd-email" placeholder="${tr('votre@email.com', 'you@email.com')}" autocomplete="email" required><button type="submit" class="btn" data-umami-event="newsletter-subscribe">${esc(NL.bouton || tr("Je m'abonne", 'Subscribe'))}</button></div>` +
+    `<form class="nl-form" action="${esc(NL.action)}" method="post" target="_blank"><label class="vh" for="bd-email">${tr('Votre adresse email', 'Your email address')}</label><div class="nl-field"><input type="email" name="email" id="bd-email" placeholder="${tr('ton@email.com', 'you@email.com')}" autocomplete="email" required><button type="submit" class="btn" data-umami-event="newsletter-subscribe">${esc(NL.bouton || tr("Je m'abonne", 'Subscribe'))}</button></div>` +
     (NL.referral ? `<p class="nl-note"><a href="${esc(NL.referral)}" target="_blank" rel="noopener">Powered by Buttondown</a></p>` : '') +
     `<p class="nl-ok" role="status" aria-live="polite" hidden>${esc(NL.merci || tr("C'est noté, merci !", 'Thanks, you are in!'))}</p></form>` +
     // Inscription en arrière-plan : le visiteur reste sur le site et voit le message en français.
@@ -436,7 +436,9 @@ function buildSite(SITE, RAW, opts) {
       (has(SITE.umami) ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umami)}"${BASE ? ` data-domains="${esc(BASE.replace(/^https?:\/\//, ''))}"` : ''}></script>\n` : '') +
       (o.preload ? `<link rel="preload" as="image" href="${esc(L.a(o.preload))}" fetchpriority="high">\n` : '') +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800' + (o.hand ? '&amp;family=Caveat:wght@700&amp;text=' + encodeURIComponent(o.hand) : '') + '&amp;display=swap" rel="stylesheet">\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">\n' +
+      // Caveat dans une requête à part : le paramètre text= réduit toutes les polices d'une même requête aux seules lettres données
+      (o.hand ? '<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;text=' + encodeURIComponent(o.hand) + '&amp;display=swap" rel="stylesheet">\n' : '') +
       `<link rel="stylesheet" href="${L.a('assets/css/style.css')}${VER}">\n<script>document.documentElement.classList.add('js')</script>\n` +
       (graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : '') +
       '</head>\n<body>\n<a class="skip" href="#main">' + tr('Aller au contenu', 'Skip to content') + '</a>\n' +
@@ -535,7 +537,7 @@ function buildSite(SITE, RAW, opts) {
       // Le projet (texte court, conservé pour les moteurs et les IA)
       if (has(SITE.projetCourt)) h += `<section class="band pt0" aria-labelledby="manif-h"><div class="wrap"><div class="manif"><p class="eyebrow" id="manif-h">${tr('Le projet', 'The project')}</p><p class="manif-t">${esc(SITE.projetCourt)}</p><a class="more" href="${L('a-propos/')}">${tr('Découvrir le projet →', 'Discover the project →')}</a></div></div></section>`;
       // Proposer un talent
-      if (EMAIL) h += `<section class="band pt0" aria-labelledby="fin-h"><div class="wrap"><div class="final"><img class="fcroc" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${tr('La mascotte crocodile cherche le prochain talent à la loupe', 'The crocodile mascot looking for the next talent with a magnifying glass')}" width="360" height="330" loading="lazy" decoding="async">` +
+      if (EMAIL) h += `<section class="band pt0" aria-labelledby="fin-h"><div class="wrap"><div class="final"><img class="fcroc" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${tr('La mascotte crocodile cherche le prochain talent à la loupe', 'The crocodile mascot looking for the next talent with a magnifying glass')}" width="360" height="313" loading="lazy" decoding="async">` +
         `<div><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h2 id="fin-h">${tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h2><p>${tr("Tu connais une future pépite du CRO ou de l'e-commerce ? Envoie son profil LinkedIn : la prochaine Next Gen est peut-être déjà dans ton réseau.", 'Know a rising star in CRO or e-commerce? Send their LinkedIn profile: the next Next Gen may already be in your network.')}</p>` +
         `<form action="${L('proposer-un-talent/')}" method="get"><label class="vh" for="f-li">${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}</label><input id="f-li" name="linkedin" type="url" required placeholder="${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}"><button class="btn" type="submit" data-umami-event="cta-proposer" data-umami-event-position="accueil-fin">${tr('Proposer →', 'Suggest →')}</button></form></div></div></div></section>`;
       return h;

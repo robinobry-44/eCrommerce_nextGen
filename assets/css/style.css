@@ -630,7 +630,8 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .itb-uses li{border-top:1px solid var(--line);padding-top:8px}
 .itb-uses li p{color:var(--ink)}
 /* Accueil : talents à suivre en carrousel sur une ligne, avec flèches */
-.band.pb-s{padding-bottom:clamp(24px,3vw,40px)}
+.band.pb-s{padding-bottom:clamp(36px,5vw,64px)}
+.band.ires.pt-s{padding-top:clamp(36px,5vw,64px)}
 .hc-wrap{position:relative}
 .hc-b{position:absolute;top:42%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--pink);color:#fff;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(227,67,126,.45);display:grid;place-items:center;transition:transform .15s,opacity .2s}
 .hc-next{right:-10px;animation:hcp 1.8s ease-in-out infinite}.hc-prev{left:-10px}

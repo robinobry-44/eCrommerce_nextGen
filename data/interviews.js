@@ -20,7 +20,8 @@
     slug: "prenom-nom",              // OBLIGATOIRE · unique, minuscules, tirets. URL : /talents/prenom-nom/
     nom: "Prénom Nom",               // OBLIGATOIRE
     poste: "CRO Analyst",            // OBLIGATOIRE
-    entreprise: "Entreprise",        // OBLIGATOIRE
+    entreprise: "Entreprise",        // OBLIGATOIRE, sauf si entrepriseMasquee: true
+    entrepriseMasquee: false,        // true = le talent ne nomme pas son employeur actuel : entreprise = libellé générique (ex. "Maison de Haute Joaillerie") ou "", jamais dans le défilé ni en donnée structurée
     typeProfil: "annonceur",         // "annonceur" ou "agence"
     metier: "cro",                   // facultatif · page Premier job : "cro" · "analytics" · "ux" · "ecommerce"
     secteur: "Retail sport",         // facultatif
@@ -37,13 +38,13 @@
     expertises: ["CRO", "Data"],     // 1 à 4. Servent aux filtres (voir SITE.expertises)
     citation: "La phrase la plus forte, mot pour mot.", // citation principale (hero, Featured, citation XXL)
     accroche: "Autre phrase réelle de l'interview.",    // facultatif · description / survol
-    intro: "100 à 150 mots : qui est la personne, son parcours, ce qui la distingue, ce qu'on va découvrir.",
+    intro: "50 à 60 mots : qui est la personne, son parcours en une phrase, sa conviction.",
 
     careerPath: [                    // facultatif · timeline visuelle
       { etape: "École", type: "formation" },
       { etape: "Entreprise A", type: "experience" },
-      { etape: "Entreprise actuelle", type: "experience", detail: "Poste" }
-    ],
+      { etape: "Entreprise actuelle", type: "experience", detail: "Poste", phase: "Premier emploi" }
+    ],                               // phase (facultatif) : libellé souligné sous les étapes ; par défaut Formation, Stage, Alternance ou Emploi
 
     // Réponses, regroupées par section. Sections reconnues :
     //   "parcours" → question = intitulé court, reponse = texte ou ["…", "…"]
@@ -94,7 +95,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "E-commerce", "Experimentation", "Data"],
     citation: "Le CRO est un métier de couture plus qu'un métier d'outil.",
     accroche: "Un simple test A/B ou la suppression d'une friction peut générer plus d'impact qu'une campagne marketing.",
-    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Passé par STAPS puis KEDGE, il a construit son parcours dans le retail sportif, de GO Sport à Fitness Park, Intersport puis Sport 2000. C'est en voyant à quel point le parcours client digital influençait la performance, en ligne comme en magasin, qu'il s'est orienté vers le CRO. Pour lui, le métier est transversal : il faut savoir dialoguer avec les développeurs, les analystes et les équipes contenu, et l'outil ne fait pas la méthode. Dans cette interview, il revient sur son déclic, les outils qu'il utilise pour tester et analyser, les voix qui l'inspirent, et sa position sur l'IA et le GEO.",
+    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Après STAPS et KEDGE, il a fait tout son parcours dans le retail sportif, de GO Sport à Intersport. Il est venu au CRO en voyant le poids du parcours digital sur la performance, en ligne comme en magasin. Pour lui, l'outil ne fait pas la méthode.",
     careerPath: [
       { etape: "STAPS", type: "formation" },
       { etape: "KEDGE", type: "formation" },
@@ -152,7 +153,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "Experimentation", "Data"],
     citation: "Le CRO, c'est l'art de transformer la curiosité en conviction.",
     accroche: "C'est l'intuition qui génère les meilleures hypothèses, la data te dit si tu avais raison.",
-    intro: "Caroline Hoang est chargée de CRO en alternance chez Showroomprivé. Son parcours s'est construit par étapes : le commerce d'abord avec un BTS Commerce International, puis le digital avec un Bachelor Design & Digital Marketing, et enfin la data avec un Master Digital Marketing & Data Analytics à l'EMLV. En deux ans, elle a touché à toutes les étapes du CRO, de l'idéation à l'analyse des résultats en passant par l'implémentation technique des tests A/B. Deux mois après son arrivée, un test de social proof sur l'univers Voyages a fait bondir les transactions par session sur web mobile. Dans cette interview, elle revient sur ce premier succès, sur l'équilibre entre intuition et data, sur la personnalisation émotionnelle et sur sa conviction : le CRO est un investissement stratégique, pas une collection de quick wins.",
+    intro: "Caroline Hoang est chargée de CRO en alternance chez Showroomprivé, après un parcours commerce, digital puis data, avec un Master à l'EMLV. Deux mois après son arrivée, un test de social proof sur l'univers Voyages a fait bondir les transactions par session sur mobile. Sa conviction : le CRO est un investissement stratégique, pas une collection de quick wins.",
     careerPath: [
       { etape: "BTS Commerce International", type: "formation" },
       { etape: "Bachelor Design & Digital Marketing", type: "formation" },
@@ -196,7 +197,7 @@ window.INTERVIEWS = [
     metier: "analytics",                 // famille de métier (page Premier job) : cro · analytics · ux · ecommerce
     nom: "Salomé Klein",
     poste: "CRO & Web Analyst",
-    entreprise: "CEWE",
+    entreprise: "Cewe",
     typeProfil: "annonceur",
     secteur: "E-commerce",
     date: "2026-10-04",
@@ -209,28 +210,28 @@ window.INTERVIEWS = [
     expertises: ["CRO", "Experimentation", "Data", "UX"],
     citation: "Moins de certitudes, plus d'expérimentations.",
     accroche: "La data te donne la piste, mais l'empathie humaine donne la solution.",
-    intro: "Salomé Klein est CRO & Web Analyst chez CEWE. Passée par l'EM Strasbourg puis BSB Lyon, elle découvre l'UX/UI en école, puis a son déclic chez Orange en pilotant la refonte du projet Datorama et la création de dashboards. À la Croix-Rouge française, elle structure la méthode CRO et forme les équipes pour inscrire le réflexe data dans la culture interne. Chez CEWE, elle apprend qu'enchaîner les tests ne sert à rien sans cadrage strict : aucun test ne part plus sans croiser data quantitative et qualitative, poser une vraie hypothèse et passer par une grille de priorisation. Dans cette interview, elle parle de priorisation, de KPIs, de la culture du HiPPO, de l'IA comme copilote et de sa conviction : le CRO est un sport d'équipe.",
+    intro: "Salomé Klein est CRO & Web Analyst chez Cewe. Passée par l'EM Strasbourg et BSB Lyon, puis par Orange et la Croix-Rouge française, elle a appris qu'aucun test ne vaut sans cadrage : data quantitative et qualitative croisées, vraie hypothèse, grille de priorisation. Sa conviction : le CRO est un sport d'équipe.",
     careerPath: [
       { etape: "EM Strasbourg", type: "formation", detail: "Bachelor Affaires Internationales" },
       { etape: "BSB Lyon", type: "formation", detail: "Master Digital Project Management" },
       { etape: "Orange", type: "experience", detail: "Stage" },
-      { etape: "Croix-Rouge française", type: "experience", detail: "Digital Analyst & CRO" },
-      { etape: "CEWE", type: "experience", detail: "CRO & Web Analyst" }
+      { etape: "Croix-Rouge française", type: "experience", detail: "Digital Analyst & CRO", phase: "Premier emploi" },
+      { etape: "Cewe", type: "experience", detail: "CRO & Web Analyst", phase: "Premier emploi" }
     ],
     reponses: [
       { section: "parcours", question: "Formation", reponse: ["Bachelor Affaires Internationales · EM Strasbourg", "Master Digital Project Management · BSB Lyon"] },
-      { section: "parcours", question: "Expériences", reponse: ["Stage · Orange", "Digital Analyst & CRO · Croix-Rouge française", "CRO & Web Analyst · CEWE"] },
+      { section: "parcours", question: "Expériences", reponse: ["Stage · Orange", "Digital Analyst & CRO · Croix-Rouge française", "CRO & Web Analyst · Cewe"] },
       { section: "declic", titreSection: "Comment Salomé est arrivée dans le CRO", question: "Quel a été ton déclic ?", reponse: "J'ai un parcours assez classique en école de commerce, avec des formations assez généralistes où on touche un peu à tout, mais c'est là-bas que j'ai découvert l'UX/UI et la notion de parcours utilisateur. Le vrai déclic s'est fait pendant mon stage chez Orange, grâce à une maître de stage formidable qui m'a directement propulsée sur de gros sujets. On m'a confié la refonte et le déploiement du projet Datorama : du cadrage des besoins métiers jusqu'à l'intégration des flux de données multi-leviers (Meta, Search…) et la création de dashboards. C'est en voyant l'impact direct de ces analyses sur la performance et le parcours des utilisateurs que j'ai eu le déclic." },
       { section: "La leçon apprise sur le tas", titreSection: "Pourquoi Salomé code ses propres tests A/B", question: "Quelle compétence as-tu apprise sur le tas ?", reponse: "L'intégration technique (JS / CSS). En sortant d'école, je pensais me concentrer sur l'analyse et la stratégie. Mais savoir coder mes propres tests A/B et paramétrer le tracking est vite devenu mon plus grand levier d'autonomie et de rapidité." },
       { section: "Sa plus belle réussite", titreSection: "Évangéliser le CRO à la Croix-Rouge française", question: "Ta plus belle réussite ?", reponse: "Sans hésiter, l'évangélisation du CRO à la Croix-Rouge française. La démarche existait, mais mon passage a permis de structurer une méthode. On a grandi ensemble : je me suis formée et j'ai formé les équipes pour inscrire le réflexe data dans la culture interne. C'est devenu une norme d'analyser les chiffres et d'isoler les points de friction, grâce à une manager et une équipe incroyables. Dans un autre style, participer à la migration de Croix-Rouge Compétence vers le site principal m'a appris à piloter en transversal et à faire le pont entre le produit, le marketing, les équipes métiers et les agences." },
-      { section: "L'erreur qui lui a le plus appris", titreSection: "Pourquoi le volume de tests ne suffit pas", question: "L'erreur qui t'a le plus appris ?", reponse: "Au début de mon expérience chez CEWE, emportée par l'envie de bien faire, j'ai voulu enchaîner un maximum de tests A/B très vite. Problème : beaucoup sont sortis « neutres », sans rien nous apprendre sur nos utilisateurs. J'ai compris que faire du volume ne servait à rien sans un cadrage strict. Aujourd'hui, aucun test ne part sans croiser plusieurs sources de données, poser une vraie hypothèse et passer par une grille de priorisation." },
+      { section: "L'erreur qui lui a le plus appris", titreSection: "Pourquoi le volume de tests ne suffit pas", question: "L'erreur qui t'a le plus appris ?", reponse: "Au début de mon expérience chez Cewe, emportée par l'envie de bien faire, j'ai voulu enchaîner un maximum de tests A/B très vite. Problème : beaucoup sont sortis « neutres », sans rien nous apprendre sur nos utilisateurs. J'ai compris que faire du volume ne servait à rien sans un cadrage strict. Aujourd'hui, aucun test ne part sans croiser plusieurs sources de données, poser une vraie hypothèse et passer par une grille de priorisation." },
       { section: "Sa plus grande surprise", titreSection: "Pourquoi nos certitudes sont souvent fausses", question: "Ta plus grande surprise depuis que tu fais du CRO ?", reponse: "Constater à quel point nos certitudes sont souvent fausses. On arrive tous avec des a priori sur ce qui va marcher, mais la donnée vient systématiquement nous prendre à contre-pied. C'est ce qui fait la beauté du métier : ce ne sont ni nos intuitions ni les avis des différentes parties prenantes qui gagnent, ce sont toujours les utilisateurs." },
       { section: "Sa définition du CRO", titreSection: "Le CRO, un outil pour connaître ses utilisateurs", question: "Quelle est ta définition du CRO ?", reponse: "Le CRO est avant tout un outil fantastique pour mieux connaître nos utilisateurs. La performance business reste l'objectif, mais la vraie valeur réside dans la connaissance client. Un test négatif n'est jamais un échec : c'est une donnée précieuse qui affine notre compréhension et évite de mauvaises décisions à grande échelle. C'est le croisement parfait entre la sensibilité UX et la rigueur de la data." },
       { section: "Son plus gros challenge", titreSection: "Le défi de la priorisation", question: "Le plus gros challenge du CRO ?", reponse: "Clairement la priorisation. Des idées, on en a des dizaines, mais isoler la bonne opportunité parmi tout le bruit ambiant, c'est ce qui transforme une feuille de route subie en stratégie rentable. Pour éviter les choix à l'affect, je m'appuie sur une méthode type ICE et un protocole simple : croiser systématiquement data quantitative et qualitative avant de valider une hypothèse." },
       { section: "Sa stack", titreSection: "Pourquoi l'UX Analytics est indispensable selon Salomé", question: "Quels outils utilises-tu au quotidien ?", reponse: "Ma stack est ultra complète, et l'IA est devenue un outil fantastique pour accélérer la recherche UX et l'idéation. Mais l'indispensable reste une solution d'UX Analytics : la data quanti dit ce qui se passe, mais le qualitatif et les session replays donnent le pourquoi. C'est le seul moyen d'isoler les vraies frictions et de sortir des hypothèses qui font mouche." },
       { section: "Ses inspirations", titreSection: "Qui inspire Salomé", question: "Qui t'inspire ?", reponse: "Je pense à l'ensemble des personnes que j'ai pu croiser tout au long de mon parcours : mes managers, mes collègues et les équipes en agence. Et je dois avouer qu'il y a un vrai fit avec les experts d'Air360 ! Pour progresser, le mot d'ordre c'est la curiosité, surtout dans le digital où tout évolue ultra vite : lire des livres ou des livres blancs, participer à des webinars et à des journées dédiées au CRO ou au digital, faire une veille active sur LinkedIn en suivant les experts du secteur." },
       { section: "mindset", question: "Ta philosophie au quotidien ?", titre: "Sans donnée, vous n'êtes qu'une personne de plus avec une opinion.", auteur: "W. Edwards Deming", reponse: "Ça rappelle de garder de l'humilité face aux certitudes et de toujours laisser le dernier mot à l'utilisateur." },
-      { section: "Ses KPIs", titreSection: "Les KPIs que Salomé regarde (et ceux qu'elle évite)", question: "Ton KPI préféré, le plus négligé, le plus mal utilisé ?", reponse: "Mon préféré, c'est le RPV : ça mesure la vraie création de valeur, pas juste une vente isolée. La métrique trop souvent négligée, c'est le taux d'engagement UX (interactions réelles, scroll qualifié), qui révèle les frictions très tôt. Et le plus mal utilisé reste le taux de conversion global : il ne veut rien dire sans segmentation par source ou intention." },
+      { section: "Ses KPIs", titreSection: "Les KPIs que Salomé regarde (et ceux qu'elle évite)", question: "Ton KPI préféré, le plus négligé, le plus mal utilisé ?", reponse: ["Mon préféré, c'est le RPV : ça mesure la vraie création de valeur, pas juste une vente isolée.", "La métrique trop souvent négligée, c'est le taux d'engagement UX (interactions réelles, scroll qualifié), qui révèle les frictions très tôt.", "Et le plus mal utilisé reste le taux de conversion global : il ne veut rien dire sans segmentation par source ou intention."] },
       { section: "Le mythe à déconstruire", titreSection: "Pourquoi un bon taux de conversion ne fait pas tout", question: "Le mythe à déconstruire ?", reponse: "Croire qu'un bon taux de conversion fait tout. Optimiser une étape pour faire grimper un chiffre à court terme, c'est facile, mais si ça détruit la valeur client, l'expérience globale ou génère des retours, c'est perdant." },
       { section: "La tendance qui l'enthousiasme", titreSection: "L'IA générative au service de la recherche UX", question: "La tendance qui t'enthousiasme le plus ?", reponse: "L'arrivée de l'IA générative appliquée à la recherche UX et à la personnalisation. Pouvoir modéliser des comportements ou analyser de la donnée qualitative à grande échelle sans perdre en finesse, c'est un vrai booster pour nous concentrer sur la stratégie." },
       { section: "L'e-commerce dans 3 ans", titreSection: "Vers un e-commerce hyper-personnalisé et prédictif", question: "Comment vois-tu l'e-commerce dans 3 ans ?", reponse: "Je vois un e-commerce encore plus hyper-personnalisé et prédictif. On sortira enfin du parcours linéaire classique : l'expérience s'adaptera en temps réel au contexte, à l'intention et au comportement d'achat précis de chaque utilisateur." },
@@ -245,7 +246,7 @@ window.INTERVIEWS = [
       { section: "Et demain ?", titreSection: "Où Salomé se voit dans 3 à 5 ans", question: "Où te vois-tu dans 3 à 5 ans ?", reponse: "Je me vois en cabinet de conseil ou en agence pour accompagner des clients variés et diffuser cette culture data CRO à plus grande échelle. J'aimerais relever des défis plus poussés sur la personnalisation et l'intégration de l'IA pour automatiser la recherche UX. Pour passer au niveau d'après, j'aimerais développer mes compétences en Product Management et en stratégie d'expérimentation globale : structurer des programmes CRO complexes à l'échelle d'une organisation, piloter des équipes transversales et lier encore plus directement nos tests aux enjeux financiers et business. Côté entreprise, une structure avec une forte culture produit et data (ou, soyons honnêtes, un éditeur d'outils d'UX Analytics ambitieux comme Air360 ! 😉)." },
       { section: "Libre antenne", titreSection: "Le CRO, un sport d'équipe", question: "Un dernier mot ?", reponse: "Le CRO est un sport d'équipe. On peut avoir la meilleure stack technique et la donnée la plus propre du monde : si on n'embarque pas les designers, les développeurs et les équipes produit dans la démarche, les insights restent au placard. La vraie victoire en CRO, ce n'est pas juste de réussir un A/B test, c'est d'amener toute une entreprise à se poser les bonnes questions, à tester ses hypothèses et à placer l'expérience utilisateur au cœur de chaque décision business." }
     ],
-    marques: ["CEWE", "Croix-Rouge française", "Orange"],
+    marques: ["Cewe", "Croix-Rouge française", "Orange"],
     outils: [{ nom: "Air360", usage: "UX Analytics : le qualitatif et les session replays donnent le pourquoi des frictions" }],
     mentors: [],
     ressources: [{ titre: "Don't Make Me Think", type: "book", auteur: "Steve Krug", lien: "", image: "images/inspirations/dont-make-me-think.jpg", raison: "Je conseille de lire « Don't Make Me Think » de Steve Krug ou des livres blancs.", relation: "recommends" }],
@@ -253,5 +254,241 @@ window.INTERVIEWS = [
     methode: { titre: "Le protocole de Salomé avant chaque test", synthese: true, etapes: [{ titre: "Croiser les sources", texte: "Data quantitative et qualitative (session replays, appels clients, équipes support) avant toute hypothèse." }, { titre: "Poser une vraie hypothèse", texte: "Jamais de test basé uniquement sur du ressenti ou une seule métrique." }, { titre: "Prioriser", texte: "Passer chaque idée dans une grille de priorisation type ICE pour éviter les choix à l'affect." }, { titre: "Apprendre de chaque résultat", texte: "Un test négatif n'est jamais un échec : c'est une donnée qui évite une mauvaise décision à grande échelle." }] },
     aRetenir: { synthese: true, points: [{ titre: "La qualité avant le volume.", texte: "Moins de tests pour tester, plus d'hypothèses solides et priorisées." }, { titre: "Le quanti dit quoi, le quali dit pourquoi.", texte: "Croiser les deux est le seul moyen d'isoler les vraies frictions." }, { titre: "Le CRO est un sport d'équipe.", texte: "Sans designers, développeurs et équipes produit embarqués, les insights restent au placard." }] },
     motsCles: ["Apprentissage"]
+  },
+  {
+    slug: "lisa-kolodziejczak",
+    metier: "ux",
+    nom: "Lisa Kolodziejczak",
+    poste: "UX Product Designer",
+    entreprise: "Maison de Haute Joaillerie",
+    chez: "dans une",                    // « UX Product Designer dans une Maison de Haute Joaillerie »
+    entrepriseMasquee: true,             // Lisa ne nomme pas sa Maison actuelle (validé par Robin le 2026-12-04) : libellé générique affiché, absent du défilé de l'accueil, sans logo ni donnée structurée
+    typeProfil: "annonceur",
+    secteur: "Luxe",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 4,
+    featured: true,
+    photo: "images/interviews/lisa-kolodziejczak.jpg",
+    photos: [],
+    lienLinkedin: "",                    // À FOURNIR
+    expertises: ["UX", "CRO", "Data"],
+    citation: "Le meilleur hack, c'est de toujours aller chercher l'inconfort.",
+    accroche: "On ne peut pas optimiser et créer des variations impactantes sans l'UX et la user research.",
+    intro: "Lisa Kolodziejczak est UX Product Designer dans une Maison de Haute Joaillerie. Passée par la web analyse et le CRO chez Decathlon Pro, puis par l'agence chez Welyft, elle garde un réflexe data driven et l'utilisateur au centre. Elle teste aujourd'hui les générateurs de design IA pour se consacrer à la recherche utilisateur. Sa conviction : pas de CRO sans UX.",
+    careerPath: [
+      { etape: "Decathlon Pro", type: "experience", detail: "Web analyste & chargée de CRO", phase: "Premier emploi" },
+      { etape: "Welyft", type: "experience", detail: "Agence data marketing", phase: "Agence" },
+      { etape: "Maison de Haute Joaillerie", type: "experience", detail: "UX Product Designer", phase: "Aujourd'hui" }
+    ],
+    reponses: [
+      { section: "parcours", question: "Expériences", reponse: ["Web analyste / chargée de CRO · Decathlon Pro", "Agence data marketing · Welyft", "UX Product Designer · Maison de Haute Joaillerie"] },
+      { section: "Son parcours", titreSection: "Du CRO à l'UX : le parcours de Lisa", question: "Ton parcours ?", reponse: "J'ai commencé en tant que web analyste / chargée de CRO chez Decathlon Pro (filiale BtoB de Decathlon). Cette première expérience m'a permis d'acquérir directement un mindset data driven et de toujours placer l'utilisateur au centre de mes réflexions. Quelles sont ses frictions, ses besoins, ses motivations : mon objectif est de toujours me mettre à la place de l'utilisateur. J'ai ensuite rejoint Welyft, une agence spécialisée en data marketing, experte de l'expérience digitale, de la data à l'expérimentation. Travailler pour des clients différents, avec des organisations et des enjeux différents, a été super formateur. Je recommande à tout le monde de passer par l'agence : ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes. Aujourd'hui, j'ai l'opportunité de développer une nouvelle expertise en tant qu'UX Product Designer au sein d'une Maison de Haute Joaillerie." },
+      { section: "Ce qu'elle a appris", titreSection: "Pourquoi Lisa se remet toujours en question", question: "Tes succès et apprentissages ?", reponse: "Toujours se remettre en question et être ouvert d'esprit : chacun a un point de vue, une expérience différente, et c'est super enrichissant de confronter son avis et ses connaissances avec d'autres personnes pour toujours apprendre et se challenger." },
+      { section: "Son plus gros challenge", titreSection: "Le défi des équipes en silos", question: "Le plus gros challenge que tu observes ?", reponse: "Le plus gros challenge que j'observe, c'est le maillage des différentes expertises pour créer des expériences digitales ambitieuses : souvent, les équipes sont très silotées entre les experts data, CRO, UX, les équipes business ou encore les équipes tech. Créer une organisation résolument tournée vers l'expérience digitale, data driven, tout en alliant la vision business, est souvent compliqué." },
+      { section: "Ses inspirations", titreSection: "Pourquoi Lisa se nourrit de contenus sur son secteur", question: "Qu'est-ce qui t'inspire ?", reponse: "Ma philosophie de travail, c'est vraiment de toujours me challenger, aller chercher l'extra mile pour rester ambitieuse et toujours apprendre. Pour les contenus, je consomme beaucoup de contenus secteur (le Journal du Luxe, le podcast de Pauline Laigneau & co pour ma part) : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large. Souvent, quand on travaille dans le digital, on pense plus hard skills, et c'est important, mais prendre de la hauteur permet aussi de nourrir ses réflexions, de penser différemment son métier et de mieux comprendre les enjeux business de son entreprise." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "Les générateurs de design IA pour libérer du temps", question: "Ce qui t'intéresse en ce moment ?", reponse: "Ce que je trouve super intéressant en ce moment, c'est de tester les AI design generators. Je suis passée côté UX depuis quelques mois et, pour être honnête, être une pro de Figma et faire de la prod pure de wireframes et de prototypes, ce n'est pas vraiment ce qui m'intéresse dans mon métier. Ce qui m'anime, c'est plutôt de concevoir et d'imaginer des UX intéressantes : se dégager du temps en passant par Lovable ou Claude Design est donc super intéressant pour approfondir la user research, comprendre la stratégie avec les équipes business, réfléchir à l'ensemble des enjeux, etc." },
+      { section: "conseil", titreSection: "Le conseil de Lisa pour progresser vite", question: "Ton meilleur hack ?", titre: "Va chercher l'inconfort.", reponse: "Le meilleur hack, c'est de toujours aller chercher l'inconfort : si on est à l'aise, c'est qu'on maîtrise. Allez chercher des projets, des missions sur lesquels vous savez que vous serez challengés et que vous allez découvrir de nouvelles choses. Ça permet d'apprendre super vite ! Deuxième hack bonus : ce qui est assez important dans le monde pro au global, c'est le relationnel. C'est super important de s'intéresser aux gens, de poser des questions à des personnes d'autres équipes (vos interlocuteurs ou non) : ça nourrit votre réflexion, ça vous permet de sortir de votre prisme et de votre réalité, et de comprendre aussi les enjeux des autres métiers." },
+      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans l'UX", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans l'UX, ce n'est plus du CRO : on ne peut pas optimiser et créer des variations impactantes sans l'UX et la user research." }
+    ],
+    marques: ["Decathlon Pro", "Welyft"],
+    outils: [
+      { nom: "Lovable", usage: "Tester les AI design generators pour se dégager du temps et approfondir la user research" },
+      { nom: "Claude Design", usage: "Tester les AI design generators pour se dégager du temps et approfondir la user research" }
+    ],
+    mentors: [],
+    ressources: [
+      { titre: "Le podcast de Pauline Laigneau", type: "podcast", auteur: "Pauline Laigneau", lien: "", image: "images/logos/pauline.webp", raison: "Je consomme beaucoup de contenus secteur : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large.", relation: "follows" },
+      { titre: "Journal du Luxe", type: "media", auteur: "", lien: "", image: "", raison: "Prendre de la hauteur permet de nourrir ses réflexions et de mieux comprendre les enjeux business de son entreprise.", relation: "follows" }
+    ],
+    sujets: ["IA", "Recherche utilisateur", "Organisation", "Luxe"],
+    methode: null,
+    aRetenir: { synthese: true, points: [{ titre: "Aller chercher l'inconfort.", texte: "Les missions où l'on sait qu'on sera challengé sont celles qui font apprendre le plus vite." }, { titre: "Casser les silos.", texte: "Le vrai défi : faire travailler ensemble data, CRO, UX, business et tech." }, { titre: "Pas de CRO sans UX.", texte: "Sans UX ni user research, pas de variations vraiment impactantes." }] },
+    motsCles: ["UX"]
+  },
+  {
+    slug: "baptiste-bugnicourt",
+    metier: "cro",
+    nom: "Baptiste Bugnicourt",
+    poste: "Responsable CRO",            // validé par Robin le 2026-12-04
+    entreprise: "Cofidis",
+    typeProfil: "annonceur",
+    secteur: "Crédit & assurance",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 6,                           // décalé : Chaza est #05 dans le post LinkedIn
+    featured: true,
+    photo: "images/interviews/baptiste-bugnicourt.jpg",
+    photos: [],
+    lienLinkedin: "",                    // À FOURNIR
+    expertises: ["CRO", "Experimentation", "Data", "UX"],
+    citation: "L'IA doit rester un accélérateur opérationnel, pas un cache-misère stratégique.",
+    accroche: "Il ne faut pas avoir d'a priori sur les résultats que peuvent donner des petites variations de parcours.",
+    intro: "Baptiste pilote le CRO des parcours de suivi de la demande de crédit chez Cofidis. Son profil hybride, technique, commerce puis digital, consolidé par une alternance chez Bonduelle, l'aide à parler le même langage que les équipes tech et business. Sa conviction : un test gagnant doit partir vite en production.",
+    careerPath: [
+      { etape: "BTS Systèmes Numériques", type: "formation" },
+      { etape: "Licence développement commercial", type: "formation" },
+      { etape: "Université Catholique de Lille", type: "formation", detail: "Master Marketing Digital" },
+      { etape: "Bonduelle", type: "experience", detail: "Alternance" },
+      { etape: "Cofidis", type: "experience", detail: "CRO des parcours de demande de crédit", phase: "Aujourd'hui" }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["BTS Systèmes Numériques", "Licence en développement commercial", "Master Marketing Digital · Université Catholique de Lille"] },
+      { section: "parcours", question: "Expériences", reponse: ["Alternance · Bonduelle", "CRO des parcours de demande de crédit · Cofidis"] },
+      { section: "Son profil hybride", titreSection: "Technique, commerce, digital : le triptyque de Baptiste", question: "Ton parcours et ta formation ?", reponse: "Mon parcours est un profil hybride, qui fait ma force aujourd'hui. La technique : un BTS Systèmes Numériques. L'objectif initial était une école d'ingénieur, mais j'en ai surtout tiré un bagage technique (bases de données, architecture web) qui m'est souvent utile aujourd'hui. Le business : une licence en développement commercial pour comprendre la négociation et les leviers de croissance des ventes. Le digital : un Master en Marketing Digital à l'Université Catholique de Lille, le vrai tremplin, mêlant théorie marketing et socle technique (SEO, e-commerce, acquisition). Le résultat ? Ce triptyque technique, commerce, digital, consolidé par mon alternance chez Bonduelle, me permet aujourd'hui de faire le pont entre les enjeux stratégiques et opérationnels, et de parler le même langage que toutes les parties prenantes, qu'elles soient tech ou business." },
+      { section: "declic", titreSection: "Comment Baptiste est arrivé dans le digital", question: "Quel a été ton déclic ?", reponse: "J'ai toujours eu une vraie passion pour l'innovation et les nouvelles technologies. Mais le vrai déclic s'est fait en deux étapes. L'intuition : lors de recherches personnelles, j'ai découvert le marketing digital. Quand j'ai trouvé le Master de la « Catho », j'ai tout de suite senti que c'était ma voie. La confirmation : mon alternance. C'est véritablement sur le terrain, en plongeant les mains dans le e-commerce, que j'ai eu le déclic final et que j'ai su que j'étais exactement là où je devais être." },
+      { section: "La leçon apprise sur le tas", titreSection: "Pourquoi Baptiste s'est formé à la web analyse", question: "Quelle compétence as-tu apprise sur le tas ?", reponse: "La web analyse. J'avais été formé sur GA en master, mais je n'étais pas vraiment prêt à utiliser un logiciel différent et des données très spécifiques à Cofidis et au crédit. Au fil des années, j'ai observé et appris des experts analytics. Ça me passionne. Aujourd'hui, je suis capable en toute autonomie de récupérer les données nécessaires, de faire des graphs et de construire des dashboards au service du CRO." },
+      { section: "Sa plus belle réussite", titreSection: "Le suivi de la demande de crédit chez Cofidis", question: "Ta plus belle réussite ?", reponse: "Avoir contribué au développement d'une fonctionnalité ultra stratégique chez Cofidis : le suivi de la demande de crédit. J'ai eu la liberté d'imaginer et de concevoir les différents parcours client qui offrent aujourd'hui une expérience digitale performante pour suivre et compléter la demande de crédit. C'est un parcours au centre de la transformation digitale de l'entreprise, très challengeant et très suivi par les différents services. Je suis aujourd'hui en responsabilité CRO de ces parcours." },
+      { section: "Sa plus grande surprise", titreSection: "Le pouvoir des petites variations", question: "Ta plus grande surprise depuis que tu fais du CRO ?", reponse: "Qu'il ne faut pas avoir d'a priori sur les résultats que peuvent donner des petites variations de parcours, car ce sont souvent elles qui provoquent les plus gros gains." },
+      { section: "Sa définition du CRO", titreSection: "Le CRO, de la connaissance client avant tout", question: "Quelle est ta définition du CRO ?", reponse: "Quand je pense CRO, je pense à un objectif : maximiser la conversion des parcours. Mais je pense surtout à « connaissance client » et à « expérience utilisateur », qui sont des moyens. Pour atteindre mes objectifs CRO, je veux expérimenter, tester, interviewer mes clients, connaître leurs motivations mais aussi leurs freins. Une expérimentation digitale méthodique (tests utilisateurs, A/B tests, analyse de données…) et une bonne vélocité d'apprentissage sont pour moi clés." },
+      { section: "Son plus gros challenge", titreSection: "Savoir quoi faire varier, et dans quel ordre", question: "Le plus gros challenge du CRO ?", reponse: "Savoir sur quels critères faire varier les parcours, le fond ? la forme ? Et savoir prioriser les axes d'expérimentation. Il faut se faire des convictions et axer ses recherches en fonction de ça. Même si on prend en compte des données chiffrées pour prouver la pertinence de nos actions, il y a toujours une part d'instinct personnel, je trouve." },
+      { section: "Sa stack", titreSection: "Les outils et extensions de Baptiste", question: "Quels outils utilises-tu au quotidien ?", reponse: "Figma au quotidien, pour cartographier les parcours et les nombreuses pages qui les composent. Piano Analytics, accompagné par les web analysts : une source inépuisable d'apprentissages. AB Tasty pour des petits tests nécessitant peu de dév. Et deux extensions Chrome basiques mais indispensables : celle de Piano Analytics, qui permet d'obtenir les données d'une page en un clic (visites, taux de rebond, temps passé…), et un simulateur de téléphone pour visualiser les pages web sous un vrai format mobile, même si ça ne vaut pas un vrai test mobile. Sa fonctionnalité de capture d'écran est top pour partager aux collègues ou faire des présentations avec le mockup mobile." },
+      { section: "Ses inspirations", titreSection: "Où Baptiste va chercher l'inspiration CRO", question: "Quels contenus recommandes-tu ?", reponse: "Pour progresser en culture IA, la newsletter Génération IA de Benoît Raphaël. Pour progresser en CRO, je conseillerais de suivre les responsables CRO sur LinkedIn, qui pour certains publient régulièrement sur le sujet. Autre moyen de s'inspirer : les webinaires et évènements physiques des agences et des SaaS. Je reçois les infos de Converteo, Kameleoon, AB Tasty et Contentsquare, qui permettent de s'inspirer des use cases de leurs clients." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "La Vibe Experimentation, à tester pour de vrai", question: "La tendance qui t'enthousiasme le plus ?", reponse: "La Vibe Experimentation (la PBX, Prompt-Based Experimentation, chez Kameleoon par exemple). Ce type d'outil permet de créer des tests directement sur son site, en échangeant avec l'IA dans une interface conversationnelle classique. Je n'utilise pas aujourd'hui ce genre d'outil, mais j'aimerais l'expérimenter et savoir si ça marche vraiment ou si c'est juste beau sur le papier." },
+      { section: "L'e-commerce dans 3 ans", titreSection: "Des parcours pensés pour les humains… ou pour les agents IA ?", question: "Comment vois-tu l'e-commerce dans 3 ans ?", reponse: "Assez compliqué de me faire un avis tranché, mais j'espère qu'en tant que marketeur on travaillera toujours sur des parcours client humains… alors que les agents IA menacent le trafic humain sur les sites. Est-ce que demain on devra tout imaginer pour une lecture par les machines ? Les robots ?" },
+      { section: "conseil", titreSection: "Le conseil de Baptiste pour se lancer", question: "Ton conseil à quelqu'un qui veut se lancer ?", titre: "Ne pas avoir d'a priori et se mettre à la place du client.", reponse: "Et aimer analyser les chiffres : c'est ce qui assoit sa posture, ce qui fait apprendre tous les jours." },
+      { section: "Sa secret sauce", titreSection: "Être un caméléon", question: "Ta secret sauce ?", reponse: "Je dirais qu'il faut être un caméléon : s'adapter aux situations, se mettre « à la place de », s'adapter aux profils des gens avec qui on travaille, vulgariser le digital et apprendre des choses aux gens. Ça permet pour moi d'embarquer tous les interlocuteurs vers un objectif commun. Mon hack, comme dans tout : être proactif, aller voir les gens qui peuvent nous faire avancer, ceux qui ont les infos, les chiffres. Être en contact avec beaucoup de corps de métier différents enrichit vraiment l'évolution pro." },
+      { section: "Waouh ou aïe ?", titreSection: "Prototyper vite sans oublier l'humain", question: "Face au futur du digital : waouh ou aïe ?", reponse: "Les deux. Waouh pour la vitesse à laquelle on peut désormais prototyper et tester des idées. Aïe si on oublie que derrière chaque session, il y a un humain avec ses doutes, ses émotions et ses contraintes réelles." },
+      { section: "hottake", titreSection: "Comment Baptiste voit l'IA dans le CRO", question: "Franchement, on n'en fait pas trop avec l'IA ?", ouiContexte: "pour cocher une case", oui: "Quand on veut en mettre partout juste pour cocher une case ou remplacer l'empathie client.", nonContexte: "pour gagner en vélocité", non: "Quand elle sert à gagner en vélocité sur l'exécution, comme la Vibe Experimentation ou l'analyse de données brutes. L'IA doit rester un accélérateur opérationnel, pas un cache-misère stratégique." },
+      { section: "Et demain ?", titreSection: "Où Baptiste se voit dans 3 à 5 ans", question: "Où te vois-tu dans 3 à 5 ans ?", reponse: "Je ne m'étais jamais imaginé travailler dans le crédit et l'assurance. Pourtant, aujourd'hui, j'apprécie les défis à relever dans ce secteur, ce qui ne m'empêche pas d'avoir la curiosité de découvrir autre chose. Je me verrais bien changer de secteur d'activité, dans le e-commerce, pour travailler des expériences et des problématiques client différentes. Je suis curieux et j'essaie de ne pas avoir d'a priori. J'aimerais aussi faire mes preuves afin d'avoir l'opportunité d'aller travailler à l'étranger et d'améliorer mon niveau d'anglais. Les secteurs du sport, de l'outdoor, du voyage ou des transports m'attirent particulièrement, idéalement avec une dimension écoresponsable. Étant moi-même pratiquant (marathon, trail, bivouac en autonomie, bikepacking), je connais la réalité du terrain et l'exigence que l'on attend du matériel et des parcours d'achat dans ces univers." },
+      { section: "Libre antenne", titreSection: "Pourquoi un test gagnant ne doit pas dormir dans le backlog", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans mise en production rapide, ce n'est plus du CRO. Laisser un test gagnant dormir six mois dans un backlog, c'est se priver de gains immédiats et prendre le risque de livrer une expérience déjà périmée." }
+    ],
+    marques: ["Cofidis", "Bonduelle"],
+    outils: [
+      { nom: "Figma", usage: "Cartographier les parcours et les nombreuses pages qui les composent" },
+      { nom: "Piano Analytics", usage: "Avec les web analysts, une source inépuisable d'apprentissages ; l'extension Chrome donne les données d'une page en un clic" },
+      { nom: "AB Tasty", usage: "Des petits tests nécessitant peu de développement" }
+    ],
+    mentors: [
+      { nom: "Jérémie Cayla", relation: "mentor", expertise: "", organisation: "Bonduelle", citation: "Mon tuteur d'alternance en master, qui m'a permis de comprendre que j'avais trouvé ma voie. C'est avec lui que j'ai commencé à apprendre le rôle d'expert digital.", lienLinkedin: "", photo: "images/inspirations/jeremie-cayla.jpg" }
+    ],
+    ressources: [
+      { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" }
+    ],
+    sujets: ["IA", "Vibe Experimentation", "Agents IA", "Web analyse", "Priorisation"],
+    methode: null,
+    aRetenir: { synthese: true, points: [{ titre: "Pas d'a priori.", texte: "Ce sont souvent les petites variations de parcours qui donnent les plus gros gains." }, { titre: "Être un caméléon.", texte: "S'adapter à chaque interlocuteur et vulgariser le digital pour embarquer tout le monde." }, { titre: "Livrer vite.", texte: "Un test gagnant qui dort six mois dans un backlog, ce sont des gains perdus." }] },
+    motsCles: ["Mise en production rapide"]
+  },
+  {
+    slug: "chaza-shqeif",
+    metier: "cro",
+    nom: "Chaza Shqeif",
+    poste: "Spécialiste CRO & Product",
+    entreprise: "",
+    entrepriseMasquee: true,             // Confidentialité stricte : aucun employeur, passé ou actuel, ni montant. Seule formule autorisée par Chaza : « un e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois »
+    typeProfil: "annonceur",
+    secteur: "",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 5,                           // NextGen #05 dans le post LinkedIn de Robin
+    featured: true,
+    photo: "images/interviews/chaza-shqeif.jpg",
+    photos: [],
+    lienLinkedin: "https://fr.linkedin.com/in/chaza-shqeif",
+    expertises: ["CRO", "Product", "Experimentation"],
+    citation: "Je ne cherche pas un test positif. Je cherche où il est positif.",
+    accroche: "Ce n'est pas parce qu'un produit est beau qu'il est compris.",
+    intro: "Chaza Shqeif est spécialiste CRO & Product. Après un master en gestion de projets culturels et des années dans la culture, elle a suivi un bootcamp Product Owner, puis piloté la feuille de route CRO d'un e-commerce de cosmétique naturelle. Sa méthode « Diagnostic-First » part toujours d'un problème prouvé. Sa conviction : pas de CRO sans écoute.",
+    careerPath: [
+      { etape: "Université Bordeaux Montaigne", type: "formation", detail: "Master gestion de projets culturels" },
+      { etape: "Secteur culturel", type: "experience", detail: "Projets culturels et associatifs", phase: "Culture", anonyme: true },
+      { etape: "Oreegami", type: "formation", detail: "Bootcamp Product Owner", phase: "Reconversion" },
+      { etape: "E-commerce de cosmétique naturelle", type: "experience", detail: "Product Owner & spécialiste CRO", phase: "CRO", anonyme: true }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["Master gestion de projets culturels · Université Bordeaux Montaigne", "Bootcamp Product Owner · Oreegami", "Conversion Optimization (Google), Heuristic Evaluation (CXL), GA4"] },
+      { section: "parcours", question: "Expériences", reponse: ["Projets culturels et associatifs", "Product Owner & spécialiste CRO · e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois"] },
+      { section: "Son parcours", titreSection: "De la culture au CRO : le parcours de Chaza", question: "Ton parcours et ta formation ?", reponse: "Mon parcours n'est pas classique. J'ai fait un master en gestion de projets culturels à l'Université Bordeaux Montaigne, puis j'ai travaillé dans la culture. Ce métier m'a appris à mettre le public au centre, et à faire travailler ensemble des gens très différents. C'est le cœur du CRO. J'ai suivi un bootcamp Product Owner chez Oreegami. Puis je suis entrée dans un e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois, comme Product Owner et spécialiste CRO. J'y ai construit et piloté la feuille de route CRO avec les équipes UX, e-merchandising et dev, et lancé une trentaine de tests A/B en un an et demi." },
+      { section: "declic", titreSection: "Comment Chaza est arrivée dans le CRO", question: "Quel a été ton déclic ?", reponse: "Le déclic est venu quand j'ai découvert l'UX et l'agilité. J'ai eu une sensation de déjà-vu. Dans les projets culturels et associatifs, on fait la même chose : on essaie, on écoute le public, on ajuste. L'UX et l'agilité, c'est ça, avec des données en plus. Je n'ai pas changé de valeurs, j'ai changé d'outils." },
+      { section: "La leçon apprise sur le tas", titreSection: "Apprendre à traduire", question: "Ce que tu as appris sur le tas ?", reponse: "Traduire. Un même test, je devais l'expliquer à l'équipe UX, à l'e-merchandising et aux dev, chacun avec ses mots et ses priorités. J'ai même appris un peu de code (HTML, CSS, JavaScript) pour mieux travailler avec les dev. En sortant d'un master culture, je ne l'aurais jamais imaginé !" },
+      { section: "Sa plus belle réussite", titreSection: "Une recherche qui montre les best-sellers en image", question: "Ta réussite préférée ?", reponse: "Ma réussite préférée part d'une phrase. Les avis clients et les retours NPS répétaient : « je ne trouve pas ». Les chiffres allaient dans le même sens : peu de clics sur les suggestions de recherche, beaucoup de recherches sans résultat. Et les heatmaps montraient que les gens se jetaient sur la barre de recherche. En regardant les mots les plus cherchés, j'ai compris que les gens savaient très bien ce qu'ils voulaient : les produits phares. Le problème venait de la réponse du site. On montrait du texte. J'ai testé les best-sellers en image contre du texte : +2 % de CA par visite, et le taux de clic sur la recherche est passé d'environ 5 % à 8 %." },
+      { section: "Son plus gros défi", titreSection: "Remettre de l'ordre dans le panier", question: "Le projet qui t'a le plus challengée ?", reponse: "Le panier. Il affichait trois prix en même temps, tous en gras : total, TVA, livraison. Les gens étaient perdus. J'ai remis de l'ordre dans ces prix. Et j'ai ajouté une barre qui montre combien il manque pour la livraison gratuite quand on est en dessous. Une aide pour ajouter un produit, pas une pression pour acheter. Résultat : +5 % de passage au paiement, +3 % de CA sur desktop, et un panier moyen en hausse sur tous les segments. Ce que j'en ai appris : conversion, panier moyen et fréquence d'achat sont trois leviers différents. Il faut savoir lequel on vise avant de tester." },
+      { section: "Un échec qui l'a fait grandir", titreSection: "Un test perdant qui change de cap", question: "Un échec qui t'a appris ?", reponse: "On a déplacé le bouton « ajouter au panier » sur les fiches produit afin de mettre en avant la livraison. Aucun effet. Ce test nous a montré que le bouton n'était pas le problème. Les gens ne comprenaient déjà pas assez le produit pour l'acheter. Alors on a changé de cap : on a remplacé les longues descriptions par les bénéfices clés, faciles à lire. Un test perdant qui change la direction du programme vaut plus qu'un test gagnant à +0,5 %." },
+      { section: "Sa plus grande surprise", titreSection: "Gagnant sur mobile, perdant sur desktop", question: "Ta plus grande surprise ?", reponse: "Le test sur la recherche. +2 % au global… mais +4 % sur mobile et −4 % sur desktop. La même idée gagnait sur un écran et perdait sur l'autre. Si on avait tout déployé, on aurait perdu de la valeur sur la moitié du trafic. On l'a déployé seulement sur mobile. Depuis, je ne cherche plus un test positif. Je cherche où il est positif." },
+      { section: "Sa définition du CRO", titreSection: "Trouver où le parcours casse, et pour qui", question: "Ta définition du CRO et ses challenges ?", reponse: "Le CRO, c'est trouver où le parcours casse, pour qui, et comment le réparer. Le plus gros challenge, c'est de prioriser. On a toujours trop d'idées ! Le risque, c'est de tester ce qui est facile et rapide à mettre en place au lieu de ce qui compte pour l'entreprise. C'est pour cette raison que j'adapte ma matrice de priorisation aux objectifs visés. Le deuxième challenge, c'est l'analyse : un chiffre global peut cacher un gagnant et un perdant." },
+      { section: "Ses inspirations", titreSection: "Qui inspire Chaza", question: "Qui t'inspire ?", reponse: "Lucia van den Brink. Elle a cofondé Women in Experimentation, une communauté de femmes dans l'expérimentation, et fondé The Initial. Elle enseigne aussi chez CXL, où j'ai suivi ma formation en expérimentation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin. Les contenus que je recommande : CXL, la newsletter Wetalk de Clément Hornec, Nielsen Norman Group, Baymard Institute, Reforge, The Rundown AI, les réseaux sociaux (c'est important de savoir ce qui se dit sur votre secteur), et par-dessus tout : les avis clients de votre propre site, c'est la ressource la plus précieuse." },
+      { section: "mindset", titreSection: "La philosophie de Chaza", titre: "Ce n'est pas parce qu'un produit est beau qu'il est compris.", auteur: "Chaza Shqeif", reponse: "Si les gens ne comprennent pas le produit, ils ne l'achètent pas. L'utilisateur doit rester au centre." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "L'IA pour lire les retours clients", question: "La tendance qui t'enthousiasme ?", reponse: "L'IA pour lire les retours clients. Trier des milliers d'avis et repérer les phrases qui reviennent, en quelques minutes. Avant, on n'avait pas le temps. Maintenant, on n'a plus d'excuse pour ne pas écouter." },
+      { section: "L'e-commerce dans 3 ans", titreSection: "Le CRO, de « bonus » à « indispensable »", question: "L'e-commerce dans 3 ans ?", reponse: "La publicité coûte de plus en plus cher, et le GEO prend de plus en plus de place. Les marques ne pourront plus seulement acheter du trafic. Elles devront mieux convertir celui qu'elles ont déjà. Le CRO va passer de « bonus » à « indispensable »." },
+      { section: "Le mythe à déconstruire", titreSection: "Le CRO n'est pas une liste de bonnes pratiques", question: "Le mythe à déconstruire ?", reponse: "« Le CRO, c'est appliquer des bonnes pratiques. » Une bonne pratique, c'est ce qui a marché chez quelqu'un d'autre. Sur un même site, la même idée peut gagner sur mobile et perdre sur desktop. Pour moi, le CRO sert d'abord à réduire les risques : vérifier une idée avant de la déployer partout." },
+      { section: "Ses KPI", titreSection: "Les KPI préférés, négligés et mal utilisés de Chaza", question: "Tes KPI ?", reponse: ["Le préféré : le CA par visite, toujours découpé par segment (mobile, desktop, première visite, clientèle fidèle…).", "Le plus négligé : le panier moyen. Le panier moyen et la fréquence d'achat sont des leviers à part entière.", "Le plus mal utilisé : le taux de conversion seul. On peut le faire monter en vendant moins cher… et perdre de l'argent."] },
+      { section: "Ce qu'elle changerait", titreSection: "Une communauté CRO pour les profils intermédiaires", question: "Ce que tu changerais ?", reponse: "Il manque une vraie communauté CRO pour les profils entre junior et confirmé·e. On a passé les bases, on n'est pas encore expert·e, et c'est là qu'on a le plus de questions." },
+      { section: "Et demain ?", titreSection: "Où Chaza se voit dans 3 à 5 ans", question: "Où te vois-tu dans 3 à 5 ans ?", reponse: "En freelance, aux côtés des entreprises à impact, responsables et engagées. Elles paient cher pour attirer des visiteurs, et en perdent beaucoup en route. Je veux les aider à mieux convertir le trafic qu'elles ont déjà. Pour passer au niveau d'après, je veux approfondir la discovery et la recherche utilisateur, progresser en data analytics, et apprendre le métier d'entrepreneure." },
+      { section: "conseil", titreSection: "Le conseil de Chaza pour se lancer", question: "Ton conseil ?", titre: "Si vous venez d'un autre métier, ne le cachez pas.", reponse: "Moi, je viens de la culture. C'est là que j'ai appris à mettre le public au centre, et c'est devenu ma force en CRO. Et commencez par parler à vos utilisateurs et lire les avis clients, ce sont des mines d'or." },
+      { section: "Sa secret sauce", titreSection: "Lire chaque résultat par segment", question: "Ta secret sauce et ton hack ?", reponse: "Je lis chaque résultat par segment avant de dire « ça marche » : mobile, desktop, nouveau visiteur, client récurrent. C'est souvent là que se cachent les vraies réponses. Mon hack pour progresser vite : tenir un carnet de tests. Pour chaque test : l'idée, le résultat, et ce que j'en ai appris. Et relire surtout les tests perdants : ils en apprennent plus que les victoires." },
+      { section: "Sans filtre", titreSection: "Un beau site ne fait pas vendre", question: "Ce que tout le monde croit, et qui est faux ?", reponse: "Qu'un beau site fait vendre. Beau ne veut pas dire clair. Si les gens ne comprennent pas le produit, le plus beau design du monde ne les fera pas acheter. Et ce que personne n'ose dire : pour commencer le CRO, pas besoin d'attendre d'avoir beaucoup de moyens. Lire les avis clients, c'est gratuit. Et c'est souvent là que tout commence." },
+      { section: "L'IA, on en fait trop ?", titreSection: "L'IA sans la vision à 360°", question: "L'IA, on en fait trop ?", reponse: "Un peu, oui. L'IA aide à aller plus vite : trier des avis, repérer ce qui revient, préparer des hypothèses. Mais c'est en croisant avec les chiffres, les heatmaps, les enregistrements et les objectifs qu'on vise en interne qu'on décèle un problème. L'IA, c'est un bon outil, mais n'a pas la vision à 360° qu'un humain peut avoir." },
+      { section: "Le CRO, un travail d'atelier", titreSection: "Le CRO, c'est du sur-mesure", question: "Libre antenne", reponse: "J'ai une activité créative, je fais des œuvres à la main. Je vois le CRO comme un travail d'atelier. On observe la matière avant de la modeler. On fabrique ses propres outils, comme mon framework de priorisation. On retouche une œuvre plusieurs fois. Finalement le CRO, c'est du sur-mesure !" },
+      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans écoute", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans écoute, ce n'est plus du CRO. Écouter ce que les gens disent, et regarder ce qu'ils font." }
+    ],
+    marques: [],
+    outils: [],
+    mentors: [
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
+    ],
+    ressources: [
+      { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
+      { titre: "Wetalk", type: "newsletter", auteur: "Clément Hornec", lien: "", image: "", raison: "", relation: "recommends" },
+      { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "The Rundown AI", type: "newsletter", auteur: "", lien: "https://www.therundown.ai/", image: "", raison: "", relation: "recommends" }
+    ],
+    sujets: ["Priorisation", "Segmentation", "Voix du client", "IA", "Reconversion"],
+    methode: { titre: "Diagnostic-First", synthese: false, etapes: [
+      { titre: "Diagnostic", texte: "Les chiffres, un audit UX, et la voix des clients (avis, verbatims). Le mieux est de prévoir un temps pour s'entretenir avec des vrais utilisateurs, c'est de l'or." },
+      { titre: "Priorisation", texte: "Avec un framework de priorisation conçu selon l'objectif business et l'étape du funnel. On ne choisit pas au feeling." },
+      { titre: "Test A/B", texte: "" },
+      { titre: "Itération", texte: "On déploie ce qui marche, et on note ce qu'on apprend, même quand ça perd." }
+    ] },
+    aRetenir: { synthese: true, points: [{ titre: "Partir d'un problème prouvé.", texte: "Chiffres, audit UX et voix des clients avant toute solution." }, { titre: "Lire par segment.", texte: "Un résultat global peut cacher un gagnant sur mobile et un perdant sur desktop." }, { titre: "Assumer son parcours.", texte: "Venir d'un autre métier, comme la culture, peut devenir une force en CRO." }] },
+    motsCles: ["Écoute"]
+  },
+  {
+    slug: "laurine-perris",
+    metier: "analytics",
+    nom: "Laurine Perris",
+    poste: "Consultante confirmée Data & Optimisation",
+    entreprise: "Welyft",
+    typeProfil: "agence",
+    secteur: "Agence data marketing",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 7,                           // À CONFIRMER par Robin
+    featured: true,
+    photo: "images/interviews/laurine-perris.jpg", // source 200×200 : une photo plus grande serait plus nette
+    photos: [],
+    lienLinkedin: "https://fr.linkedin.com/in/laurine-perris-71464b174",
+    expertises: ["CRO", "Data"],
+    citation: "Le CRO sans méthodologie, ce n'est plus du CRO.",
+    accroche: "Ce sont vraiment les process qui permettent de garder le cap.",
+    intro: "Laurine Perris est consultante confirmée Data & Optimisation chez Welyft. Formée à l'IAE de Lille puis à Skema, elle a fait ses armes en alternance chez Decathlon Pro et Sisley avant de rejoindre l'agence pour approfondir le CRO et la data. Sa conviction : la rigueur des process permet de profiter de l'IA sans sacrifier la fiabilité.",
+    careerPath: [
+      { etape: "IAE de Lille", type: "formation", detail: "Master" },
+      { etape: "Skema", type: "formation", detail: "Master spécialisé Marketing Data" },
+      { etape: "Decathlon Pro", type: "experience", detail: "E-merchandiser en alternance" },
+      { etape: "Sisley", type: "experience", detail: "Cheffe de projet digital analytics en alternance" },
+      { etape: "Welyft", type: "experience", detail: "Consultante confirmée Data & Optimisation", phase: "Aujourd'hui" }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["Master · IAE de Lille", "Master spécialisé Marketing Data · Skema"] },
+      { section: "parcours", question: "Expériences", reponse: ["E-merchandiser en alternance · Decathlon Pro", "Cheffe de projet digital analytics en alternance · Sisley", "Consultante confirmée Data & Optimisation · Welyft"] },
+      { section: "Son parcours", titreSection: "De l'alternance à l'agence : le parcours de Laurine", question: "Ton parcours et ta formation ?", reponse: "J'ai fait des études liées au digital depuis ma première année post-bac, mais c'est mon master qui m'a vraiment spécialisée (IAE de Lille), puis mon master spécialisé en Marketing Data (Skema). Des années d'études que j'ai pu faire en alternance : d'abord chez Decathlon Pro en tant qu'e-merchandiser, puis chez Sisley en tant que cheffe de projet digital analytics, 2 expériences qui m'ont permis de voir des univers très différents. Puis j'ai intégré Welyft, car j'avais justement apprécié cette diversité d'expériences et je voulais surtout approfondir les sujets CRO/data." },
+      { section: "Son plus gros challenge", titreSection: "Garder de la rigueur quand tout bouge", question: "Le plus gros challenge du CRO ?", reponse: "Garder de la rigueur dans un environnement qui évolue en permanence. Les outils, les contextes clients et les tendances changent vite, et il est facile de se laisser emporter par la nouveauté ou l'urgence au détriment de la qualité des décisions. Ce sont vraiment les process qui permettent de garder le cap : insights solides, hypothèses structurées, grille de priorisation, etc. Ils permettent d'intégrer le meilleur des nouveautés, comme l'IA, sans sacrifier la fiabilité des résultats ni la qualité du travail." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "L'IA, bien utilisée", question: "Ce qui t'enthousiasme le plus ?", reponse: "Ce qui m'enthousiasme le plus aujourd'hui, c'est l'IA. C'est le plus gros changement du secteur, et bien utilisée, elle permet d'aller plus vite sans dégrader la qualité. On gagne du temps sur des tâches à faible valeur ajoutée, ce qui en libère pour aller plus loin dans l'analyse et concentrer les efforts là où ils comptent vraiment. Mais la rigueur est essentielle, car on peut faire tout et n'importe quoi. Les process deviennent encore plus importants qu'avant." },
+      { section: "conseil", titreSection: "Le conseil de Laurine pour se lancer", question: "Ton conseil pour se lancer ou évoluer ?", titre: "Rester curieux.", reponse: "Le secteur évolue vite, les pratiques aussi, et l'expérience utilisateur doit suivre. Aujourd'hui, les moyens de se former sont nombreux : webinars, articles, communautés, IA... Il ne faut pas hésiter à s'en servir, à tester et à se tenir à jour en continu." },
+      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans méthodologie", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans méthodologie, ce n'est plus du CRO." }
+    ],
+    marques: ["Welyft", "Decathlon Pro", "Sisley"],
+    outils: [
+      { nom: "Welyft A/B Tests Identifier", usage: "« En outil, je ne peux que recommander l'extension Welyft ! »" }
+    ],
+    mentors: [],
+    ressources: [],
+    sujets: ["IA", "Process", "Priorisation"],
+    methode: null,
+    aRetenir: { synthese: true, points: [{ titre: "Des process pour garder le cap.", texte: "Insights solides, hypothèses structurées, grille de priorisation." }, { titre: "L'IA, avec rigueur.", texte: "Gagner du temps sur les tâches à faible valeur pour aller plus loin dans l'analyse." }, { titre: "Rester curieux.", texte: "Webinars, articles, communautés, IA : se former en continu." }] },
+    motsCles: ["Méthodologie"]
   }
 ];

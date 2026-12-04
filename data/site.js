@@ -9,6 +9,15 @@ window.SITE = {
   description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de jeunes talents.",
 
   // Accueil
+  accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
+  // Bandeau qui défile sous le hero : entreprises des talents (ajoutées automatiquement) + celles-ci (interviews à venir, parcours)
+  entreprisesEnPlus: ["Cofidis", "Croix-Rouge", "Fitness Park"],
+  // Bloc « Ce qui les fait avancer » : pictos des tuiles Outils et Contenus (images dans images/logos/).
+  // Outils et contenus cités dans des interviews pas encore en ligne : affichés « en avance de phase ».
+  ressourcesAccueil: {
+    outils: [["Figma", "figma"], ["Air360", "air360"], ["Contentsquare", "contentsquare"], ["Wingify (VWO)", "vwo"], ["Piano Analytics", "piano"]],
+    contenus: [["Génération IA, la newsletter de Flint", "generationia"], ["Le podcast de Pauline Laigneau", "pauline"]]
+  },
   baseline: "La nouvelle génération du CRO & e-commerce.",
   sousTitre: "Découvrez les parcours, méthodes et convictions des talents qui font bouger le digital commerce.",
   projetCourt: "Des conversations sans filtre sur leur parcours, leurs réussites, leurs échecs, leurs inspirations et leur vision du e-commerce de demain.",
@@ -31,11 +40,11 @@ window.SITE = {
   newsletter: {
     action: "https://buttondown.com/api/emails/embed-subscribe/RobinCRO",
     referral: "https://buttondown.com/refer/RobinCRO",
-    surtitre: "Newsletter",
-    titre: "Ne ratez aucun Talent",
-    texte: "Les nouveaux portraits de la Next Gen, directement dans votre boîte mail. Pas de spam, désinscription en un clic.",
-    bouton: "Je m'abonne",
-    merci: "C'est noté, bienvenue dans la Next Gen ! Pensez à vérifier votre boîte mail (et vos spams) pour confirmer votre inscription."
+    surtitre: "Newsletter · bientôt",
+    titre: "La newsletter arrive bientôt",
+    texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen.",
+    bouton: "Rejoindre la liste d'attente",
+    merci: "C'est noté, tu es sur la liste d'attente ! Pense à vérifier ta boîte mail (et tes spams) pour confirmer ton inscription."
   },
 
   liens: {
@@ -143,7 +152,9 @@ window.SITE = {
     "Welyft A/B Tests Identifier": "Veille A/B tests",
     "Confluence": "Documentation",
     "Jira": "Gestion de projet",
-    "Air360": "Experience Analytics"
+    "Air360": "Experience Analytics",
+    "Lovable": "IA · Design",
+    "Claude Design": "IA · Design"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
@@ -166,9 +177,28 @@ window.SITE = {
     "Showroomprivé": "showroomprive.com",
     "Confluence": "atlassian.com",
     "Jira": "atlassian.com",
-    "CEWE": "cewe.fr",
+    "Cewe": "cewe.fr",
     "Croix-Rouge française": "croix-rouge.fr",
     "Orange": "orange.fr",
-    "Air360": "air360.io"
+    "Air360": "air360.io",
+    "EM Strasbourg": "em-strasbourg.com",
+    "BSB Lyon": "bsb-education.com",
+    "KEDGE": "kedge.edu",
+    "EMLV": "emlv.fr",
+    "GO Sport": "go-sport.com",
+    "Fitness Park": "fitnesspark.fr",
+    "Intersport": "intersport.fr",
+    "Decathlon Pro": "decathlonpro.fr",
+    "Welyft": "welyft.com",
+    "Cofidis": "cofidis.fr",
+    "Bonduelle": "bonduelle.com",
+    "Sisley": "sisley-paris.com",
+    "Skema": "skema.edu",
+    "IAE de Lille": "iae.univ-lille.fr",
+    "Oreegami": "oreegami.com",
+    "Université Bordeaux Montaigne": "u-bordeaux-montaigne.fr",
+    "Université Catholique de Lille": "univ-catholille.fr",
+    "Lovable": "lovable.dev",
+    "Claude Design": "claude.ai"
   }
 };

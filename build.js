@@ -740,7 +740,7 @@ function buildSite(SITE, RAW, opts) {
       if (MENTORS.length) {
         k++;
         h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow">People to Follow</p><h2 id="people-h">${tr('Les personnes <span class="hl2">qui les inspirent.</span>', 'The people <span class="hl2">who inspire them.</span>')}</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
-          MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${faces(m.by, L)}${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
+          MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
             `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}${(m.expertise || m.organisation) ? '<br>' : ''}<a class="li-ico-l" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" aria-label="${tr('LinkedIn de ' + esc(m.nom), esc(m.nom) + ' on LinkedIn')}" title="LinkedIn" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${LI_ICON}</a></p>` +
             m.by.filter(x => x.citation).map(x => `<p class="ip-q">${OQ}${esc(x.citation)}${CQ}</p>`).join('') + `</div></article>`).join('') + '</div></section>';
       }

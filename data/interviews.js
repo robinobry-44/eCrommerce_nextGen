@@ -310,7 +310,7 @@ window.INTERVIEWS = [
     slug: "baptiste-bugnicourt",
     metier: "cro",
     nom: "Baptiste Bugnicourt",
-    poste: "Responsable CRO des parcours de demande de crédit", // À CONFIRMER : intitulé exact du poste
+    poste: "Responsable CRO",            // validé par Robin le 2026-12-04
     entreprise: "Cofidis",
     typeProfil: "annonceur",
     secteur: "Crédit & assurance",

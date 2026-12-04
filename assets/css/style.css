@@ -643,3 +643,17 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .pgrid.hrow>*{scroll-snap-align:start}
 @media (max-width:1000px){.pgrid.hrow{grid-auto-columns:calc((100% - 18px)/2.3)}}
 @media (max-width:640px){.pgrid.hrow{grid-auto-columns:72%;gap:12px}}
+
+/* Parcours longs (> 5 étapes) : défilement horizontal + flèches discrètes */
+.c-scroll{position:relative}
+.c-arr{display:none}
+@media (min-width:1001px){
+.career.c-long .c-phases{overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:-2px -2px 0;scroll-snap-type:x proximity}
+.career.c-long .c-phases::-webkit-scrollbar{display:none}
+.career.c-long .c-phase{flex:none;scroll-snap-align:start}
+.career.c-long .c-steps li{flex:none;width:150px}
+.c-arr{display:grid;position:absolute;top:calc(50% - 18px);transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--pinkd);font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(30,21,40,.12);place-items:center;backdrop-filter:blur(4px);transition:background .15s,color .15s,opacity .2s}
+.c-arr:hover{background:var(--pink);color:#fff}
+.c-arr:disabled,.c-fits .c-arr{opacity:0;pointer-events:none}
+.c-prev{left:-26px}.c-next{right:-26px}
+}

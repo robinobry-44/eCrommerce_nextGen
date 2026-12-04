@@ -324,6 +324,8 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- fragments ---------- */
   const MASCOT_ALT = tr('Mascotte ' + NAME + ', un petit crocodile rose', NAME + ' mascot, a little pink crocodile');
   const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 313 / 360)}" loading="lazy" decoding="async">`;
+  // Pastille visage d'un talent, cliquable vers sa fiche (le libellé reste lisible par Google et les lecteurs d'écran)
+  const face = (p, L, label) => `<a class="face" href="${L(p.path)}" title="${esc(label)}" aria-label="${esc(label)}">${portrait(p, L, { cls: 'fc', sizes: '44px' })}</a>`;
   function portrait(p, L, o) {
     o = o || {};
     let img = '';
@@ -718,7 +720,7 @@ function buildSite(SITE, RAW, opts) {
         h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow">People to Follow</p><h2 id="people-h">${tr('Les personnes <span class="hl2">qui les inspirent.</span>', 'The people <span class="hl2">who inspire them.</span>')}</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
           MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
             ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
-            m.by.map(x => `<div class="ip-cite">${x.citation ? `<p>${OQ}${esc(x.citation)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a></div>`).join('') +
+            m.by.map(x => `<div class="ip-cite">${face(x.p, L, REL[x.relation].by + ' ' + x.p.nom)}${x.citation ? `<p>${OQ}${esc(x.citation)}${CQ}</p>` : ''}</div>`).join('') +
             `<a class="mono small" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></article>`).join('') + '</div></section>';
       }
       if (RESS.length) {
@@ -726,15 +728,14 @@ function buildSite(SITE, RAW, opts) {
         h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow">Read · Watch · Listen</p><h2 id="rwl-h">${tr('Les contenus <span class="hl2">qui nourrissent leur pratique.</span>', 'The content <span class="hl2">that feeds their practice.</span>')}</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div><div class="rwl-grid">` +
           RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
             `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
-            r.by.map(x => `${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a>`).join('') + '</article>').join('') + '</div></section>';
+            r.by.map(x => `<div class="ip-cite">${face(x.p, L, REL[x.relation].by + ' ' + x.p.nom)}${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}</div>`).join('') + '</article>').join('') + '</div></section>';
       }
       if (TOOLS.length) {
         k++;
         h += `<section class="itb" id="toolbox" aria-labelledby="toolbox-h"><div class="ip-head"><p class="eyebrow">Toolbox</p><h2 id="toolbox-h">${tr('Les outils <span class="hl">qu\'ils utilisent.</span>', 'The tools <span class="hl">they use.</span>')}</h2><p class="note">${tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.')}</p></div><ol class="itb-list">` +
-          TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 40)}<h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3></div><div class="itb-meta">${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}<span class="mono small">${plural(t.count, 'talent', 'talents')}</span></div>` +
-            `<ul class="itb-uses">${t.by.map(x => `<li>${x.usage ? `<p>${esc(x.usage)}</p>` : ''}<a href="${L(x.p.path)}">${tr('Utilisé par', 'Used by')} ${esc(x.p.nom)} →</a></li>`).join('')}</ul></li>`).join('') + '</ol></section>';
+          TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 64)}<div><h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3>${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}</div></div>` +
+            `<ul class="itb-uses">${t.by.map(x => `<li class="ip-cite">${face(x.p, L, tr('Utilisé par ', 'Used by ') + x.p.nom)}${x.usage ? `<p>${esc(x.usage)}</p>` : ''}</li>`).join('')}</ul></li>`).join('') + '</ol></section>';
       }
-      h += `<p class="insp-end">${tr('Chaque nouvelle interview enrichit ce carnet.', 'Every new interview adds to this notebook.')} <a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`;
       return h;
     }
   });

@@ -589,3 +589,29 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 .career .c-steps li{flex:1 1 0;min-width:0;justify-content:center}
 .career .ph-l{text-align:center;font-size:14px;font-weight:700;border-top:2px solid var(--line);padding-top:8px;margin:0}
 @media (max-width:1000px){.career .c-phases{flex-direction:column;gap:24px}.career .c-phase+.c-phase::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}.career .c-steps{flex-direction:column;gap:20px}.career .c-steps li+li::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}.career .c-phase{gap:6px}}
+/* Surlignage des titres : il s'arrête au dernier caractère, la marque « /// » est posée à côté */
+h1 .hl,h2 .hl{position:relative}
+h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
+/* Ressources : pastilles visages des talents à la place des « Cité par… » */
+.ip-cite{grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:10px}
+.ip-cite:not(:has(p)){grid-template-columns:auto}
+.face{display:inline-flex;text-decoration:none;border-radius:50%;transition:transform .15s}
+.face:hover{transform:scale(1.08)}
+.face .portrait.fc{width:40px;height:40px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 2px var(--hl);flex:none}
+.face .portrait.fc .ini{font-size:14px}
+.ip-i{grid-template-columns:auto minmax(0,1fr);gap:18px}
+.ip-portrait{width:116px;height:116px}
+.ip-portrait .ini{font-size:34px}
+.itb-name{gap:14px}
+.itb-name .tb-cat{display:block;margin-top:2px}
+.itb-uses{gap:10px;margin-top:4px}
+.itb-uses li{padding-top:10px;border-top:1px solid var(--line)}
+.itb-uses li p{font-size:14px}
+@media (max-width:640px){.ip-portrait{width:84px;height:84px}}
+.ip-i{grid-template-columns:116px minmax(0,1fr);column-gap:18px;row-gap:6px;align-items:center}
+.ip-i .ip-txt{display:contents}
+.ip-i>.ip-portrait{grid-row:span 2}
+.ip-i .ip-txt>h3{align-self:end}.ip-i .ip-txt>.insp-x{align-self:start}
+.ip-i .ip-txt>.ip-cite,.ip-i .ip-txt>a.mono{grid-column:1/-1}
+.ip-i .ip-txt>.ip-cite{margin-top:8px}
+@media (max-width:640px){.ip-i{grid-template-columns:84px minmax(0,1fr)}}

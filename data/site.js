@@ -42,7 +42,7 @@ window.SITE = {
     referral: "https://buttondown.com/refer/RobinCRO",
     surtitre: "Newsletter · bientôt",
     titre: "La newsletter arrive bientôt",
-    texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen. Pas de spam, désinscription en un clic.",
+    texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen.",
     bouton: "Rejoindre la liste d'attente",
     merci: "C'est noté, tu es sur la liste d'attente ! Pense à vérifier ta boîte mail (et tes spams) pour confirmer ton inscription."
   },

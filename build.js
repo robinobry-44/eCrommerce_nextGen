@@ -680,9 +680,20 @@ function buildSite(SITE, RAW, opts) {
         }
         // Sections libres
         const KNOWN = ['parcours', 'declic', 'mindset', 'conseil', 'hottake'];
+        const VARIANT = k => /sans filtre|hot take|personne n.ose/.test(k) ? 'hot' : /mythe/.test(k) ? 'myth' : /waouh|aie/.test(k) ? 'duel' : /kpi/.test(k) ? 'kpi' : /reussite|surprise|defi|echec|erreur/.test(k) ? 'figs' : '';
         Object.keys(S).filter(k => KNOWN.indexOf(k) < 0).forEach(k => {
           const items = S[k].filter(r => has(r.reponse));
-          if (items.length) h += sec(esc(items[0].section || tr('Et aussi', 'And also')), ttl(items, items[0].section || tr('Et aussi', 'And also')), items.map(r => q(r) + lines(r.reponse).map(l => `<p>${esc(l)}</p>`).join('')).join(''));
+          if (!items.length) return;
+          const lbl0 = items[0].section || tr('Et aussi', 'And also'), T0 = ttl(items, lbl0), r0 = items[0], txt = lines(r0.reponse).join(' ');
+          const plain = () => items.map(r => q(r) + lines(r.reponse).map(l => `<p>${esc(l)}</p>`).join('')).join('');
+          const v = VARIANT(k);
+          // Tuiles « qui cassent la monotonie », choisies d'après le type de réponse (aucun texte ajouté : tout vient de l'interview)
+          if (v === 'hot') { h += sec('🔥 ' + esc(lbl0), T0, q(r0) + `<p class="v-big">${esc(txt)}</p>`, 'v-hot'); return; }
+          if (v === 'myth') { const m = /^(.+?[.!?](?:\s?»)?)\s+(.+)$/.exec(txt); if (m) { h += sec(esc(lbl0), T0, `<p class="v-myth-k">${tr('Idée reçue', 'Myth')}</p><p class="v-myth-x">${esc(m[1])}</p><p class="v-myth-k ok">${tr('En réalité', 'Actually')}</p><p>${esc(m[2])}</p>`, 'v-myth'); return; } }
+          if (v === 'duel') { const iw = txt.search(/«?\s*waouh/i), ia = txt.search(/«?\s*a[iï]e\b/i); if (iw >= 0 && ia > iw) { const cut = x => x.replace(/[,;]?\s*(mais|et)?\s*$/i, '').trim(), intro = txt.slice(0, iw).trim(); h += sec(esc(lbl0), T0, q(r0) + (intro ? `<p class="v-duel-i">${esc(intro)}</p>` : '') + `<div class="v-duel"><div class="w"><b>${tr('Waouh', 'Wow')}</b><p>${esc(cut(txt.slice(iw, ia).replace(/^«?\s*waouh\s*»?\s*/i, '')))}</p></div><div class="a"><b>${tr('Aïe', 'Ouch')}</b><p>${esc(cut(txt.slice(ia).replace(/^«?\s*a[iï]e\s*»?\s*/i, '')))}</p></div></div>`, 'v-duelc'); return; } }
+          if (v === 'kpi' && lines(r0.reponse).length >= 2) { const tag = l => /pr[ée]f[ée]r/i.test(l) ? tr('Le préféré', 'Favourite') : /n[ée]glig/i.test(l) ? tr('Le plus négligé', 'Most overlooked') : /mal utilis/i.test(l) ? tr('Le plus mal utilisé', 'Most misused') : ''; h += sec(esc(lbl0), T0, q(r0) + `<div class="v-kpi">${lines(r0.reponse).map((l, i) => `<div class="k${i}">${tag(l) ? `<span class="v-kpi-t">${tag(l)}</span>` : ''}<p>${esc(l)}</p></div>`).join('')}</div>`, 'v-kpic'); return; }
+          if (v === 'figs') { const figs = []; txt.replace(/([+−–-]\s?\d+(?:[.,]\d+)?\s?%)([^.,;:!?]*)/g, (m0, num, rest) => { const lab = rest.split(/\s(?:et|mais|alors)\s/)[0].trim().split(/\s+/).slice(0, 5).join(' '); if (figs.length < 3 && !figs.some(f => f[0] === num)) figs.push([num.replace('-', '−'), lab]); return m0; }); if (figs.length >= 2) { h += sec(esc(lbl0), T0, `<div class="v-figs">${figs.map(f => `<div><b>${esc(f[0])}</b>${f[1] ? `<span>${esc(f[1])}</span>` : ''}</div>`).join('')}</div>` + plain(), 'v-figc'); return; } }
+          h += sec(esc(lbl0), T0, plain());
         });
         // Hot take
         (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {
@@ -701,7 +712,7 @@ function buildSite(SITE, RAW, opts) {
         if (sim.length) side += `<section class="card related-mini" aria-labelledby="rel-h"><h2 id="rel-h">${tr("D'autres portraits", 'More portraits')}</h2><ul>${sim.map(x => `<li><a class="who" href="${L(x.path)}">${portrait(x, L, { cls: 'sm' })}<span><b>${esc(x.nom)}</b><small>${esc(PC(x))}</small></span></a></li>`).join('')}</ul><a class="more" href="${L('talents/')}">${tr('Tous les talents →', 'All the talents →')}</a></section>`;
         h += '</article>' + (side ? `<aside class="tside" aria-label="${tr('En marge du portrait', 'Alongside the portrait')}">${side}</aside>` : '') + '</div>';
         h += offersBlock(L, JOBS.filter(j => j.metier === p.metier).slice(0, 3), tr('Premier job : offres juniors en ', 'First job: junior offers in ') + esc((METIERS.find(m => m.key === p.metier) || {}).nom || ''), 'pj-h');
-        if (multi) h += `<nav class="pn" aria-label="${tr('Profil précédent et suivant', 'Previous and next profile')}"><a href="${L(prev.path)}" rel="prev"><span>${tr('← Précédent', '← Previous')}</span><span>${esc(prev.nom)}</span></a><a class="r" href="${L(next.path)}" rel="next"><span>${tr('Suivant →', 'Next →')}</span><span>${esc(next.nom)}</span></a></nav>`;
+        if (multi) h += `<nav class="pn" aria-label="${tr('Profil précédent et suivant', 'Previous and next profile')}"><a href="${L(prev.path)}" rel="prev">${miniAv(prev, L, 'pn-av')}<span class="pn-t"><span>${tr('← Précédent', '← Previous')}</span><span>${esc(prev.nom)}</span></span></a><a class="r" href="${L(next.path)}" rel="next"><span class="pn-t"><span>${tr('Suivant →', 'Next →')}</span><span>${esc(next.nom)}</span></span>${miniAv(next, L, 'pn-av')}</a></nav>`;
         return h + '</div>';
       }
     });

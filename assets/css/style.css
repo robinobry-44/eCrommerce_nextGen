@@ -630,10 +630,15 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .itb-uses li{border-top:1px solid var(--line);padding-top:8px}
 .itb-uses li p{color:var(--ink)}
 /* Accueil : talents à suivre en carrousel sur une ligne, avec flèches */
-.hc-nav{display:flex;align-items:center;gap:10px}
-.hc-b{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;box-shadow:var(--sh);display:inline-grid;place-items:center}
-.hc-b:hover:not(:disabled){background:var(--btn);color:var(--btnt)}
-.hc-b:disabled{opacity:.35;cursor:default}
+.band.pb-s{padding-bottom:clamp(24px,3vw,40px)}
+.hc-wrap{position:relative}
+.hc-b{position:absolute;top:42%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--pink);color:#fff;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(227,67,126,.45);display:grid;place-items:center;transition:transform .15s,opacity .2s}
+.hc-next{right:-10px;animation:hcp 1.8s ease-in-out infinite}.hc-prev{left:-10px}
+.hc-b:hover{background:var(--pinkd);transform:translateY(-50%) scale(1.08);animation:none}
+.hc-b:disabled{opacity:0;pointer-events:none}
+@keyframes hcp{0%,100%{box-shadow:0 8px 24px rgba(227,67,126,.45),0 0 0 0 rgba(227,67,126,.45)}50%{box-shadow:0 8px 24px rgba(227,67,126,.45),0 0 0 10px rgba(227,67,126,0)}}
+@media (prefers-reduced-motion:reduce){.hc-next{animation:none}}
+@media (max-width:640px){.hc-b{width:44px;height:44px;font-size:19px}.hc-next{right:-4px}.hc-prev{left:-4px}}
 .pgrid.hrow{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;margin:-6px -2px 0}
 .pgrid.hrow::-webkit-scrollbar{display:none}
 .pgrid.hrow>*{scroll-snap-align:start}

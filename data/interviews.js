@@ -317,7 +317,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 5,
     featured: true,
-    photo: "",                           // À FOURNIR (portrait 4:5)
+    photo: "images/interviews/baptiste-b.jpg",
     photos: [],
     lienLinkedin: "",                    // À FOURNIR
     expertises: ["CRO", "Experimentation", "Data", "UX"],

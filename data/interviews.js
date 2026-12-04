@@ -21,7 +21,7 @@
     nom: "Prénom Nom",               // OBLIGATOIRE
     poste: "CRO Analyst",            // OBLIGATOIRE
     entreprise: "Entreprise",        // OBLIGATOIRE, sauf si entrepriseMasquee: true
-    entrepriseMasquee: false,        // true = le talent ne souhaite pas nommer son entreprise : entreprise: "" et aucune mention nulle part
+    entrepriseMasquee: false,        // true = le talent ne nomme pas son employeur actuel : entreprise = libellé générique (ex. "Maison de Haute Joaillerie") ou "", jamais dans le défilé ni en donnée structurée
     typeProfil: "annonceur",         // "annonceur" ou "agence"
     metier: "cro",                   // facultatif · page Premier job : "cro" · "analytics" · "ux" · "ecommerce"
     secteur: "Retail sport",         // facultatif
@@ -260,8 +260,9 @@ window.INTERVIEWS = [
     metier: "ux",
     nom: "Lisa Kolodziejczak",
     poste: "UX Product Designer",
-    entreprise: "",
-    entrepriseMasquee: true,             // Lisa ne nomme pas sa Maison actuelle : aucune mention, logo ni donnée structurée
+    entreprise: "Maison de Haute Joaillerie",
+    chez: "dans une",                    // « UX Product Designer dans une Maison de Haute Joaillerie »
+    entrepriseMasquee: true,             // Lisa ne nomme pas sa Maison actuelle (validé par Robin le 2026-12-04) : libellé générique affiché, absent du défilé de l'accueil, sans logo ni donnée structurée
     typeProfil: "annonceur",
     secteur: "Luxe",
     date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)

@@ -135,7 +135,7 @@ function buildSite(SITE, RAW, opts) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : '';
     const mots = list(it.motsCles).map(w => String(w).trim()).filter(Boolean);
     const p = {
-      slug, entrepriseMasquee: !!it.entrepriseMasquee, nom: it.nom || slug, poste: it.poste || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
+      slug, entrepriseMasquee: !!it.entrepriseMasquee, chez: it.chez || '', nom: it.nom || slug, poste: it.poste || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
       typeProfil: norm(it.typeProfil), date, maj: /^\d{4}-\d{2}-\d{2}$/.test(it.dateMiseAJour || '') ? it.dateMiseAJour : '',
       promo: String(it.promo || (date ? date.slice(0, 4) : SITE.promoActuelle || '')),
       numeroFixe: +it.numero || 0, featured: !!it.featured, exemple: !!it.exemple,
@@ -373,7 +373,8 @@ function buildSite(SITE, RAW, opts) {
   }
   // Entreprise facultative (talent qui ne souhaite pas la nommer) : on n'affiche alors que le poste
   const PC = (p, sep) => p.poste + (p.entreprise ? (sep || ' · ') + p.entreprise : '');
-  const CHEZ = p => p.entreprise ? tr(' chez ', ' at ') + p.entreprise : '';
+  const CHEZW = p => p.chez ? ' ' + p.chez + ' ' : tr(' chez ', ' at ');
+  const CHEZ = p => p.entreprise ? CHEZW(p) + p.entreprise : '';
   const attribution = p => `<strong>${esc(p.nom)}</strong> — ${esc(PC(p, ', '))}`;
 
   /* ---------- JSON-LD communs ---------- */
@@ -386,7 +387,7 @@ function buildSite(SITE, RAW, opts) {
   const authorPhoto = checkImg(AUTHOR.photo, AUTHOR.nom || 'l\'auteur');
   if (authorPhoto) ROBIN.image = abs(authorPhoto);
   const personLD = p => {
-    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: p.entreprise ? { '@type': 'Organization', name: p.entreprise } : undefined };
+    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: p.entreprise && !p.entrepriseMasquee ? { '@type': 'Organization', name: p.entreprise } : undefined };
     if (p.photo) o.image = abs(p.photo);
     if (p.lienLinkedin) o.sameAs = [p.lienLinkedin];
     if (p.expertises.length) o.knowsAbout = p.expertises;
@@ -509,8 +510,8 @@ function buildSite(SITE, RAW, opts) {
       // Entreprises actuelles + passées (parcours), sauf talents à entreprise masquée (ni actuelle ni anciennes)
       const cos = []; const seen = new Set();
       const addCo = c => { if (!has(c)) return; const k = norm(canon(c)); if ([...seen].some(x => x === k || x.startsWith(k) || k.startsWith(x))) return; seen.add(k); cos.push(c); };
-      ALL.forEach(p => addCo(p.entreprise)); list(SITE.entreprisesEnPlus).forEach(addCo);
-      ALL.filter(p => !p.entrepriseMasquee).forEach(p => list(p.careerPath).filter(c => c.type === 'experience').forEach(c => addCo(c.etape)));
+      ALL.filter(p => !p.entrepriseMasquee).forEach(p => addCo(p.entreprise)); list(SITE.entreprisesEnPlus).forEach(addCo);
+      ALL.forEach(p => list(p.careerPath).filter(c => c.type === 'experience' && !(p.entrepriseMasquee && norm(c.etape) === norm(p.entreprise))).forEach(c => addCo(c.etape)));
       if (cos.length) h += `<div class="wrap"><p class="logos-t">${tr('Les talents NextGen travaillent chez', 'NextGen talents work at')}</p><div class="marq"><div class="mtrack"><ul class="mrun">${cos.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div></div>` +
         `<script>(function(){var t=document.currentScript.previousElementSibling.querySelector('.mtrack'),r=t.firstElementChild;for(var i=0;i<3;i++){var c=r.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}})();</script>`;
       h += '</section>';
@@ -613,7 +614,7 @@ function buildSite(SITE, RAW, opts) {
 
         h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
           `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
-          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.entreprise ? `<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
+          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.entreprise ? `<span class="vh">${CHEZW(p)}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
           (p.citation ? `<blockquote class="tq"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;

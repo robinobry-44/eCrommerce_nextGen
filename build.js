@@ -121,7 +121,7 @@ function buildSite(SITE, RAW, opts) {
   RAW.forEach((it, idx) => {
     const where = 'Profil n°' + (idx + 1) + (it && it.slug ? ' « ' + it.slug + ' »' : '');
     if (!it || typeof it !== 'object') { warn(where + ' : ce n\'est pas un objet { }, ignoré.'); return; }
-    const miss = REQUIRED.filter(k => !has(it[k]));
+    const miss = REQUIRED.filter(k => !has(it[k]) && !(k === 'entreprise' && it.entrepriseMasquee));
     if (miss.length) warn(where + ' : champ(s) obligatoire(s) manquant(s) → ' + miss.join(', '));
     if (!has(it.slug)) { warn(where + ' ignoré : sans slug, impossible de créer sa page.'); return; }
     const slug = String(it.slug).trim();
@@ -235,13 +235,13 @@ function buildSite(SITE, RAW, opts) {
   };
   const similar = p => {
     const set = a => { const o = {}; a.forEach(x => { o[norm(x)] = 1; }); return o; };
-    const X = set(p.expertises), T = set(p.outils.map(o => o.nom)), M = set(p.mentors.map(m => m.nom)), B = set(p.marques.concat(p.entreprise)), S = set(p.sujets);
+    const X = set(p.expertises), T = set(p.outils.map(o => o.nom)), M = set(p.mentors.map(m => m.nom)), B = set(p.marques.concat(p.entreprise).filter(has)), S = set(p.sujets);
     return ALL.filter(x => x !== p).map(x => {
       let s = 0;
       x.expertises.forEach(e => { if (X[norm(e)]) s += 2; });
       x.outils.forEach(o => { if (T[norm(o.nom)]) s += 2; });
       x.mentors.forEach(m => { if (M[norm(m.nom)]) s += 1.5; });
-      x.marques.concat(x.entreprise).forEach(b => { if (B[norm(b)]) s += 1; });
+      x.marques.concat(x.entreprise).filter(has).forEach(b => { if (B[norm(b)]) s += 1; });
       x.sujets.forEach(t => { if (S[norm(t)]) s += 1; });
       if (x.secteur && norm(x.secteur) === norm(p.secteur)) s += 1;
       return { x, s };
@@ -369,9 +369,12 @@ function buildSite(SITE, RAW, opts) {
     h = h || 'h3';
     return `<a class="tc" href="${L(p.path)}"${filterable ? ` data-item data-exp="${esc(p.expertises.map(norm).join('|'))}" data-search="${esc(searchText(p))}"` : ''}>` +
       `<span class="tph">${portrait(p, L, { sizes: '(max-width: 600px) 50vw, 300px' })}</span><span class="tcb"><span class="tnum">NextGen #${p.num}</span>` +
-      `<${h} class="tn">${esc(p.nom)}</${h}><small>${esc(p.poste)} · ${esc(p.entreprise)}</small>` + (p.citation ? `<em>${OQ}${esc(p.citation)}${CQ}</em>` : '') + sample(p) + '</span></a>';
+      `<${h} class="tn">${esc(p.nom)}</${h}><small>${esc(PC(p))}</small>` + (p.citation ? `<em>${OQ}${esc(p.citation)}${CQ}</em>` : '') + sample(p) + '</span></a>';
   }
-  const attribution = p => `<strong>${esc(p.nom)}</strong> — ${esc(p.poste)}, ${esc(p.entreprise)}`;
+  // Entreprise facultative (talent qui ne souhaite pas la nommer) : on n'affiche alors que le poste
+  const PC = (p, sep) => p.poste + (p.entreprise ? (sep || ' · ') + p.entreprise : '');
+  const CHEZ = p => p.entreprise ? tr(' chez ', ' at ') + p.entreprise : '';
+  const attribution = p => `<strong>${esc(p.nom)}</strong> — ${esc(PC(p, ', '))}`;
 
   /* ---------- JSON-LD communs ---------- */
   const ORG = { '@type': 'Organization', '@id': abs('#organization'), name: BRAND, alternateName: NAME, url: abs(''), logo: { '@type': 'ImageObject', url: abs('images/icon-512.png'), width: 512, height: 512 }, image: abs('images/og-image.png') };
@@ -383,7 +386,7 @@ function buildSite(SITE, RAW, opts) {
   const authorPhoto = checkImg(AUTHOR.photo, AUTHOR.nom || 'l\'auteur');
   if (authorPhoto) ROBIN.image = abs(authorPhoto);
   const personLD = p => {
-    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: { '@type': 'Organization', name: p.entreprise } };
+    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: p.entreprise ? { '@type': 'Organization', name: p.entreprise } : undefined };
     if (p.photo) o.image = abs(p.photo);
     if (p.lienLinkedin) o.sameAs = [p.lienLinkedin];
     if (p.expertises.length) o.knowsAbout = p.expertises;
@@ -502,8 +505,8 @@ function buildSite(SITE, RAW, opts) {
         `<h1>${tr('La nouvelle génération du <span class="hl2">CRO</span> et du <span class="hl nw">e-commerce.</span>', 'The new generation of <span class="hl2">CRO</span> and <span class="hl nw">e-commerce.</span>')}</h1>` +
         `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
         `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +
-        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>, ${esc(latest.entreprise)}</span></a>` : '') + '</div>';
-      const cos = Array.from(new Set(ALL.map(p => p.entreprise).concat(list(SITE.entreprisesEnPlus))));
+        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>${latest.entreprise ? ', ' + esc(latest.entreprise) : ''}</span></a>` : '') + '</div>';
+      const cos = Array.from(new Set(ALL.map(p => p.entreprise).filter(has).concat(list(SITE.entreprisesEnPlus))));
       if (cos.length) h += `<div class="wrap"><p class="logos-t">${tr('Les talents NextGen travaillent chez', 'NextGen talents work at')}</p><div class="marq"><div class="mtrack"><ul class="mrun">${cos.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div></div>` +
         `<script>(function(){var t=document.currentScript.previousElementSibling.querySelector('.mtrack'),r=t.firstElementChild;for(var i=0;i<3;i++){var c=r.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}})();</script>`;
       h += '</section>';
@@ -530,14 +533,14 @@ function buildSite(SITE, RAW, opts) {
       if (QPOOL.length) {
         const first3 = [], seenP = new Set(), seenQ = new Set();
         QPOOL.forEach((x, k) => { if (first3.length < 3 && !seenP.has(x.p) && !seenQ.has(x.q)) { seenP.add(x.p); seenQ.add(x.q); first3.push(k); } });
-        const qc = k => { const x = QPOOL[k]; return `<article class="card qc" data-k="${k}"><p class="bubble">${esc(x.q)}</p><p class="qa">${OQ}${esc(x.a)}${CQ}</p><div class="by">${miniAv(x.p, L)}<span><a href="${L(x.p.path)}">${esc(x.p.prenom)}</a><br>${esc(x.p.entreprise)}</span><button class="nextq js-only" type="button" aria-label="${tr('Afficher une autre réponse', 'Show another answer')}" title="${tr('Une autre réponse', 'Another answer')}">${REFRESH}</button></div></article>`; };
+        const qc = k => { const x = QPOOL[k]; return `<article class="card qc" data-k="${k}"><p class="bubble">${esc(x.q)}</p><p class="qa">${OQ}${esc(x.a)}${CQ}</p><div class="by">${miniAv(x.p, L)}<span><a href="${L(x.p.path)}">${esc(x.p.prenom)}</a>${x.p.entreprise ? '<br>' + esc(x.p.entreprise) : ''}</span><button class="nextq js-only" type="button" aria-label="${tr('Afficher une autre réponse', 'Show another answer')}" title="${tr('Une autre réponse', 'Another answer')}">${REFRESH}</button></div></article>`; };
         const pool = QPOOL.map(x => [x.q, x.a, ALL.indexOf(x.p)]);
         const ppl = ALL.map(p => [p.prenom, p.entreprise, L(p.path), p.photo ? L.a(variants(p.photo).length ? variants(p.photo)[0][0] : p.photo) : '']);
         h += `<section class="band pt-s" aria-labelledby="qs-h"><div class="wrap center"><p class="eyebrow">${tr("Extraits d'interviews", 'Interview excerpts')}</p><h2 id="qs-h">${tr('Des parcours vrais. <span class="hl">Zéro langue de bois.</span>', 'Real careers. <span class="hl">No spin.</span>')}</h2><p class="lead">${tr("Méthodes, convictions, conseils : un extrait de ce qu'ils partagent dans leur portrait.", 'Methods, convictions, advice: a taste of what they share in their portrait.')}</p></div>` +
           `<div class="wrap anc-w"><img class="anc anc-l" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><div class="cards3" id="qs" aria-live="polite">${first3.map(qc).join('')}</div></div></section>` +
           `<script>(function(){var P=${json(pool)},T=${json(ppl)},E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});},box=document.getElementById('qs');` +
           `box.addEventListener('click',function(e){var b=e.target.closest('.nextq');if(!b)return;var c=b.closest('.qc'),on=[].map.call(box.querySelectorAll('.qc'),function(x){return +x.getAttribute('data-k');}),k=+c.getAttribute('data-k');do{k=(k+1)%P.length;}while(on.indexOf(k)>=0&&on.length<P.length);` +
-          `var x=P[k],t=T[x[2]];c.setAttribute('data-k',k);c.querySelector('.bubble').textContent=x[0];c.querySelector('.qa').textContent='${OQ}'+x[1]+'${CQ}';var by=c.querySelector('.by span');by.innerHTML='<a href="'+E(t[2])+'">'+E(t[0])+'</a><br>'+E(t[1]);var im=c.querySelector('.mini-av');if(im&&im.tagName==='IMG'&&t[3])im.src=t[3];c.classList.remove('qin');void c.offsetWidth;c.classList.add('qin');});})();</script>`;
+          `var x=P[k],t=T[x[2]];c.setAttribute('data-k',k);c.querySelector('.bubble').textContent=x[0];c.querySelector('.qa').textContent='${OQ}'+x[1]+'${CQ}';var by=c.querySelector('.by span');by.innerHTML='<a href="'+E(t[2])+'">'+E(t[0])+'</a>'+(t[1]?'<br>'+E(t[1]):'');var im=c.querySelector('.mini-av');if(im&&im.tagName==='IMG'&&t[3])im.src=t[3];c.classList.remove('qin');void c.offsetWidth;c.classList.add('qin');});})();</script>`;
       }
       // #MotClé
       const W = ALL.filter(p => p.motFin);
@@ -557,7 +560,7 @@ function buildSite(SITE, RAW, opts) {
   page({
     path: 'talents/', nav: 'people', priority: '0.9', crumbs: [['Talents', 'talents/']], script: true,
     title: T60(tr('Talents CRO & e-commerce', 'CRO & e-commerce talents')),
-    desc: clamp(tr('Meet the Next Gen : ', 'Meet the Next Gen: ') + ALL.slice(0, 4).map(p => p.nom + ' (' + p.entreprise + ')').join(', ') + (N > 4 ? '…' : '.') + tr(' Recherchez par nom, entreprise, expertise, outil ou sujet.', ' Search by name, company, expertise, tool or topic.')),
+    desc: clamp(tr('Meet the Next Gen : ', 'Meet the Next Gen: ') + ALL.slice(0, 4).map(p => p.nom + (p.entreprise ? ' (' + p.entreprise + ')' : '')).join(', ') + (N > 4 ? '…' : '.') + tr(' Recherchez par nom, entreprise, expertise, outil ou sujet.', ' Search by name, company, expertise, tool or topic.')),
     ld: [{ '@type': 'CollectionPage', name: 'Meet the Next Gen', url: U('talents/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') },
       mainEntity: { '@type': 'ItemList', numberOfItems: N, itemListElement: ALL.map((p, k) => ({ '@type': 'ListItem', position: k + 1, url: U(p.path), name: p.nom })) } }],
     main: L => `<section class="page-head"><p class="eyebrow">Meet the Next Gen · ${plural(N, 'talent', 'talents')} · ${PROMOS.map(x => PROMO + esc(x)).join(' · ')}</p><h1>${tr('Les talents <span class="hl">à suivre.</span>', 'The talents <span class="hl">to follow.</span>')}</h1><p class="lead">${tr('Les talents qui font bouger le CRO et le e-commerce : leurs parcours et leurs convictions, un portrait à la fois.', 'The talents shaping CRO and e-commerce: their careers and convictions, one portrait at a time.')}</p></section>` +
@@ -580,11 +583,11 @@ function buildSite(SITE, RAW, opts) {
     if ((p.sections.conseil || []).length) covered.push(tr('ses conseils', 'their advice'));
     if ((p.sections.hottake || []).length) covered.push(tr('sa vision du e-commerce', 'their take on e-commerce'));
     const andJoin = a => a.length > 1 ? a.slice(0, -1).join(', ') + tr(' et ', ' and ') + a[a.length - 1] : (a[0] || XP_LBL);
-    const autoIntro = ENG ? `Meet ${p.nom}, ${p.poste} at ${p.entreprise}, who shares ${andJoin(covered)}.` : `Rencontre avec ${p.nom}, ${p.poste} chez ${p.entreprise}, qui partage ${andJoin(covered)}.`;
+    const autoIntro = ENG ? `Meet ${p.nom}, ${p.poste}${CHEZ(p)}, who shares ${andJoin(covered)}.` : `Rencontre avec ${p.nom}, ${p.poste}${CHEZ(p)}, qui partage ${andJoin(covered)}.`;
     const descRest = covered.filter(c => c !== PATH_LBL).join(', ') || XP_LBL;
-    const desc = clamp(ENG ? `Discover ${poss(p.nom)} career path, ${p.poste} at ${p.entreprise}: ${descRest}${p.citation ? '. “' + p.citation + '”' : '.'}` : `Découvrez le parcours ${de(p.nom)}, ${p.poste} chez ${p.entreprise} : ${descRest}${p.citation ? '. « ' + p.citation + ' »' : '.'}`);
+    const desc = clamp(ENG ? `Discover ${poss(p.nom)} career path, ${p.poste}${CHEZ(p)}: ${descRest}${p.citation ? '. “' + p.citation + '”' : '.'}` : `Découvrez le parcours ${de(p.nom)}, ${p.poste}${CHEZ(p)} : ${descRest}${p.citation ? '. « ' + p.citation + ' »' : '.'}`);
     const person = personLD(p);
-    const art = { '@type': 'Article', '@id': U(p.path) + '#article', headline: clamp(p.nom + ', ' + p.poste + tr(' chez ', ' at ') + p.entreprise, 110), description: desc, inLanguage: INLANG,
+    const art = { '@type': 'Article', '@id': U(p.path) + '#article', headline: clamp(p.nom + ', ' + p.poste + CHEZ(p), 110), description: desc, inLanguage: INLANG,
       url: U(p.path), mainEntityOfPage: U(p.path), image: p.photo ? abs(p.photo) : abs('images/og-image.png'), author: ROBIN, publisher: { '@id': ORG['@id'] }, about: { '@id': person['@id'] },
       keywords: p.expertises.concat(p.outils.map(o => o.nom), p.sujets).join(', ') };
     if (p.date) { art.datePublished = p.date; art.dateModified = p.maj || p.date; }
@@ -605,7 +608,7 @@ function buildSite(SITE, RAW, opts) {
 
         h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
           `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
-          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b></span></h1>` +
+          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.entreprise ? `<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
           (p.citation ? `<blockquote class="tq"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
@@ -688,7 +691,7 @@ function buildSite(SITE, RAW, opts) {
         }
         side += tbSide;
         if (p.lienLinkedin) side += `<section class="li-cta" aria-labelledby="li-h"><div><p class="eyebrow">${tr('Talents &amp; recruteurs', 'Talents &amp; recruiters')}</p><h2 class="h2" id="li-h">${tr(`Envie d'échanger avec ${esc(P)} ?`, `Want to talk with ${esc(P)}?`)}</h2><p>${tr(`Une question, une opportunité ? Retrouvez ${esc(P)} sur LinkedIn.`, `A question or an opportunity? Find ${esc(P)} on LinkedIn.`)}</p></div>${liBtn(p, P, 'fin')}</section>`;
-        if (sim.length) side += `<section class="card related-mini" aria-labelledby="rel-h"><h2 id="rel-h">${tr("D'autres portraits", 'More portraits')}</h2><ul>${sim.map(x => `<li><a class="who" href="${L(x.path)}">${portrait(x, L, { cls: 'sm' })}<span><b>${esc(x.nom)}</b><small>${esc(x.poste)} · ${esc(x.entreprise)}</small></span></a></li>`).join('')}</ul><a class="more" href="${L('talents/')}">${tr('Tous les talents →', 'All the talents →')}</a></section>`;
+        if (sim.length) side += `<section class="card related-mini" aria-labelledby="rel-h"><h2 id="rel-h">${tr("D'autres portraits", 'More portraits')}</h2><ul>${sim.map(x => `<li><a class="who" href="${L(x.path)}">${portrait(x, L, { cls: 'sm' })}<span><b>${esc(x.nom)}</b><small>${esc(PC(x))}</small></span></a></li>`).join('')}</ul><a class="more" href="${L('talents/')}">${tr('Tous les talents →', 'All the talents →')}</a></section>`;
         h += '</article>' + (side ? `<aside class="tside" aria-label="${tr('En marge du portrait', 'Alongside the portrait')}">${side}</aside>` : '') + '</div>';
         h += offersBlock(L, JOBS.filter(j => j.metier === p.metier).slice(0, 3), tr('Premier job : offres juniors en ', 'First job: junior offers in ') + esc((METIERS.find(m => m.key === p.metier) || {}).nom || ''), 'pj-h');
         if (multi) h += `<nav class="pn" aria-label="${tr('Profil précédent et suivant', 'Previous and next profile')}"><a href="${L(prev.path)}" rel="prev"><span>${tr('← Précédent', '← Previous')}</span><span>${esc(prev.nom)}</span></a><a class="r" href="${L(next.path)}" rel="next"><span>${tr('Suivant →', 'Next →')}</span><span>${esc(next.nom)}</span></a></nav>`;
@@ -747,7 +750,7 @@ function buildSite(SITE, RAW, opts) {
       ld: [{ '@type': 'CollectionPage', name: t.name, url: U(t.path), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, about: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined },
         mentions: t.by.map(b => ({ '@type': 'Person', name: b.p.nom, url: U(b.p.path) })) }],
       main: L => `<section class="page-head"><div class="row">${logo(t.name, 56)}${t.cat ? `<p class="eyebrow">${esc(t.cat)}</p>` : ''}</div><h1>${esc(t.name)}</h1><p class="lead">${esc(synth(t))}</p></section>` +
-        `<section><h2 class="eyebrow rule">${tr('Comment ils utilisent', 'How they use')} ${esc(t.name)}</h2><div class="uses">${t.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(b.p.poste)}</p>${co(b.p.entreprise, 24)}${b.usage ? `<blockquote><p>${OQ}${esc(b.usage)}${CQ}</p></blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}#tb-h">${tr('Voir la toolbox de ' + esc(b.p.prenom), 'See ' + esc(poss(b.p.prenom)) + ' toolbox')} →</a></div></div>`).join('')}</div></section>` +
+        `<section><h2 class="eyebrow rule">${tr('Comment ils utilisent', 'How they use')} ${esc(t.name)}</h2><div class="uses">${t.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(b.p.poste)}</p>${b.p.entreprise ? co(b.p.entreprise, 24) : ''}${b.usage ? `<blockquote><p>${OQ}${esc(b.usage)}${CQ}</p></blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}#tb-h">${tr('Voir la toolbox de ' + esc(b.p.prenom), 'See ' + esc(poss(b.p.prenom)) + ' toolbox')} →</a></div></div>`).join('')}</div></section>` +
         offersBlock(L, JOBS.filter(j => j.outils.some(o => norm(o) === norm(t.name))).slice(0, 3), tr('Premier job : offres qui citent ', 'First job: offers that mention ') + esc(t.name), 'pj-h')
     });
   });
@@ -802,7 +805,7 @@ function buildSite(SITE, RAW, opts) {
         h += `<section class="fp" aria-labelledby="fp-h"><h2 class="eyebrow rule" id="fp-h">${tr('Leur premier pas', 'Their first step')}</h2><ul class="fp-grid">` +
           steps.map(({ p, f }) => `<li><a class="fp-i" href="${L(p.path)}">${portrait(p, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(p.nom)}</strong>` +
             `<span class="fp-row"><span class="fp-k">${tr('Premier pas', 'First step')}</span>${f.contrat ? esc(f.contrat) + ' · ' : ''}${esc(f.entreprise)}</span>` +
-            `<span class="fp-row"><span class="fp-k">${tr("Aujourd'hui", 'Today')}</span>${esc(p.poste)} · ${esc(p.entreprise)}</span></span></a></li>`).join('') + '</ul></section>';
+            `<span class="fp-row"><span class="fp-k">${tr("Aujourd'hui", 'Today')}</span>${esc(PC(p))}</span></span></a></li>`).join('') + '</ul></section>';
       }
       const fams = METIERS.filter(m => JOBS.some(j => j.metier === m.key));
       h += `<section class="jobs" aria-labelledby="jobs-h"><div class="row-between"><h2 class="h2" id="jobs-h">${tr('Les offres du moment', 'Current offers')}</h2><p class="mono small" id="result-label" data-one="${tr('offre', 'offer')}" data-many="${tr('offres', 'offers')}" aria-live="polite">${plural(JOBS.length, tr('offre', 'offer'), tr('offres', 'offers'))}</p></div>` +
@@ -863,9 +866,9 @@ function buildSite(SITE, RAW, opts) {
         h += '<div class="offer-grid"><article class="offer-main">' +
           (j.fiche ? ficheHtml(j.fiche) : '') +
           (j.avis.length ? `<h2 class="h3">${tr('Notre regard', 'Our take')}</h2>` + j.avis.map(t => `<p>${esc(t)}</p>`).join('') : '') +
-          (j.relais.length ? `<h2 class="h3">${tr("Ce qu'en disent nos talents", 'What our talents say')}</h2><ul class="offer-rel">` + j.relais.map(r => `<li><a class="fp-i" href="${L(r.p.path)}">${portrait(r.p, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(r.p.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(r.p.poste)} · ${esc(r.p.entreprise)}</span>${esc(r.txt)}</span></span></a></li>`).join('') + '</ul>' : '') +
+          (j.relais.length ? `<h2 class="h3">${tr("Ce qu'en disent nos talents", 'What our talents say')}</h2><ul class="offer-rel">` + j.relais.map(r => `<li><a class="fp-i" href="${L(r.p.path)}">${portrait(r.p, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(r.p.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(PC(r.p))}</span>${esc(r.txt)}</span></span></a></li>`).join('') + '</ul>' : '') +
           (j.conseil ? `<h2 class="h3">${tr('Pour candidater', 'Applying')}</h2><p>${esc(j.conseil)}</p>` : '') +
-          (() => { const t = ALL.find(p => p.metier === j.metier && !j.relais.some(r => r.p === p)); return t ? `<h2 class="h3">${tr('Un talent NextGen du même métier', 'A NextGen talent in the same field')}</h2><ul class="offer-rel"><li><a class="fp-i" href="${L(t.path)}">${portrait(t, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(t.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(t.poste)} · ${esc(t.entreprise)}</span>${t.citation ? OQ + esc(t.citation) + CQ : tr('Découvrir son parcours →', 'Discover their path →')}</span></span></a></li></ul>` : ''; })() +
+          (() => { const t = ALL.find(p => p.metier === j.metier && !j.relais.some(r => r.p === p)); return t ? `<h2 class="h3">${tr('Un talent NextGen du même métier', 'A NextGen talent in the same field')}</h2><ul class="offer-rel"><li><a class="fp-i" href="${L(t.path)}">${portrait(t, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(t.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(PC(t))}</span>${t.citation ? OQ + esc(t.citation) + CQ : tr('Découvrir son parcours →', 'Discover their path →')}</span></span></a></li></ul>` : ''; })() +
           `</article>` +
           `<aside class="offer-aside" aria-label="${tr("L'essentiel", 'Key facts')}">${logoBox}<h2 class="eyebrow">${tr("L'essentiel", 'Key facts')}</h2><dl class="offer-facts">` +
           `<div><dt>${tr('Entreprise', 'Company')}</dt><dd>${esc(j.entreprise)}</dd></div><div><dt>${tr('Contrat', 'Contract')}</dt><dd>${esc(contrat)}</dd></div>` +
@@ -972,7 +975,7 @@ function buildSite(SITE, RAW, opts) {
   FILES[ENG ? 'en/llms.txt' : 'llms.txt'] = `# ${BRAND}\n\n> ${strip(SITE.description || '')} ${tr('Série créée par', 'Series created by')} ${AUTHOR.nom || ''}${AUTHOR.entreprise ? ' (' + AUTHOR.entreprise + ')' : ''}. ${ENG ? plural(N, 'profile', 'profiles') + ' published, in English (translated from the original French interviews).' : plural(N, 'profil publié', 'profils publiés') + ', en français.'}\n\n` +
     (BILINGUE ? (ENG ? `French original: ${abs('llms.txt')}\n\n` : `English version: ${abs('en/llms.txt')}\n\n`) : '') +
     tr('Chaque profil (« Talent ») documente une personne : rôle, entreprise, expertises, parcours, déclic CRO, mentors, toolbox (outil + usage réel), conseil, hot take et mot de la fin (« Le CRO sans … ce n\'est pas du CRO »). Les citations sont attribuées et les synthèses rédigées par NextGen sont signalées. Toutes les pages sont en HTML statique.\n\n', 'Each profile (“Talent”) documents one person: role, company, expertise, career path, how they got into CRO, mentors, toolbox (tool + actual use), advice, hot take and final word (“CRO without … isn\'t CRO”). Quotes are attributed and summaries written by NextGen are flagged. All pages are static HTML.\n\n') +
-    '## Talents\n\n' + ALL.map(p => `- [${p.nom} — ${p.poste}, ${p.entreprise}](${U(p.path)})${p.date ? ' (' + p.date + ')' : ''}${p.expertises.length ? ' · ' + p.expertises.join(', ') : ''}${p.citation ? tr(' : « ', ': “') + p.citation + CQ : ''}${p.exemple ? tr(' [profil d\'exemple]', ' [sample profile]') : ''}`).join('\n') + '\n\n' +
+    '## Talents\n\n' + ALL.map(p => `- [${p.nom} — ${PC(p, ', ')}](${U(p.path)})${p.date ? ' (' + p.date + ')' : ''}${p.expertises.length ? ' · ' + p.expertises.join(', ') : ''}${p.citation ? tr(' : « ', ': “') + p.citation + CQ : ''}${p.exemple ? tr(' [profil d\'exemple]', ' [sample profile]') : ''}`).join('\n') + '\n\n' +
     tr('## Pages principales\n\n', '## Main pages\n\n') + [[tr('Accueil', 'Home'), ''], [tr('Meet the Next Gen (tous les Talents)', 'Meet the Next Gen (all Talents)'), 'talents/'], [tr('Inspirations : experts, outils et ressources cités', 'Inspirations: experts, tools and resources cited'), 'inspirations/'], [tr('Mur des mots', 'Word wall'), 'mur-de-mots/'], [tr('À propos', 'About'), 'a-propos/']].concat(JOBS_RAW ? [[tr('Premier job : premiers pas des talents et offres juniors sélectionnées', 'First job: how the talents started and hand-picked junior offers'), 'premier-job/']] : [], COMMU ? [[tr('Communauté', 'Community'), 'communaute/']] : [], EMAIL ? [[tr('Proposer un talent', 'Suggest a talent'), 'proposer-un-talent/']] : []).concat(INSIGHTS.length ? [['Insights', 'insights/']] : []).map(x => `- [${x[0]}](${U(x[1])})`).join('\n') + '\n\n' +
     (TOOLS.length ? tr('## Outils les plus cités\n\n', '## Most cited tools\n\n') + TOOLS.slice(0, 10).map(t => `- ${t.page ? `[${t.name}](${U(t.path)})` : t.name}${tr(' : ', ': ')}${synth(t)}`).join('\n') + '\n' : '') +
     (MENTORS.length ? tr('\n## People to Follow (cités par les talents)\n\n', '\n## People to Follow (cited by the talents)\n\n') + MENTORS.map(m => `- ${m.nom}${m.expertise ? ' (' + m.expertise + ')' : ''}${tr(' : ', ': ')}${m.by.map(x => REL[x.relation].by.toLowerCase() + ' ' + x.p.nom).join(', ')}`).join('\n') + '\n' : '') +

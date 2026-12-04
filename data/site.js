@@ -152,7 +152,9 @@ window.SITE = {
     "Welyft A/B Tests Identifier": "Veille A/B tests",
     "Confluence": "Documentation",
     "Jira": "Gestion de projet",
-    "Air360": "Experience Analytics"
+    "Air360": "Experience Analytics",
+    "Lovable": "IA · Design",
+    "Claude Design": "IA · Design"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
@@ -185,6 +187,13 @@ window.SITE = {
     "EMLV": "emlv.fr",
     "GO Sport": "go-sport.com",
     "Fitness Park": "fitnesspark.fr",
-    "Intersport": "intersport.fr"
+    "Intersport": "intersport.fr",
+    "Decathlon Pro": "decathlonpro.fr",
+    "Welyft": "welyft.com",
+    "Cofidis": "cofidis.fr",
+    "Bonduelle": "bonduelle.com",
+    "Université Catholique de Lille": "univ-catholille.fr",
+    "Lovable": "lovable.dev",
+    "Claude Design": "claude.ai"
   }
 };

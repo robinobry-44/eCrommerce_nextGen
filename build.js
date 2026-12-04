@@ -601,8 +601,8 @@ function buildSite(SITE, RAW, opts) {
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
 
         h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
-          `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}${p.dateLabel ? ` · ${tr('interview du', 'interview of')} <time datetime="${p.date}">${esc(p.dateLabel)}</time>` : ''}</p>` +
-          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>${p.secteur ? `<span class="ph-sect"> · ${esc(p.secteur)}</span>` : ''}</span></h1>` +
+          `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
+          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b></span></h1>` +
           (p.citation ? `<blockquote class="tq"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;

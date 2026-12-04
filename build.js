@@ -602,24 +602,22 @@ function buildSite(SITE, RAW, opts) {
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
         h += '<div class="wrap pbody"><div class="tgrid"><article class="fiche">';
         let side = '';
-        h += `<section class="intro" aria-label="Introduction"><p>${esc(p.intro || autoIntro)}</p></section>`;
-
-        // En bref
-        const exp = p.careerPath.filter(c => c.type !== 'formation');
+        // En bref (bloc : intro + expertises + fiche d'identité)
         const brief = [[tr('Rôle', 'Role'), esc(p.poste)], [tr('Entreprise', 'Company'), co(p.entreprise, 28)]];
         if (p.secteur) brief.push([tr('Secteur', 'Sector'), esc(p.secteur)]);
-        if (p.expertises.length) brief.push([tr('Expertises', 'Expertise'), `<span class="chips">${p.expertises.map((x, i) => `<span class="chip${i % 2 ? ' l' : ''}">${esc(x)}</span>`).join('')}</span>`]);
-        if (exp.length) brief.push([tr('Parcours', 'Career path'), exp.map(c => esc(c.etape)).join(' → ')]);
-        else (S.parcours || []).forEach(r => { if (r.question && lines(r.reponse).length) brief.push([esc(r.question), lines(r.reponse).map(esc).join(' · ')]); });
-        if (p.motFin) brief.push(['Conviction', ENG ? `“CRO without ${esc(p.motFin.toLowerCase())} isn't CRO.”` : `« Le CRO sans ${esc(p.motFin.toLowerCase())}, ce n'est pas du CRO. »`]);
-        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="eyebrow" id="brief-h">${esc(P)}${tr(', en bref', ' at a glance')}</h2><dl>${brief.map(b => `<div><dt>${b[0]}</dt><dd>${b[1]}</dd></div>`).join('')}</dl></section>`;
-
-        // Parcours / déclic
+        if (!p.careerPath.length) (S.parcours || []).forEach(r => { if (r.question && lines(r.reponse).length) brief.push([esc(r.question), lines(r.reponse).map(esc).join(' · ')]); });
+        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${esc(p.intro || autoIntro)}</p>` +
+          (p.expertises.length ? `<p class="chips" aria-label="${tr('Expertises', 'Expertise')}">${p.expertises.map((x, i) => `<span class="chip${i % 2 ? ' l' : ''}">${esc(x)}</span>`).join('')}</p>` : '') +
+          `<dl>${brief.map(b => `<div><dt>${b[0]}</dt><dd>${b[1]}</dd></div>`).join('')}</dl></section>`;
+        // Son parcours (étapes reliées par des flèches, logos écoles et entreprises)
+        if (p.careerPath.length) {
+          const xp = p.careerPath.filter(c => c.type !== 'formation'), lastI = p.careerPath.length - 1;
+          const lab = (c, i) => c.type === 'formation' ? tr('Formation', 'Education') : i === lastI ? tr("Aujourd'hui", 'Today') : c === xp[0] ? tr('Premier pas', 'First step') : tr('Expérience', 'Experience');
+          h += `<section class="career" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2><ol>${p.careerPath.map((c, i) => `<li${i === lastI ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] ? logo(c.etape, 34, true) : ''}<span class="c-t"><small class="c-type">${lab(c, i)}</small><strong>${esc(c.etape)}</strong>${c.detail ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol></section>`;
+        }
+        // Déclic
         const dec = (S.declic || []).filter(r => has(r.reponse));
         if (dec.length) h += sec(tr('Parcours', 'Career'), ttl(dec, tr(`Le déclic : comment ${P} a découvert le CRO`, `The spark: how ${P} discovered CRO`)), dec.map(r => q(r) + `<p>${esc(r.reponse)}</p>`).join(''));
-        if (p.careerPath.length) {
-          h += `<section class="career" aria-labelledby="career-h"><h2 class="eyebrow" id="career-h">Career Path — ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</h2><ol>${p.careerPath.map(c => `<li><span class="c-type">${c.type === 'formation' ? tr('Formation', 'Education') : tr('Expérience', 'Experience')}</span><strong>${esc(c.etape)}</strong>${c.detail ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</li>`).join('')}</ol></section>`;
-        }
         // Mindset
         (S.mindset || []).filter(r => has(r.titre) || has(r.reponse)).forEach(r => {
           n++;
@@ -677,8 +675,8 @@ function buildSite(SITE, RAW, opts) {
             `<ol>${pts.map((x, k) => `<li><span class="r-n">${pad(k + 1)}</span><h3>${esc(x.titre)}</h3>${x.texte ? `<p>${esc(x.texte)}</p>` : ''}</li>`).join('')}</ol></section>`;
         }
         if (p.motFin) {
-          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="eyebrow" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length}">${esc(p.motFin)}</p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>` +
-            `<p class="mf-a">— ${esc(p.nom)}</p><a class="link-arrow" href="${L('mur-de-mots/')}">${tr('Voir le mur des mots →', 'See the word wall →')}</a></section>`;
+          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="vh" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length}">${esc(p.motFin)}</p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>` +
+            `<a class="link-arrow" href="${L('mur-de-mots/')}">${tr('Voir le mur des mots →', 'See the word wall →')}</a></section>`;
         }
         if (p.lienLinkedin) side += `<section class="li-cta" aria-labelledby="li-h"><div><p class="eyebrow">${tr('Talents &amp; recruteurs', 'Talents &amp; recruiters')}</p><h2 class="h2" id="li-h">${tr(`Envie d'échanger avec ${esc(P)} ?`, `Want to talk with ${esc(P)}?`)}</h2><p>${tr(`Connectez-vous avec ${esc(P)} sur LinkedIn pour poursuivre la conversation, partager une opportunité ou échanger sur le CRO et l'e-commerce.`, `Connect with ${esc(P)} on LinkedIn to keep the conversation going, share an opportunity or talk CRO and e-commerce.`)}</p></div>${liBtn(p, P, 'fin')}</section>`;
         if (sim.length) side += `<section class="card related-mini" aria-labelledby="rel-h"><h2 id="rel-h">${tr("D'autres portraits", 'More portraits')}</h2><ul>${sim.map(x => `<li><a class="who" href="${L(x.path)}">${portrait(x, L, { cls: 'sm' })}<span><b>${esc(x.nom)}</b><small>${esc(x.poste)} · ${esc(x.entreprise)}</small></span></a></li>`).join('')}</ul><a class="more" href="${L('talents/')}">${tr('Tous les talents →', 'All the talents →')}</a></section>`;

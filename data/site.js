@@ -178,6 +178,13 @@ window.SITE = {
     "Cewe": "cewe.fr",
     "Croix-Rouge française": "croix-rouge.fr",
     "Orange": "orange.fr",
-    "Air360": "air360.io"
+    "Air360": "air360.io",
+    "EM Strasbourg": "em-strasbourg.com",
+    "BSB Lyon": "bsb-education.com",
+    "KEDGE": "kedge.edu",
+    "EMLV": "emlv.fr",
+    "GO Sport": "go-sport.com",
+    "Fitness Park": "fitnesspark.fr",
+    "Intersport": "intersport.fr"
   }
 };

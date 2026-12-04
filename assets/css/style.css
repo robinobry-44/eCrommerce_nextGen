@@ -529,3 +529,26 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 .final input{border-color:#ffffff40;background:#ffffff12}
 /* hero : seul « e-commerce. » garde le surligneur, « CRO » reste en rose sans bande (évite l'effet ligne coupée) */
 .hero h1 .hl2{background:none;padding:0}
+/* fiche talent : colonne principale + colonne latérale (maquette) */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;margin-bottom:clamp(28px,4vw,44px)}
+.tgrid .fiche{max-width:none}
+.tside{position:sticky;top:80px;display:grid;gap:16px}
+.tside>section{margin:0}
+.tside .motfin{padding:22px 18px;border-radius:var(--r)}
+.tside .motfin .w{font-size:clamp(30px,3vw,40px)}
+.tside .motfin .s{font-size:15px}
+.mf-croc{width:110px;height:auto;margin:-6px auto -4px}
+.tside .li-cta{flex-direction:column;align-items:flex-start;padding:20px}
+.tside .li-cta .h2{font-size:21px}
+.tside .li-cta p{font-size:14.5px}
+.related-mini{display:grid;gap:12px;padding:20px}
+.related-mini h2{font-size:19px;letter-spacing:-.03em}
+.related-mini ul{display:grid;gap:10px}
+.who{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.who .portrait.sm{width:48px;height:48px;border-radius:14px}
+.who b{display:block;font-size:15px}.who small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.who:hover b{color:var(--pinkd)}
+.chips{display:flex;flex-wrap:wrap}
+.chip.l{background:var(--lil)}
+.brief dd .chip{margin:0 6px 4px 0}
+@media(max-width:1000px){.tgrid{grid-template-columns:minmax(0,1fr)}.tside{position:static;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}

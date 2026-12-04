@@ -489,7 +489,7 @@ function buildSite(SITE, RAW, opts) {
       Object.assign({}, ORG, { founder: ROBIN })],
     main: L => {
       const latest = ALL[0];
-      let h = `<section class="hero"><div class="wrap center"><p class="eyebrow">${esc(AUTHOR.nom || '')} ${tr('interroge', 'interviews')}</p>` +
+      let h = `<section class="hero"><div class="wrap center"><p class="eyebrow">${esc(first(AUTHOR.nom || ''))} ${tr('donne le micro à', 'hands the mic to')}</p>` +
         `<h1>${tr('La nouvelle génération du <span class="hl2">CRO</span> et du <span class="hl nw">e-commerce.</span>', 'The new generation of <span class="hl2">CRO</span> and <span class="hl nw">e-commerce.</span>')}</h1>` +
         `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
         `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +

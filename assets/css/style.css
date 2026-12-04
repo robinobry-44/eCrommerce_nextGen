@@ -527,8 +527,5 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 .mind,.final{background:#1E1528;color:#FFF7FA;border:1px solid var(--line)}
 .final .btn{color:#fff}
 .final input{border-color:#ffffff40;background:#ffffff12}
-/* hero : surlignage en coup de feutre fin et incliné, pour ne pas former une barre continue sous la 2e ligne */
-.hero h1 .hl,.hero h1 .hl2{background:none;padding:0;position:relative;z-index:0}
-.hero h1 .hl::before,.hero h1 .hl2::before{content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;bottom:.02em;height:.2em;border-radius:.2em;background:var(--hl);transform:rotate(-1.6deg)}
-.hero h1 .hl2::before{background:var(--lil);transform:rotate(1.8deg);bottom:.06em}
-.hero h1{line-height:1}
+/* hero : seul « e-commerce. » garde le surligneur, « CRO » reste en rose sans bande (évite l'effet ligne coupée) */
+.hero h1 .hl2{background:none;padding:0}

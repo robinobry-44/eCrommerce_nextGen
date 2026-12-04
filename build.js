@@ -268,13 +268,35 @@ function buildSite(SITE, RAW, opts) {
     return true;
   }).map(j => {
     const slug = has(j.slug) ? slugify(j.slug) : slugify((j.entreprise || '') + ' ' + j.titre);
-    return { slug, path: 'premier-job/' + slug + '/', archivee: !!j.archivee, titre: j.titre, entreprise: j.entreprise || '', metier: norm(j.metier), contrat: norm(j.contrat), ville: j.ville || '', lien: j.lien, domaine: j.domaine || '', vuLe: /^\d{4}-\d{2}-\d{2}$/.test(j.vuLe || '') ? j.vuLe : '', outils: list(j.outils).map(canon),
+    return { slug, path: 'premier-job/' + slug + '/', archivee: !!j.archivee, titre: j.titre, entreprise: j.entreprise || '', metier: norm(j.metier), contrat: norm(j.contrat), ville: j.ville || '', lien: j.lien, domaine: j.domaine || '', vuLe: /^\d{4}-\d{2}-\d{2}$/.test(j.vuLe || '') ? j.vuLe : '', expire: /^\d{4}-\d{2}-\d{2}$/.test(j.expire || '') ? j.expire : '', outils: list(j.outils).map(canon),
       pourquoi: ENG ? (j.pourquoiEn || j.pourquoi || '') : (j.pourquoi || ''),
       fiche: (ENG ? (j.ficheEn || j.fiche) : j.fiche) || null, avis: list(ENG ? (j.avisEn || j.avis) : j.avis), conseil: ENG ? (j.conseilEn || j.conseil || '') : (j.conseil || ''),
       relais: list(j.relais).filter(r => r && bySlug[r.slug]).map(r => ({ p: bySlug[r.slug], txt: ENG ? (r.en || r.fr || '') : (r.fr || '') })) };
   }) : [];
   { const seen = {}; JOBS_TOUTES.forEach(j => { if (seen[j.slug]) warn('Offre « ' + j.titre + ' » : slug en double « ' + j.slug + ' ».'); seen[j.slug] = 1; if (!j.avis.length) warn('Offre « ' + j.titre + ' » : pas de texte « avis » (la page de l\'offre sera minimale).'); }); }
   const JOBS = JOBS_TOUTES.filter(j => !j.archivee);
+  // Données structurées JobPosting (offres en cours seulement) : texte rédigé par NextGen, candidature sur l'annonce d'origine
+  const EMPLOI = { stage: ['INTERN'], alternance: ['INTERN'], cdi: ['FULL_TIME'], cdd: ['TEMPORARY'] };
+  const PAYS = { espagne: 'ES', italie: 'IT', belgique: 'BE', suisse: 'CH', allemagne: 'DE', 'royaume-uni': 'GB', luxembourg: 'LU' };
+  const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const jobLD = j => {
+    if (j.archivee || !j.vuLe) return [];
+    const m = /^([^(]+?)\s*(?:\(([^)]+)\))?$/.exec(j.ville || ''), paren = m && m[2] ? norm(m[2]) : '';
+    const country = PAYS[paren] || 'FR', city = m && !/^si[eè]ge/i.test(m[1]) ? m[1].trim() : '';
+    const addr = { '@type': 'PostalAddress', addressCountry: country };
+    if (city) addr.addressLocality = city;
+    if (/^\d{2,3}$/.test(paren)) addr.addressRegion = paren;
+    const f = j.fiche || {};
+    const desc = [f.equipe ? `<p>${esc(f.equipe)}</p>` : '', list(f.missions).length ? `<p><strong>${tr('Missions', 'Missions')}</strong></p><ul>${list(f.missions).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
+      list(f.profil).length ? `<p><strong>${tr('Profil recherché', 'Profile')}</strong></p><ul>${list(f.profil).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
+      list(f.conditions).length ? `<p><strong>${tr('Conditions', 'Terms')}</strong></p><ul>${list(f.conditions).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
+      j.avis.length ? j.avis.map(t => `<p>${esc(t)}</p>`).join('') : (j.pourquoi ? `<p>${esc(j.pourquoi)}</p>` : '')].join('');
+    const o = { '@type': 'JobPosting', '@id': U(j.path) + '#offre', title: j.titre, description: desc || esc(j.titre), datePosted: j.vuLe, validThrough: (j.expire || addDays(j.vuLe, 60)) + 'T23:59:59+01:00',
+      employmentType: EMPLOI[j.contrat] || ['OTHER'], hiringOrganization: { '@type': 'Organization', name: j.entreprise }, jobLocation: { '@type': 'Place', address: addr }, directApply: false, url: U(j.path), inLanguage: INLANG };
+    if (j.domaine) o.hiringOrganization.sameAs = 'https://www.' + j.domaine.replace(/^www\./, '');
+    if (f.debut) o.jobStartDate = f.debut;
+    return [o];
+  };
   const JOBS_ARCHIVES = JOBS_TOUTES.filter(j => j.archivee);
   const JOBS_MAJ = JOBS_RAW && /^\d{4}-\d{2}-\d{2}$/.test(JOBS_RAW.majLe || '') ? JOBS_RAW.majLe : '';
   // Premier pas d'un talent : 1re expérience du parcours (+ type de contrat s'il est indiqué)
@@ -301,7 +323,7 @@ function buildSite(SITE, RAW, opts) {
 
   /* ---------- fragments ---------- */
   const MASCOT_ALT = tr('Mascotte ' + NAME + ', un petit crocodile rose', NAME + ' mascot, a little pink crocodile');
-  const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascotte.png')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 246 / 349)}" loading="lazy" decoding="async">`;
+  const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 330 / 360)}" loading="lazy" decoding="async">`;
   function portrait(p, L, o) {
     o = o || {};
     let img = '';
@@ -336,10 +358,9 @@ function buildSite(SITE, RAW, opts) {
   const sample = p => p.exemple ? '<span class="tag-sample">' + tr('Profil d\'exemple', 'Sample profile') + '</span>' : '';
   function pcard(p, L, h, filterable) {
     h = h || 'h3';
-    return `<a class="pc" href="${L(p.path)}"${filterable ? ` data-item data-exp="${esc(p.expertises.map(norm).join('|'))}" data-search="${esc(searchText(p))}"` : ''}>` +
-      portrait(p, L, { hover: true }) +
-      `<span class="pc-num">NEXTGEN #${p.num}</span><${h} class="pc-name">${esc(p.nom)}</${h}>` +
-      `<span class="pc-role">${esc(p.poste)}</span>${co(p.entreprise, 28, 'pc-co')}` + sample(p) + '</a>';
+    return `<a class="tc" href="${L(p.path)}"${filterable ? ` data-item data-exp="${esc(p.expertises.map(norm).join('|'))}" data-search="${esc(searchText(p))}"` : ''}>` +
+      `<span class="tph">${portrait(p, L, { sizes: '(max-width: 600px) 50vw, 300px' })}</span><span class="tcb"><span class="tnum">NextGen #${p.num}</span>` +
+      `<${h} class="tn">${esc(p.nom)}</${h}><small>${esc(p.poste)} · ${esc(p.entreprise)}</small>` + (p.citation ? `<em>${OQ}${esc(p.citation)}${CQ}</em>` : '') + sample(p) + '</span></a>';
   }
   const attribution = p => `<strong>${esc(p.nom)}</strong> — ${esc(p.poste)}, ${esc(p.entreprise)}`;
 
@@ -361,8 +382,8 @@ function buildSite(SITE, RAW, opts) {
   };
 
   /* ---------- gabarit ---------- */
-  const NAV = [['people', 'talents/', 'Talents'], ['inspirations', 'inspirations/', 'Inspirations']].concat(JOBS_RAW ? [['jobs', 'premier-job/', tr('Premier job', 'First job')]] : [], INSIGHTS.length ? [['insights', 'insights/', 'Insights']] : [], [['apropos', 'a-propos/', tr('À propos', 'About')]]);
-  const FOOTLINKS = [['talents/', 'Talents'], ['inspirations/', 'Inspirations']].concat(JOBS_RAW ? [['premier-job/', tr('Premier job', 'First job')]] : [], [ ['mur-de-mots/', tr('Mur des mots', 'Word wall')], ['a-propos/', tr('À propos', 'About')]]).concat(COMMU ? [['communaute/', tr('Communauté', 'Community')]] : [], EMAIL ? [['proposer-un-talent/', tr('Proposer un talent', 'Suggest a talent')]] : []);
+  const NAV = [['home', '', tr('Accueil', 'Home')], ['people', 'talents/', 'Talents'], ['inspirations', 'inspirations/', tr('Ressources', 'Resources')]].concat(JOBS_RAW ? [['jobs', 'premier-job/', tr('Premier job', 'First job')]] : [], INSIGHTS.length ? [['insights', 'insights/', 'Insights']] : []);
+  const FOOTLINKS = [['talents/', 'Talents'], ['inspirations/', tr('Ressources', 'Resources')]].concat(JOBS_RAW ? [['premier-job/', tr('Premier job', 'First job')]] : [], [ ['mur-de-mots/', tr('Mur des mots', 'Word wall')], ['a-propos/', tr('À propos', 'About')]]).concat(COMMU ? [['communaute/', tr('Communauté', 'Community')]] : [], EMAIL ? [['proposer-un-talent/', tr('Proposer un talent', 'Suggest a talent')]] : []);
   const NL = SITE.newsletter || {};
   const nlBlock = () => !has(NL.action) ? '' : `<section class="nl" aria-labelledby="nl-h"><div class="nl-txt"><p class="eyebrow">${esc(NL.surtitre || 'Newsletter')}</p><h2 class="nl-h" id="nl-h">${esc(NL.titre || tr('Ne ratez aucun Talent', 'Never miss a Talent'))}</h2>${NL.texte ? `<p>${esc(NL.texte)}</p>` : ''}</div>` +
     `<form class="nl-form" action="${esc(NL.action)}" method="post" target="_blank"><label class="vh" for="bd-email">${tr('Votre adresse email', 'Your email address')}</label><div class="nl-field"><input type="email" name="email" id="bd-email" placeholder="${tr('votre@email.com', 'you@email.com')}" autocomplete="email" required><button type="submit" class="btn" data-umami-event="newsletter-subscribe">${esc(NL.bouton || tr("Je m'abonne", 'Subscribe'))}</button></div>` +
@@ -372,6 +393,24 @@ function buildSite(SITE, RAW, opts) {
     // Sans JavaScript (ou si l'envoi échoue), le formulaire s'envoie normalement dans un nouvel onglet.
     `<script>(function(){var f=document.currentScript.previousElementSibling;f.addEventListener('submit',function(e){if(!window.fetch||!window.FormData)return;e.preventDefault();var b=f.querySelector('button');b.disabled=true;fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){f.querySelector('.nl-field').hidden=true;var n=f.querySelector('.nl-note');if(n)n.hidden=true;f.querySelector('.nl-ok').hidden=false;},function(){b.disabled=false;f.submit();});});})();</script></section>`;
   const FILES = {}, SITEMAP = [];
+  // <title> de 60 caractères au plus : « Sujet | eCROmmerce NextGen », ou « Sujet | NextGen » si c'est trop long
+  const T60 = (...ts) => {
+    ts = ts.map(t => strip(t).replace(/\s+/g, ' ').trim());
+    for (const t of ts) if ((t + ' | ' + BRAND).length <= 60) return t + ' | ' + BRAND;
+    for (const t of ts) if ((t + ' | NextGen').length <= 60) return t + ' | NextGen';
+    const t = ts[ts.length - 1]; return t.length <= 60 ? t : clamp(t, 60);
+  };
+  // En-tête des pages internes (dégradé rose, fil d'Ariane, mascotte posée sur le bord)
+  const phead = (L, crumbs, inner, cls) => `<section class="phead${cls ? ' ' + cls : ''}"><div class="wrap">` +
+    (crumbs && crumbs.length ? `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a>${crumbs.map((c, k) => k === crumbs.length - 1 ? ` / <span aria-current="page">${esc(c[0])}</span>` : ` / <a href="${L(c[1])}">${esc(c[0])}</a>`).join('')}</nav>` : '') +
+    `<div class="ph-in">${inner}</div></div><img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
+  // Pages internes : la 1re section .page-head devient l'en-tête, le reste va dans le conteneur
+  function wrapMain(main, o, L) {
+    main = main.replace(/^<nav class="crumbs"[^]*?<\/nav>/, '');
+    const m = /^<section class="page-head([^"]*)"[^>]*>([^]*?)<\/section>/.exec(main);
+    if (!m) return `<div class="wrap pbody">${main}</div>`;
+    return phead(L, o.crumbs, `<div class="ph-t">${m[2]}</div>`, m[1].trim()) + `<div class="wrap pbody">${main.slice(m[0].length)}</div>`;
+  }
   function page(o) {
     const FPATH = loc(LANG, o.path);
     const L = linker(FPATH, o.absolute);
@@ -397,14 +436,15 @@ function buildSite(SITE, RAW, opts) {
       (has(SITE.umami) ? `<script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(SITE.umami)}"${BASE ? ` data-domains="${esc(BASE.replace(/^https?:\/\//, ''))}"` : ''}></script>\n` : '') +
       (o.preload ? `<link rel="preload" as="image" href="${esc(L.a(o.preload))}" fetchpriority="high">\n` : '') +
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800' + (o.hand ? '&amp;family=Caveat:wght@700&amp;text=' + encodeURIComponent(o.hand) : '') + '&amp;display=swap" rel="stylesheet">\n' +
       `<link rel="stylesheet" href="${L.a('assets/css/style.css')}${VER}">\n<script>document.documentElement.classList.add('js')</script>\n` +
       (graph.length ? `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>\n` : '') +
-      '</head>\n<body>\n<a class="skip" href="#main">' + tr('Aller au contenu', 'Skip to content') + '</a>\n<div class="wrap">\n' +
-      `<header class="hdr"><div class="hdr-in"><a class="brand" href="${L('')}"><span class="brand-logo"><img src="${L.a('images/mascotte.png')}" alt="" width="46" height="46"></span><span class="brand-name">${esc(NAME)}</span></a>` +
-      `<nav class="nav" aria-label="${tr('Navigation principale', 'Main navigation')}">${NAV.map(n => `<a href="${L(n[1])}"${o.nav === n[0] ? ' class="on" aria-current="page"' : ''}>${esc(n[2])}</a>`).join('')}${COMMU ? `<a class="nav-cta" href="${L('communaute/')}" data-umami-event="cta-communaute" data-umami-event-position="header"${o.nav === 'communaute' ? ' aria-current="page"' : ''}>${tr('Rejoindre la communauté', 'Join the community')}</a>` : EMAIL ? `<a class="nav-cta" href="${L('proposer-un-talent/')}" data-umami-event="cta-proposer" data-umami-event-position="header"${o.nav === 'proposer' ? ' aria-current="page"' : ''}>${tr('Proposer un talent', 'Suggest a talent')}</a>` : ''}${BILINGUE ? `<a class="lang" href="${L.alt(other, o.noindex ? '' : o.path)}" hreflang="${other}" lang="${other}" data-umami-event="switch-lang" data-umami-event-to="${other}" title="${tr('English version', 'Version française')}"><span class="flag" aria-hidden="true">${FLAGS[other]}</span>${other.toUpperCase()}</a>` : ''}</nav></div></header>\n` +
-      `<main id="main">\n${main}\n${o.noindex ? '' : nlBlock()}</main>\n` +
-      `<footer class="ftr"><div class="ftr-in"><nav class="ftr-nav" aria-label="${tr('Pied de page', 'Footer')}">${FOOTLINKS.map(l => `<a href="${L(l[0])}">${esc(l[1])}</a>`).join('')}</nav><div class="ftr-meta"><span>${esc(f.gauche || '')}</span><span>${esc(f.droite || '')}</span></div></div></footer>\n</div>\n` +
+      '</head>\n<body>\n<a class="skip" href="#main">' + tr('Aller au contenu', 'Skip to content') + '</a>\n' +
+      `<header class="hdr"><div class="wrap nav"><a class="logo" href="${L('')}"><img src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="44" height="30"><span>${esc(BRAND)}</span></a>` +
+      `<nav class="links" aria-label="${tr('Navigation principale', 'Main navigation')}">${NAV.map(n => `<a href="${L(n[1])}"${o.nav === n[0] ? ' class="on" aria-current="page"' : ''}>${esc(n[2])}</a>`).join('')}</nav>` +
+      (EMAIL ? `<a class="btn sm" href="${L('proposer-un-talent/')}" data-umami-event="cta-proposer" data-umami-event-position="header"${o.nav === 'proposer' ? ' aria-current="page"' : ''}>${tr('Proposer', 'Suggest')}<span class="long">${tr('&nbsp;un talent', '&nbsp;a talent')}</span> →</a>` : '') + `</div></header>\n` +
+      `<main id="main">\n${o.full ? main : wrapMain(main, o, L)}\n${o.noindex ? '' : `<div class="wrap">${nlBlock()}</div>`}</main>\n` +
+      `<footer class="ftr"><div class="wrap ftr-in"><a class="ftr-logo" href="${L('')}"><img src="${L.a('images/mascottes/croc-banner.webp')}" alt="${esc(NAME)}" width="150" height="103" loading="lazy"></a><div class="ftr-meta"><span>${esc(NAME)} · ${esc(SITE.baseline || '')}</span><span>${esc(f.gauche || '')}</span>${f.droite ? `<span>${esc(f.droite)}</span>` : ''}</div><nav class="ftr-nav" aria-label="${tr('Pied de page', 'Footer')}">${FOOTLINKS.map(l => `<a href="${L(l[0])}">${esc(l[1])}</a>`).join('')}</nav></div></footer>\n` +
       (o.script ? `<script src="${L.a('assets/js/app.js')}${VER}" defer></script>\n` : '') + '</body>\n</html>\n';
     FILES[o.file ? (ENG ? 'en/' : '') + o.file : FPATH + 'index.html'] = html;
     if (!o.noindex) SITEMAP.push({ loc: url, alt: ALT ? { fr: ALT.fr, en: ALT.en } : undefined, lastmod: o.lastmod || LAST, priority: o.priority || '0.6' });
@@ -414,42 +454,90 @@ function buildSite(SITE, RAW, opts) {
     js.map(x => `<li><a href="${L(x.path)}"><span class="job-badge">${esc(CONTRATS[x.contrat] || x.contrat)}</span><strong>${esc(x.titre)}</strong><span>${esc(x.entreprise)}${x.ville ? ' · ' + esc(x.ville) : ''}</span></a></li>`).join('') + '</ul>' +
     `<p><a class="link-arrow" href="${L('premier-job/')}">${tr('Toutes les offres juniors →', 'All junior offers →')}</a></p></section>`;
   const proposeBtn = (L, cls) => EMAIL ? `<a class="btn ${cls}" href="${L('proposer-un-talent/')}" data-umami-event="proposer-talent">${tr('Proposer un talent →', 'Suggest a talent →')}</a>` : PROPOSER ? `<a class="btn ${cls}" href="${esc(PROPOSER)}" target="_blank" rel="noopener" data-umami-event="proposer-talent">${tr('Proposer un talent →', 'Suggest a talent →')}</a>` : '';
-  const joinBlock = (L, title) => !COMMU ? `<section class="join" aria-labelledby="join-h"><div class="join-txt"><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h2 class="join-h" id="join-h">${title || tr('Qui sera la prochaine Next Gen ?', 'Who will be the next Next Gen?')}</h2>` +
+  const joinBlock = (L, title) => `<section class="final" aria-labelledby="join-h">${mascot(L, 260, 'fcroc')}<div><p class="eyebrow">${COMMU ? tr('Communauté', 'Community') : tr('Proposer un talent', 'Suggest a talent')}</p><h2 id="join-h">${title || tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h2>` +
     `<p>${tr("Vous connaissez une future pépite du CRO ou de l'e-commerce ? Envoyez son profil LinkedIn : la prochaine Next Gen est peut-être déjà dans votre réseau.", 'Know a rising star in CRO or e-commerce? Send us their LinkedIn profile: the next Next Gen may already be in your network.')}</p>` +
-    `<div class="ctas">${proposeBtn(L, 'dark')}</div></div>${mascot(L, 260)}</section>` : `<section class="join" aria-labelledby="join-h"><div class="join-txt"><p class="eyebrow">${tr('Communauté', 'Community')}</p><h2 class="join-h" id="join-h">${title || 'Join the Next Gen'}</h2>` +
-    `<p>${tr("Vous connaissez une future pépite du CRO ou de l'e-commerce ? Proposez-la. Vous voulez échanger avec les Talents et les passionnés de CRO ? Rejoignez la communauté.", 'Know a rising star in CRO or e-commerce? Suggest them. Want to connect with the Talents and fellow CRO enthusiasts? Join the community.')}</p>` +
-    `<div class="ctas">${proposeBtn(L, 'dark')}<a class="btn white" href="${L('communaute/')}">${tr('Rejoindre la communauté', 'Join the community')}</a></div></div>${mascot(L, 260)}</section>`;
+    `<div class="ctas">${proposeBtn(L, 'pink')}${COMMU ? `<a class="btn ghost" href="${L('communaute/')}">${tr('Rejoindre la communauté', 'Join the community')}</a>` : ''}</div></div></section>`;
 
   /* ---------- ACCUEIL ---------- */
+  // Extraits d'interviews : une réponse par talent et par question, en alternant les talents (le bouton ↻ fait tourner la réserve)
+  const shortTxt = s => { const parts = String(s || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…»])\s/); let o = ''; for (const x of parts) { if ((o + x).length > 230 && o) break; o += (o ? ' ' : '') + x; } return o; };
+  const QPOOL = (() => {
+    const per = ALL.map(p => {
+      const a = [];
+      (p.sections.mindset || []).forEach(r => { if (has(r.titre)) a.push([tr('La phrase qui te guide ?', 'The phrase that guides you?'), r.titre + (has(r.reponse) ? ' ' + r.reponse : '')]); });
+      p.reponses.forEach(r => { const k = norm(r.section || ''); if (k === 'parcours' || k === 'mindset' || k === 'hottake') return; if (has(r.question) && typeof r.reponse === 'string' && has(r.reponse)) a.push([r.question, r.reponse]); });
+      (p.sections.hottake || []).forEach(r => { if (has(r.question) && has(r.oui) && has(r.non) && r.oui !== '—') a.push([r.question, tr('Oui… ', 'Yes… ') + r.oui + tr(' Mais non : ', ' But no: ') + r.non]); });
+      return a.map(x => ({ q: x[0], a: shortTxt(x[1]), p }));
+    });
+    const o = [], max = Math.max(0, ...per.map(x => x.length));
+    for (let r = 0; r < max; r++) per.forEach(x => { if (x[r]) o.push(x[r]); });
+    return o;
+  })();
+  const REFRESH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>';
+  const miniAv = (p, L, cls) => p.photo ? `<img class="${cls || 'mini-av'}" src="${esc(L.a(variants(p.photo).length ? variants(p.photo)[0][0] : p.photo))}" alt="" width="34" height="34" loading="lazy" decoding="async">` : `<span class="${cls || 'mini-av'} ini" aria-hidden="true">${esc(initials(p.nom))}</span>`;
+  const nextCard = L => `<a class="tc next" href="${L('proposer-un-talent/')}" data-umami-event="cta-proposer" data-umami-event-position="carte-prochain"><span class="tph"><img src="${L.a('images/mascottes/m-thumb-r2.webp')}" alt="" width="360" height="340" loading="lazy" decoding="async"></span><span class="tcb"><span class="tnum">${tr('Bientôt', 'Coming soon')}</span><span class="tn">${tr('Le prochain portrait', 'The next portrait')}</span><small>#StayTuned</small><em>${tr('Tu connais une pépite ? Propose-la.', 'Know a rising star? Suggest them.')}</em></span></a>`;
+  const jobLogoSm = j => { const d = j.domaine || LOGOS[norm(canon(j.entreprise))]; return `<i class="jl" aria-hidden="true"><span>${esc(initials(j.entreprise))}</span>${d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=128" alt="" width="42" height="42" loading="lazy" onerror="this.remove()">` : ''}</i>`; };
+  const TOP3 = 'Top 3 du moment';
   page({
-    path: '', nav: 'home', priority: '1.0', preload: FEATURED[0] && FEATURED[0].photo,
-    title: BRAND + tr(' — Les talents qui font bouger le CRO & e-commerce', ' — The talents shaping CRO & e-commerce'),
+    path: '', nav: 'home', priority: '1.0', full: true, hand: TOP3,
+    title: BRAND + tr(' : les talents du CRO & e-commerce', ': the CRO & e-commerce talents'),
     desc: clamp(SITE.sousTitre + ' ' + plural(N, 'portrait', 'portraits') + tr(' de la Promo ', ' from the Class of ') + (SITE.promoActuelle || '') + tr(', par ', ', by ') + (AUTHOR.nom || '') + '.'),
     ld: [{ '@type': 'WebSite', '@id': abs('#website'), name: BRAND, alternateName: NAME, url: U(''), inLanguage: INLANG, description: SITE.description || '', publisher: { '@id': ORG['@id'] },
       potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: U('talents/') + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
       Object.assign({}, ORG, { founder: ROBIN })],
     main: L => {
-      const f = FEATURED[0], side = FEATURED.slice(1, 4);
-      let h = `<section class="hero"><div class="hero-txt"><p class="eyebrow pinkd">${PROMO}${esc(SITE.promoActuelle || '')} · ${tr('une série de', 'a series by')} ${esc(AUTHOR.nom || '')}</p>` +
-        `<h1 class="display">${esc(SITE.baseline || '').replace(/CRO/, '<span class="pink">CRO</span>')}</h1><p class="hero-sub">${esc(SITE.sousTitre || '')}</p>` +
-        `<div class="ctas"><a class="btn" href="${L('talents/')}">${tr('Découvrir les Talents →', 'Discover the Talents →')}</a><a class="link-arrow" href="${L('a-propos/')}">${tr('À propos du projet', 'About the project')}</a></div></div>${mascot(L, 220, 'mascot hero-mascot')}</section>`;
-      if (f) {
-        h += `<section class="feat" aria-labelledby="feat-h"><h2 class="eyebrow rule" id="feat-h">Featured Talents</h2><div class="feat-grid">` +
-          `<a class="feat-photo" href="${L(f.path)}" tabindex="-1" aria-hidden="true">${portrait(f, L, { eager: true, cls: 'xl', sizes: '(max-width: 900px) 100vw, 55vw' })}<span class="num-badge">NEXTGEN #${f.num}</span></a>` +
-          `<div class="feat-body"><p class="eyebrow pinkd">NEXTGEN #${f.num} · ${PROMO}${esc(f.promo)}</p><h3 class="feat-name"><a href="${L(f.path)}">${esc(f.nom)}</a></h3>` +
-          `<p class="feat-role">${esc(f.poste)}</p>${co(f.entreprise, 40, 'co-lg')}${xps(f.expertises)}` +
-          (f.citation ? `<blockquote class="feat-q"><p>${OQ}${esc(f.citation)}${CQ}</p><footer>— ${esc(f.nom)}</footer></blockquote>` : '') + sample(f) +
-          `<a class="btn" href="${L(f.path)}">${tr('Découvrir', 'Meet')} ${esc(f.prenom)} →</a></div></div>` +
-          (side.length ? `<ul class="side">${side.map(p => `<li><a class="side-i" href="${L(p.path)}">${portrait(p, L, { cls: 'sm' })}<span><span class="pc-num">NEXTGEN #${p.num}</span><strong>${esc(p.nom)}</strong><span>${esc(p.poste)}</span>${co(p.entreprise, 22)}${p.citation ? `<em>${OQ}${esc(p.citation)}${CQ}</em>` : ''}</span></a></li>`).join('')}</ul>` : '') +
-          '</section>';
-        h += `<section class="meet" aria-labelledby="meet-h"><div class="row-between"><div class="stack"><p class="eyebrow pinkd">${PROMO}${esc(SITE.promoActuelle || '')}</p><h2 class="h2" id="meet-h">Meet the Next Gen</h2></div>` +
-          `<a class="link-arrow" href="${L('talents/')}">${tr('Découvrir toute la Promo →', 'See the whole class →')}</a></div><div class="pgrid">${ALL.slice(0, 8).map(p => pcard(p, L, 'h3')).join('')}</div></section>`;
+      const latest = ALL[0];
+      let h = `<section class="hero"><div class="wrap center"><p class="eyebrow">${PROMO}${esc(SITE.promoActuelle || '')} · ${tr('par', 'by')} ${esc(AUTHOR.nom || '')}</p>` +
+        `<h1>${tr('La nouvelle génération du <span class="hl2">CRO</span> et du <span class="hl nw">e-commerce.</span>', 'The new generation of <span class="hl2">CRO</span> and <span class="hl nw">e-commerce.</span>')}</h1>` +
+        `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
+        `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +
+        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>, ${esc(latest.entreprise)} →</span></a>` : '') + '</div>';
+      const cos = Array.from(new Set(ALL.map(p => p.entreprise).concat(list(SITE.entreprisesEnPlus))));
+      if (cos.length) h += `<div class="wrap"><p class="logos-t">${tr('Les talents NextGen travaillent chez', 'NextGen talents work at')}</p><div class="marq"><div class="mtrack"><ul class="mrun">${cos.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div></div>` +
+        `<script>(function(){var t=document.currentScript.previousElementSibling.querySelector('.mtrack'),r=t.firstElementChild;for(var i=0;i<3;i++){var c=r.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}})();</script>`;
+      h += '</section>';
+      // Talents à suivre
+      h += `<section class="band" aria-labelledby="meet-h"><div class="wrap"><div class="head"><div><p class="eyebrow">${PROMO}${esc(SITE.promoActuelle || '')}</p><h2 id="meet-h">${tr('Les talents <span class="hl">à suivre.</span>', 'The talents <span class="hl">to follow.</span>')}</h2></div><a class="more" href="${L('talents/')}">${tr('Tous les talents →', 'All the talents →')}</a></div>` +
+        `<div class="pgrid">${ALL.slice(0, 7).map(p => pcard(p, L, 'h3')).join('')}${nextCard(L)}</div></div></section>`;
+      // Ressources (en avance de phase : outils et contenus cités dans des interviews à venir)
+      const RA = SITE.ressourcesAccueil || {};
+      const mentorsPh = MENTORS.filter(m => m.photo).slice(0, 4), books = RESS.filter(r => r.image).slice(0, 2);
+      h += `<section class="band ires" aria-labelledby="insp-h"><div class="wrap"><div class="center"><p class="eyebrow">${tr('Les ressources', 'Resources')}</p><h2 id="insp-h">${tr('Ce qui les fait <span class="hl">avancer.</span>', 'What keeps them <span class="hl">moving.</span>')}</h2><p class="lead">${tr('Les outils, les mentors et les lectures qui les accompagnent au quotidien.', 'The tools, mentors and reads that support them every day.')}</p></div>` +
+        `<div class="icards anc-w"><img class="anc anc-r" src="${L.a('images/mascottes/m-reader.webp')}" alt="" width="360" height="300" loading="lazy" decoding="async">` +
+        `<a class="icard" href="${L('inspirations/')}#people"><span class="picto" aria-hidden="true">${mentorsPh.map(m => `<i class="ph"><img src="${esc(L.a(m.photo))}" alt="" width="44" height="44" loading="lazy"></i>`).join('')}</span><span class="ie c1">${tr('Mentors &amp; références', 'Mentors &amp; references')}</span><b>${tr('Les personnes', 'The people')}</b><small>${tr('qui les inspirent', 'who inspire them')}</small></a>` +
+        `<a class="icard" href="${L('inspirations/')}#toolbox"><span class="picto" aria-hidden="true">${list(RA.outils).map(o => `<i class="lg"><img src="${L.a('images/logos/' + o[1] + '.webp')}" alt="" width="40" height="40" loading="lazy" title="${esc(o[0])}"></i>`).join('')}</span><span class="ie c2">${tr('Au quotidien', 'Every day')}</span><b>${tr('Les outils', 'The tools')}</b><small>${tr("qu'ils utilisent", 'they use')}</small></a>` +
+        `<a class="icard" href="${L('inspirations/')}#rwl"><span class="picto" aria-hidden="true">${books.map(r => `<i class="cv"><img src="${esc(L.a(r.image))}" alt="" width="40" height="40" loading="lazy"></i>`).join('')}${list(RA.contenus).map(o => `<i class="cv"><img src="${L.a('images/logos/' + o[1] + '.webp')}" alt="" width="40" height="40" loading="lazy" title="${esc(o[0])}"></i>`).join('')}</span><span class="ie c3">${tr('Pour aller plus loin', 'Going further')}</span><b>${tr('Les contenus', 'The content')}</b><small>${tr('qui nourrissent leur pratique', 'that feeds their practice')}</small></a>` +
+        `</div><p class="imore"><a class="btn ghost" href="${L('inspirations/')}">${tr('Tout voir dans Ressources →', 'See all resources →')}</a></p></div></section>`;
+      // Premier job : top 3 des offres les plus récentes
+      if (JOBS_RAW && JOBS.length) {
+        const top = JOBS.slice().sort((a, b) => (b.vuLe || '').localeCompare(a.vuLe || '')).slice(0, 3);
+        h += `<section class="band pt0" aria-labelledby="pj-h"><div class="wrap"><div class="jobs-h"><div class="jin"><p class="eyebrow">${tr('Premier job', 'First job')}</p><h2 id="pj-h">${tr('Ton premier job <span class="hl">commence ici.</span>', 'Your first job <span class="hl">starts here.</span>')}</h2><p class="lead">${tr('Stages, alternances, premiers CDI : une sélection faite à la main, avec notre avis sur chaque offre.', 'Internships, work-study, first jobs: a hand-picked selection, with our take on each offer.')}</p><a class="btn" href="${L('premier-job/')}">${tr('Voir les ' + JOBS.length + ' offres →', 'See the ' + JOBS.length + ' offers →')}</a><img class="jcroc" src="${L.a('images/mascottes/m-laptop.webp')}" alt="${tr('La mascotte crocodile cherche des offres sur son ordinateur', 'The crocodile mascot browsing job offers on a laptop')}" width="360" height="300" loading="lazy" decoding="async"></div>` +
+          `<div class="jlist"><p class="hand" aria-hidden="true">${TOP3} <svg class="harr" viewBox="0 0 40 46" width="30" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 4c14 2 24 12 22 34"/><path d="M19 31l8 8 6-10"/></svg></p><ul>` +
+          top.map(j => `<li><a class="card job" href="${L(j.path)}" data-umami-event="job-page" data-umami-event-position="accueil">${jobLogoSm(j)}<span><b>${esc(j.titre)}</b><small>${esc(j.entreprise)}${j.ville ? ' · ' + esc(j.ville) : ''}</small></span><em class="ct">${esc(CONTRATS[j.contrat] || j.contrat)}</em></a></li>`).join('') + '</ul></div></div></div></section>';
       }
-      h += offersBlock(L, JOBS.slice().sort((a, b) => (b.vuLe || '').localeCompare(a.vuLe || '')).slice(0, 3), tr('Premier job : les dernières offres juniors', 'First job: the latest junior offers'), 'pj-h');
-      h += `<section class="manif" aria-labelledby="manif-h"><h2 class="eyebrow rule" id="manif-h">${tr('Le projet', 'The project')}</h2><p class="manif-t">${esc(SITE.projetCourt || '')}</p><a class="link-arrow" href="${L('a-propos/')}">${tr('Découvrir le projet →', 'Discover the project →')}</a></section>`;
-      const T = list(SITE.temoignages).filter(r => r && has(r.citation));
-      if (T.length >= 3) h += `<section class="voices" aria-labelledby="voices-h"><h2 class="eyebrow rule" id="voices-h">${tr('Ils en parlent', 'What they say')}</h2><div class="voices-grid">${T.slice(0, 5).map(r => `<figure><blockquote><p>${OQ}${esc(r.citation)}${CQ}</p></blockquote><figcaption><strong>${esc(r.nom || '')}</strong>${r.role ? ' — ' + esc(r.role) : ''}</figcaption></figure>`).join('')}</div></section>`;
-      h += joinBlock(L);
+      // Extraits d'interviews
+      if (QPOOL.length) {
+        const first3 = [], seenP = new Set(), seenQ = new Set();
+        QPOOL.forEach((x, k) => { if (first3.length < 3 && !seenP.has(x.p) && !seenQ.has(x.q)) { seenP.add(x.p); seenQ.add(x.q); first3.push(k); } });
+        const qc = k => { const x = QPOOL[k]; return `<article class="card qc" data-k="${k}"><p class="bubble">${esc(x.q)}</p><p class="qa">${OQ}${esc(x.a)}${CQ}</p><div class="by">${miniAv(x.p, L)}<span><a href="${L(x.p.path)}">${esc(x.p.prenom)}</a><br>${esc(x.p.entreprise)}</span><button class="nextq js-only" type="button" aria-label="${tr('Afficher une autre réponse', 'Show another answer')}" title="${tr('Une autre réponse', 'Another answer')}">${REFRESH}</button></div></article>`; };
+        const pool = QPOOL.map(x => [x.q, x.a, ALL.indexOf(x.p)]);
+        const ppl = ALL.map(p => [p.prenom, p.entreprise, L(p.path), p.photo ? L.a(variants(p.photo).length ? variants(p.photo)[0][0] : p.photo) : '']);
+        h += `<section class="band pt-s" aria-labelledby="qs-h"><div class="wrap center"><p class="eyebrow">${tr("Extraits d'interviews", 'Interview excerpts')}</p><h2 id="qs-h">${tr('Des parcours vrais. <span class="hl">Zéro langue de bois.</span>', 'Real careers. <span class="hl">No spin.</span>')}</h2><p class="lead">${tr("Méthodes, convictions, conseils : un extrait de ce qu'ils partagent dans leur portrait.", 'Methods, convictions, advice: a taste of what they share in their portrait.')}</p></div>` +
+          `<div class="wrap anc-w"><img class="anc anc-l" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="340" loading="lazy" decoding="async"><div class="cards3" id="qs" aria-live="polite">${first3.map(qc).join('')}</div></div></section>` +
+          `<script>(function(){var P=${json(pool)},T=${json(ppl)},E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});},box=document.getElementById('qs');` +
+          `box.addEventListener('click',function(e){var b=e.target.closest('.nextq');if(!b)return;var c=b.closest('.qc'),on=[].map.call(box.querySelectorAll('.qc'),function(x){return +x.getAttribute('data-k');}),k=+c.getAttribute('data-k');do{k=(k+1)%P.length;}while(on.indexOf(k)>=0&&on.length<P.length);` +
+          `var x=P[k],t=T[x[2]];c.setAttribute('data-k',k);c.querySelector('.bubble').textContent=x[0];c.querySelector('.qa').textContent='${OQ}'+x[1]+'${CQ}';var by=c.querySelector('.by span');by.innerHTML='<a href="'+E(t[2])+'">'+E(t[0])+'</a><br>'+E(t[1]);var im=c.querySelector('.mini-av');if(im&&im.tagName==='IMG'&&t[3])im.src=t[3];c.classList.remove('qin');void c.offsetWidth;c.classList.add('qin');});})();</script>`;
+      }
+      // #MotClé
+      const W = ALL.filter(p => p.motFin);
+      if (W.length) h += `<section class="band pt0" aria-labelledby="mot-h"><div class="wrap center"><p class="eyebrow">${tr('#MotClé', '#KeyWord')}</p><h2 id="mot-h">${tr('Le CRO sans […], <span class="hl">ce n\'est pas du CRO.</span>', 'CRO without […] <span class="hl">isn\'t CRO.</span>')}</h2></div>` +
+        `<div class="wrap"><ul class="kws">${W.map(p => `<li><a class="card kw" href="${L(p.path)}"><b>${esc(p.motFin)}</b><small>${miniAv(p, L)}${esc(p.prenom)} →</small></a></li>`).join('')}</ul><p class="imore"><a class="more" href="${L('mur-de-mots/')}">${tr('Voir le mur des mots →', 'See the word wall →')}</a></p></div></section>`;
+      // Le projet (texte court, conservé pour les moteurs et les IA)
+      if (has(SITE.projetCourt)) h += `<section class="band pt0" aria-labelledby="manif-h"><div class="wrap"><div class="manif"><p class="eyebrow" id="manif-h">${tr('Le projet', 'The project')}</p><p class="manif-t">${esc(SITE.projetCourt)}</p><a class="more" href="${L('a-propos/')}">${tr('Découvrir le projet →', 'Discover the project →')}</a></div></div></section>`;
+      // Proposer un talent
+      if (EMAIL) h += `<section class="band pt0" aria-labelledby="fin-h"><div class="wrap"><div class="final"><img class="fcroc" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${tr('La mascotte crocodile cherche le prochain talent à la loupe', 'The crocodile mascot looking for the next talent with a magnifying glass')}" width="360" height="330" loading="lazy" decoding="async">` +
+        `<div><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h2 id="fin-h">${tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h2><p>${tr("Tu connais une future pépite du CRO ou de l'e-commerce ? Envoie son profil LinkedIn : la prochaine Next Gen est peut-être déjà dans ton réseau.", 'Know a rising star in CRO or e-commerce? Send their LinkedIn profile: the next Next Gen may already be in your network.')}</p>` +
+        `<form action="${L('proposer-un-talent/')}" method="get"><label class="vh" for="f-li">${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}</label><input id="f-li" name="linkedin" type="url" required placeholder="${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}"><button class="btn" type="submit" data-umami-event="cta-proposer" data-umami-event-position="accueil-fin">${tr('Proposer →', 'Suggest →')}</button></form></div></div></div></section>`;
       return h;
     }
   });
@@ -457,15 +545,15 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- PEOPLE (directory) ---------- */
   page({
     path: 'talents/', nav: 'people', priority: '0.9', crumbs: [['Talents', 'talents/']], script: true,
-    title: tr('Talents CRO & e-commerce — ', 'CRO & e-commerce talents — ') + BRAND,
+    title: T60(tr('Talents CRO & e-commerce', 'CRO & e-commerce talents')),
     desc: clamp(tr('Meet the Next Gen : ', 'Meet the Next Gen: ') + ALL.slice(0, 4).map(p => p.nom + ' (' + p.entreprise + ')').join(', ') + (N > 4 ? '…' : '.') + tr(' Recherchez par nom, entreprise, expertise, outil ou sujet.', ' Search by name, company, expertise, tool or topic.')),
     ld: [{ '@type': 'CollectionPage', name: 'Meet the Next Gen', url: U('talents/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') },
       mainEntity: { '@type': 'ItemList', numberOfItems: N, itemListElement: ALL.map((p, k) => ({ '@type': 'ListItem', position: k + 1, url: U(p.path), name: p.nom })) } }],
-    main: L => `<section class="page-head"><p class="eyebrow pinkd">${plural(N, 'talent', 'talents')} · ${PROMOS.map(x => PROMO + esc(x)).join(' · ')}</p><h1 class="h1">Meet the Next Gen</h1><p class="lead">${tr('Les talents qui font bouger le CRO et le e-commerce.', 'The talents shaping CRO and e-commerce.')}</p></section>` +
+    main: L => `<section class="page-head"><p class="eyebrow">Meet the Next Gen · ${plural(N, 'talent', 'talents')} · ${PROMOS.map(x => PROMO + esc(x)).join(' · ')}</p><h1>${tr('Les talents <span class="hl">à suivre.</span>', 'The talents <span class="hl">to follow.</span>')}</h1><p class="lead">${tr('Les talents qui font bouger le CRO et le e-commerce : leurs parcours et leurs convictions, un portrait à la fois.', 'The talents shaping CRO and e-commerce: their careers and convictions, one portrait at a time.')}</p></section>` +
       `<div class="searchbar js-only"><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="${tr('Nom, entreprise, expertise, outil, sujet…', 'Name, company, expertise, tool, topic…')}" aria-label="${tr('Rechercher un talent', 'Search for a talent')}"><button id="clear" class="hidden" type="button">${tr('Effacer ✕', 'Clear ✕')}</button></label>` +
       `<p class="mono small" id="result-label" data-one="talent" data-many="talents" aria-live="polite">${plural(N, 'talent', 'talents')}</p></div>` +
       (XP.length > 1 ? `<div class="filters js-only" role="group" aria-label="${tr('Filtrer par expertise', 'Filter by expertise')}"><button type="button" class="filter on" data-filter="exp" data-value="" aria-pressed="true">${tr('Tous', 'All')}</button>${XP.map(x => `<button type="button" class="filter" data-filter="exp" data-value="${esc(norm(x.name))}" aria-pressed="false">${esc(x.name)} <small>${x.n}</small></button>`).join('')}</div>` : '') +
-      `<div data-list>${PROMOS.map(pr => { const ps = ALL.filter(p => p.promo === pr); return `<section class="promo" data-group aria-labelledby="promo-${esc(pr)}"><h2 class="promo-h" id="promo-${esc(pr)}">${PROMO}${esc(pr)} <span>${ps.length}</span></h2><div class="pgrid">${ps.map(p => pcard(p, L, 'h3', true)).join('')}</div></section>`; }).join('')}</div>` +
+      `<div data-list>${PROMOS.map(pr => { const ps = ALL.filter(p => p.promo === pr); return `<section class="promo" data-group aria-labelledby="promo-${esc(pr)}"><h2 class="promo-h" id="promo-${esc(pr)}">${PROMO}${esc(pr)} <span>${ps.length}</span></h2><div class="pgrid">${ps.map(p => pcard(p, L, 'h3', true)).join('')}${pr === PROMOS[0] ? nextCard(L) : ''}</div></section>`; }).join('')}</div>` +
       tr('<p class="empty hidden" id="empty" data-tpl="Aucun talent ne correspond à ce filtre." data-tpl-q="Aucun talent ne correspond à « {q} »."></p>', '<p class="empty hidden" id="empty" data-tpl="No talent matches this filter." data-tpl-q="No talent matches “{q}”."></p>')
   });
 
@@ -494,7 +582,7 @@ function buildSite(SITE, RAW, opts) {
     page({
       path: p.path, nav: 'people', ogType: 'article', published: p.date, lastmod: p.maj || p.date, priority: '0.8', image: p.photo, imageAlt: tr('Portrait de ', 'Portrait of ') + p.nom, preload: p.photo,
       crumbs: [['Talents', 'talents/'], [p.nom, p.path]],
-      title: ENG ? `${p.nom}, ${p.poste} at ${p.entreprise} — ${BRAND}` : `${p.nom}, ${p.poste} — ${BRAND}`,
+      title: T60(`${p.nom}, ${p.poste}`), full: true,
       desc, ld: [profile, art, ORG],
       main: L => {
         const S = p.sections, lines = v => list(v).filter(has);
@@ -504,13 +592,13 @@ function buildSite(SITE, RAW, opts) {
         const q = r => r.question ? `<h3 class="q-sub">${esc(r.question)}</h3>` : '';
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
 
-        h += `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('talents/')}">${tr('← Tous les Talents', '← All Talents')}</a>${multi ? `<span><a href="${L(prev.path)}">← ${esc(prev.nom)}</a><a href="${L(next.path)}">${esc(next.nom)} →</a></span>` : ''}</nav>`;
-        h += '<article class="fiche">';
-        h += `<header class="ph"><div class="ph-txt"><p class="eyebrow pinkd">NEXTGEN #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
-          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span></span>${co(p.entreprise, 40, 'co-lg')}</h1>` +
-          xps(p.expertises) + (p.citation ? `<blockquote class="ph-q"><p>${OQ}${esc(p.citation)}${CQ}</p><footer>— ${esc(p.nom)}</footer></blockquote>` : '') + sample(p) +
-          `<p class="ph-meta mono">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a>${p.dateLabel ? ` · <time datetime="${p.date}">${esc(p.dateLabel)}</time>` : ''}</p>${liBtn(p, P, 'hero')}</div>` +
-          `<div class="ph-photo">${portrait(p, L, { eager: true, cls: 'xl', sizes: '(max-width: 900px) 100vw, 45vw' })}</div></header>`;
+        h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
+          `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}${p.dateLabel ? ` · ${tr('interview du', 'interview of')} <time datetime="${p.date}">${esc(p.dateLabel)}</time>` : ''}</p>` +
+          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}<span class="vh">${tr(' chez ', ' at ')}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>${p.secteur ? `<span class="ph-sect"> · ${esc(p.secteur)}</span>` : ''}</span></h1>` +
+          (p.citation ? `<blockquote class="tq"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
+          `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p>${liBtn(p, P, 'hero')}</div></div></div>` +
+          `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
+        h += '<div class="wrap pbody"><article class="fiche">';
         h += `<section class="intro" aria-label="Introduction"><p>${esc(p.intro || autoIntro)}</p></section>`;
 
         // En bref
@@ -550,7 +638,7 @@ function buildSite(SITE, RAW, opts) {
         // Toolbox
         if (p.outils.length) {
           n++;
-          h += `<section class="tb" aria-labelledby="tb-h"><div class="sec-l"><p class="eyebrow pinkd">${pad(n)} — Toolbox</p><h2 class="sec-h" id="tb-h">${tr(`Quels outils ${esc(P)} utilise au quotidien`, `The tools ${esc(P)} uses every day`)}</h2><p class="note">${tr(`${p.outils.length} outils, et l'usage qu'en fait ${esc(P)} selon l'interview.`, `${plural(p.outils.length, 'tool', 'tools')}, and how ${esc(P)} uses ${p.outils.length > 1 ? 'them' : 'it'}, according to the interview.`)} <a href="${L('inspirations/')}#toolbox">${tr('Toute la toolbox de la Promo →', 'The whole class toolbox →')}</a></p></div><div class="tb-list">` +
+          h += `<section class="tb" aria-labelledby="tb-h"><div class="sec-l"><p class="eyebrow pinkd">${pad(n)} — Toolbox</p><h2 class="sec-h" id="tb-h">${tr(`Quels outils ${esc(P)} utilise au quotidien`, `The tools ${esc(P)} uses every day`)}</h2><p class="note">${tr(`${p.outils.length} outils, et l'usage qu'en fait ${esc(P)} selon l'interview.`, `${plural(p.outils.length, 'tool', 'tools')}, and how ${esc(P)} uses ${p.outils.length > 1 ? 'them' : 'it'}, according to the interview.`)} <a href="${L('inspirations/')}#toolbox">${tr('Les outils des autres talents →', 'The other talents\' tools →')}</a></p></div><div class="tb-list">` +
             p.outils.map(o => { const t = toolOf(o.nom), cat = TOOLCAT[norm(o.nom)]; return `<div class="tb-i">${logo(o.nom, 44)}<div><h3>${t && t.page ? `<a href="${L(t.path)}">${esc(o.nom)}</a>` : esc(o.nom)}</h3>${cat ? `<p class="tb-cat">${esc(cat)}</p>` : ''}${o.usage ? `<p>${esc(o.usage)}</p>` : ''}</div></div>`; }).join('') + '</div></section>';
         }
         // Inspirations
@@ -594,15 +682,15 @@ function buildSite(SITE, RAW, opts) {
         h += offersBlock(L, JOBS.filter(j => j.metier === p.metier).slice(0, 3), tr('Premier job : offres juniors en ', 'First job: junior offers in ') + esc((METIERS.find(m => m.key === p.metier) || {}).nom || ''), 'pj-h');
         if (sim.length) h += `<section class="related" aria-labelledby="rel-h"><div class="row-between"><h2 class="h2" id="rel-h">Meet more Talents</h2><a class="link-arrow" href="${L('talents/')}">${tr('Découvrir tous les Talents →', 'See all Talents →')}</a></div><div class="pgrid three">${sim.map(x => pcard(x, L, 'h3')).join('')}</div></section>`;
         if (multi) h += `<nav class="pn" aria-label="${tr('Profil précédent et suivant', 'Previous and next profile')}"><a href="${L(prev.path)}" rel="prev"><span>${tr('← Précédent', '← Previous')}</span><span>${esc(prev.nom)}</span></a><a class="r" href="${L(next.path)}" rel="next"><span>${tr('Suivant →', 'Next →')}</span><span>${esc(next.nom)}</span></a></nav>`;
-        return h;
+        return h + '</div>';
       }
     });
   });
 
   /* ---------- INSPIRATIONS (People to Follow · Toolbox · Read Watch Listen) + pages outil ---------- */
   page({
-    path: 'inspirations/', nav: 'inspirations', priority: '0.8', crumbs: [['Inspirations', 'inspirations/']],
-    title: tr('Inspirations CRO & e-commerce — Outils, experts et ressources | ', 'CRO & e-commerce inspirations — Tools, experts and resources | ') + BRAND,
+    path: 'inspirations/', nav: 'inspirations', priority: '0.8', crumbs: [[tr('Ressources', 'Resources'), 'inspirations/']],
+    title: T60(tr('Ressources CRO : experts, outils, lectures', 'CRO resources: experts, tools, reads')),
     desc: tr('Découvrez les experts, outils, livres, podcasts et newsletters cités par les professionnels du CRO et du e-commerce interviewés sur ', 'Discover the experts, tools, books, podcasts and newsletters cited by the CRO and e-commerce professionals interviewed on ') + BRAND + '.',
     ld: [{ '@type': 'CollectionPage', name: tr('Inspirations de la Next Gen', 'Next Gen Inspirations'), url: U('inspirations/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') },
       hasPart: [
@@ -611,33 +699,33 @@ function buildSite(SITE, RAW, opts) {
         RESS.length && { '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) }
       ].filter(Boolean) }],
     main: L => {
-      const secs = [MENTORS.length && ['people', 'People to Follow', MENTORS.length], TOOLS.length && ['toolbox', 'Toolbox', TOOLS.length], RESS.length && ['rwl', 'Read · Watch · Listen', RESS.length]].filter(Boolean);
+      const secs = [MENTORS.length && ['people', tr('Les personnes', 'People'), MENTORS.length], RESS.length && ['rwl', tr('Les contenus', 'Content'), RESS.length], TOOLS.length && ['toolbox', tr('Les outils', 'Tools'), TOOLS.length]].filter(Boolean);
       const kinds = [].concat(MENTORS.length ? [tr('personnes à suivre', 'people to follow')] : [], TOOLS.length ? [tr('outils', 'tools')] : [], Object.keys(TYPES).filter(t => RESS.some(r => r.type === t)).map(t => TYPES_FR[t]));
-      let h = `<section class="page-head insp-head"><p class="eyebrow pinkd">${tr("Le carnet d'inspirations de la Promo", "The class's inspiration notebook")}</p><h1 class="h1">${tr('Inspirations de la Next Gen', 'Next Gen Inspirations')}</h1>` +
+      let h = `<section class="page-head insp-head"><p class="eyebrow">${tr("Ressources · le carnet d'inspirations de la Promo", "Resources · the class's inspiration notebook")}</p><h1>${tr('Leurs inspirations, <span class="hl">à portée de main.</span>', 'Their inspirations, <span class="hl">within reach.</span>')}</h1>` +
         `<p class="insp-acc">${tr("Ceux qu'ils suivent. Les outils qu'ils utilisent. Les contenus qui nourrissent leur pratique.", 'Who they follow. The tools they use. The content that feeds their practice.')}</p>` +
         `<p class="lead">${ENG ? `Discover the CRO and e-commerce experts, tools and resources cited by the ${plural(N, 'professional', 'professionals')} interviewed on ${esc(BRAND)}${kinds.length ? ': ' + kinds.join(', ') : ''}.` : `Découvrez les experts, outils et ressources CRO et e-commerce cités par les ${plural(N, 'professionnel interviewé', 'professionnels interviewés')} sur ${esc(BRAND)}${kinds.length ? ' : ' + kinds.join(', ') : ''}.`}</p>` +
-        (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map((s, i) => `<a href="#${s[0]}"><span>${pad(i + 1)}</span>${s[1]}<small>${s[2]}</small></a>`).join('')}</nav>` : '') + '</section>';
+        '</section>' + (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map(s => `<a href="#${s[0]}">${s[1]}<em>${s[2]}</em></a>`).join('')}</nav>` : '');
       let k = 0;
       if (MENTORS.length) {
         k++;
-        h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="people-h">People to Follow</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
+        h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow">People to Follow</p><h2 id="people-h">${tr('Les personnes <span class="hl2">qui les inspirent.</span>', 'The people <span class="hl2">who inspire them.</span>')}</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
           MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
             ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
             m.by.map(x => `<div class="ip-cite">${x.citation ? `<p>${OQ}${esc(x.citation)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a></div>`).join('') +
             `<a class="mono small" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></article>`).join('') + '</div></section>';
       }
-      if (TOOLS.length) {
-        k++;
-        h += `<section class="itb" id="toolbox" aria-labelledby="toolbox-h"><div class="ip-head"><p class="eyebrow">${pad(k)}</p><h2 class="h2" id="toolbox-h">Toolbox</h2><p class="note">${tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.')}</p></div><ol class="itb-list">` +
-          TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 40)}<h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3></div><div class="itb-meta">${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}<span class="mono small">${plural(t.count, 'talent', 'talents')}</span></div>` +
-            `<ul class="itb-uses">${t.by.map(x => `<li>${x.usage ? `<p>${esc(x.usage)}</p>` : ''}<a href="${L(x.p.path)}">${tr('Utilisé par', 'Used by')} ${esc(x.p.nom)} →</a></li>`).join('')}</ul></li>`).join('') + '</ol></section>';
-      }
       if (RESS.length) {
         k++;
-        h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="h2" id="rwl-h">Read · Watch · Listen</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div><div class="rwl-grid">` +
+        h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow">Read · Watch · Listen</p><h2 id="rwl-h">${tr('Les contenus <span class="hl2">qui nourrissent leur pratique.</span>', 'The content <span class="hl2">that feeds their practice.</span>')}</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div><div class="rwl-grid">` +
           RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
             `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
             r.by.map(x => `${x.raison ? `<p>${OQ}${esc(x.raison)}${CQ}</p>` : ''}<a class="link-arrow" href="${L(x.p.path)}">${REL[x.relation].by} ${esc(x.p.nom)} →</a>`).join('') + '</article>').join('') + '</div></section>';
+      }
+      if (TOOLS.length) {
+        k++;
+        h += `<section class="itb" id="toolbox" aria-labelledby="toolbox-h"><div class="ip-head"><p class="eyebrow">Toolbox</p><h2 id="toolbox-h">${tr('Les outils <span class="hl">qu\'ils utilisent.</span>', 'The tools <span class="hl">they use.</span>')}</h2><p class="note">${tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.')}</p></div><ol class="itb-list">` +
+          TOOLS.map(t => `<li id="t-${t.slug}"><div class="itb-name">${logo(t.name, 40)}<h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3></div><div class="itb-meta">${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}<span class="mono small">${plural(t.count, 'talent', 'talents')}</span></div>` +
+            `<ul class="itb-uses">${t.by.map(x => `<li>${x.usage ? `<p>${esc(x.usage)}</p>` : ''}<a href="${L(x.p.path)}">${tr('Utilisé par', 'Used by')} ${esc(x.p.nom)} →</a></li>`).join('')}</ul></li>`).join('') + '</ol></section>';
       }
       h += `<p class="insp-end">${tr('Chaque nouvelle interview enrichit ce carnet.', 'Every new interview adds to this notebook.')} <a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`;
       return h;
@@ -645,13 +733,12 @@ function buildSite(SITE, RAW, opts) {
   });
   TOOLS.filter(t => t.page).forEach(t => {
     page({
-      path: t.path, nav: 'inspirations', priority: '0.5', lastmod: t.by.map(b => b.p.maj || b.p.date).sort().pop() || LAST, crumbs: [['Inspirations', 'inspirations/'], [t.name, t.path]],
-      title: ENG ? `${t.name}: how CRO talents use it — ${BRAND}` : `${t.name} : comment les talents CRO l'utilisent — ${BRAND}`,
+      path: t.path, nav: 'inspirations', priority: '0.5', lastmod: t.by.map(b => b.p.maj || b.p.date).sort().pop() || LAST, crumbs: [[tr('Ressources', 'Resources'), 'inspirations/'], [t.name, t.path]],
+      title: T60(ENG ? `${t.name}: how CRO talents use it` : `${t.name} : comment les talents CRO l'utilisent`),
       desc: clamp(synth(t) + (ENG ? ' See how ' + t.by.slice(0, 3).map(b => b.p.nom).join(', ') + ' use it day to day.' : ' Découvrez comment ' + t.by.slice(0, 3).map(b => b.p.nom).join(', ') + ' l\'utilisent au quotidien.')),
       ld: [{ '@type': 'CollectionPage', name: t.name, url: U(t.path), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, about: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined },
         mentions: t.by.map(b => ({ '@type': 'Person', name: b.p.nom, url: U(b.p.path) })) }],
-      main: L => `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('inspirations/')}#toolbox">← Toolbox · Inspirations</a></nav>` +
-        `<section class="page-head"><div class="row">${logo(t.name, 72)}${t.cat ? `<p class="eyebrow pinkd">${esc(t.cat)}</p>` : ''}</div><h1 class="h1">${esc(t.name)}</h1><p class="lead">${esc(synth(t))}</p></section>` +
+      main: L => `<section class="page-head"><div class="row">${logo(t.name, 56)}${t.cat ? `<p class="eyebrow">${esc(t.cat)}</p>` : ''}</div><h1>${esc(t.name)}</h1><p class="lead">${esc(synth(t))}</p></section>` +
         `<section><h2 class="eyebrow rule">${tr('Comment ils utilisent', 'How they use')} ${esc(t.name)}</h2><div class="uses">${t.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(b.p.poste)}</p>${co(b.p.entreprise, 24)}${b.usage ? `<blockquote><p>${OQ}${esc(b.usage)}${CQ}</p></blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}#tb-h">${tr('Voir la toolbox de ' + esc(b.p.prenom), 'See ' + esc(poss(b.p.prenom)) + ' toolbox')} →</a></div></div>`).join('')}</div></section>` +
         offersBlock(L, JOBS.filter(j => j.outils.some(o => norm(o) === norm(t.name))).slice(0, 3), tr('Premier job : offres qui citent ', 'First job: offers that mention ') + esc(t.name), 'pj-h')
     });
@@ -661,11 +748,11 @@ function buildSite(SITE, RAW, opts) {
   const groups = ALL.filter(p => p.motsCles.length);
   page({
     path: 'mur-de-mots/', nav: 'communaute', crumbs: (COMMU ? [[tr('Communauté', 'Community'), 'communaute/']] : []).concat([[tr('Mur des mots', 'Word wall'), 'mur-de-mots/']]),
-    title: tr('« Le CRO sans … ce n\'est pas du CRO » : le mur des mots — ', '“CRO without … isn\'t CRO”: the word wall — ') + BRAND,
+    title: T60(tr('Le mur des mots : le CRO sans […]', 'The word wall: CRO without […]')),
     desc: clamp(tr('Le mot sans lequel le CRO n\'existe pas, selon ', 'The word CRO cannot exist without, according to ') + groups.length + tr(' talents : ', ' talents: ') + groups.slice(0, 6).map(p => p.motFin + ' (' + p.nom + ')').join(', ') + '…'),
     main: L => {
       const palette = ['#FFF7FA', '#FF8DB8', 'transparent'], sizes = [1, 0.5, 0.8, 0.4, 0.95, 0.6, 0.7, 0.45];
-      return `<section class="page-head"><p class="eyebrow pinkd">${tr('#MotClé', '#KeyWord')} · ${plural(groups.length, 'talent', 'talents')}</p><h1 class="h1">${tr('Le CRO sans <span class="ul">[…]</span>, ce n\'est pas du CRO.', 'CRO without <span class="ul">[…]</span> isn\'t CRO.')}</h1></section>` +
+      return `<section class="page-head"><p class="eyebrow">${tr('#MotClé', '#KeyWord')} · ${plural(groups.length, 'talent', 'talents')}</p><h1>${tr('Le CRO sans […], <span class="hl">ce n\'est pas du CRO.</span>', 'CRO without […] <span class="hl">isn\'t CRO.</span>')}</h1></section>` +
         `<div class="wall">${groups.map((p, k) => {
           const r = sizes[k % sizes.length], c = palette[k % 3];
           return `<a class="wgroup" href="${L(p.path)}"><span class="words">${p.motsCles.map((w, j) => { const rr = j ? r * 0.55 : r; return `<span class="word" style="font-size:min(clamp(${Math.round(32 + 40 * rr)}px,${(4 + 8 * rr).toFixed(1)}vw,${Math.round(64 + 100 * rr)}px),calc((100vw - 110px) / ${([...String(w)].length * 0.72).toFixed(2)}));font-weight:${rr > 0.7 ? 800 : (k % 2 ? 500 : 700)};color:${c};-webkit-text-stroke:${c === 'transparent' ? '1.5px #FFF7FA' : '0'}">${esc(w)}</span>`; }).join('')}</span><span class="by">${esc(p.nom)}</span></a>`;
@@ -692,15 +779,15 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- PREMIER JOB : premiers pas des talents + offres juniors ---------- */
   if (JOBS_RAW) page({
     path: 'premier-job/', nav: 'jobs', priority: '0.8', lastmod: JOBS_MAJ || LAST, script: true, crumbs: [[tr('Premier job', 'First job'), 'premier-job/']],
-    title: tr('Premier emploi, stage, alternance : CRO & e-commerce — ', 'First job, internship, work-study: CRO & e-commerce — ') + BRAND,
+    title: T60(tr('Stage, alternance, premier job en CRO', 'Internship, work-study, first job in CRO')),
     desc: clamp(ENG ? `How the Next Gen got started, plus ${plural(JOBS.length, 'junior offer', 'junior offers')} hand-picked in CRO, web analytics, UX and e-commerce: internships, work-study and first jobs, each with our take.` : `Comment la Next Gen a démarré, et ${plural(JOBS.length, 'offre junior', 'offres juniors')} choisies à la main en CRO, web analytics, UX et e-commerce : stages, alternances, premiers emplois, avec notre avis sur chacune.`),
     ld: [{ '@type': 'CollectionPage', name: tr('Premier emploi, stage et alternance en CRO & e-commerce', 'First job, internship and work-study in CRO & e-commerce'), url: U('premier-job/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, dateModified: JOBS_MAJ || undefined },
       { '@type': 'ItemList', name: tr('Offres juniors sélectionnées', 'Selected junior offers'), numberOfItems: JOBS.length, itemListElement: JOBS.map((j, k) => ({ '@type': 'ListItem', position: k + 1, url: U(j.path), name: j.titre + ' — ' + j.entreprise })) }],
     main: L => {
       const jobLogo = j => { const d = j.domaine || LOGOS[norm(canon(j.entreprise))]; return `<span class="job-logo" aria-hidden="true"><span class="job-ini">${esc(initials(j.entreprise))}</span>${d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=256" alt="" width="64" height="64" loading="lazy" onerror="this.remove()">` : ''}</span>`; };
       const toolLink = n => { const t = toolOf(n); return t && t.page ? `<a class="chip" href="${L(t.path)}">${esc(n)}</a>` : `<span class="chip">${esc(n)}</span>`; };
-      let h = `<section class="page-head"><p class="eyebrow pinkd">${tr('Premier job', 'First job')}${JOBS_MAJ ? ` · ${tr('sélection mise à jour le', 'selection updated on')} <time datetime="${JOBS_MAJ}">${esc(fmtDate(JOBS_MAJ))}</time>` : ''}</p>` +
-        `<h1 class="h1">${tr('Ils ont commencé là.<br>À votre tour.', 'They started there.<br>Your turn.')}</h1>` +
+      let h = `<section class="page-head"><p class="eyebrow">${tr('Premier job', 'First job')}${JOBS_MAJ ? ` · ${tr('sélection mise à jour le', 'selection updated on')} <time datetime="${JOBS_MAJ}">${esc(fmtDate(JOBS_MAJ))}</time>` : ''}</p>` +
+        `<h1>${tr('Ton premier job <span class="hl">commence ici.</span>', 'Your first job <span class="hl">starts here.</span>')}</h1>` +
         `<p class="lead wide">${tr("Chaque talent de la Next Gen a fait un premier pas : un stage, une alternance, un premier emploi. Voici les leurs, et une sélection d'offres juniors (stage, alternance, CDI) pour faire le vôtre.", 'Every Next Gen talent took a first step: an internship, a work-study contract, a first job. Here are theirs, and a selection of junior offers (internship, work-study, permanent) to take yours.')}</p></section>`;
       const steps = ALL.map(p => ({ p, f: firstStep(p) })).filter(x => x.f);
       if (steps.length) {
@@ -753,23 +840,24 @@ function buildSite(SITE, RAW, opts) {
     page({
       path: j.path, nav: 'jobs', priority: j.archivee ? '0.4' : '0.7', lastmod: j.vuLe || JOBS_MAJ || LAST, ogType: 'article',
       crumbs: [[tr('Premier job', 'First job'), 'premier-job/'], [j.titre, j.path]],
-      title: clamp(ENG ? `${j.titre} at ${j.entreprise}: our take` : `${j.titre} chez ${j.entreprise} : notre avis`, 62) + ' — ' + BRAND,
+      title: (() => { const t0 = j.titre.replace(/\s*\([^)]*\)/g, '').trim(), t1 = t0.split(/\s+[–—]\s+/)[0]; return T60(`${j.titre} chez ${j.entreprise}`, `${t0} · ${j.entreprise}`, `${t1} · ${j.entreprise}`, t0, t1); })(),
       desc: clamp(`${contrat}${j.ville ? ' · ' + j.ville : ''}. ${j.pourquoi}`),
       ld: [{ '@type': 'WebPage', name: j.titre + ' — ' + j.entreprise, url: U(j.path), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, datePublished: j.vuLe || undefined, dateModified: j.vuLe || undefined,
-        about: { '@type': 'Organization', name: j.entreprise }, author: { '@type': 'Person', name: AUTHOR.nom || BRAND, url: U('a-propos/') }, publisher: { '@id': ORG['@id'] } }],
+        about: { '@type': 'Organization', name: j.entreprise }, author: { '@type': 'Person', name: AUTHOR.nom || BRAND, url: U('a-propos/') }, publisher: { '@id': ORG['@id'] } }].concat(jobLD(j)),
       main: L => {
         const d = j.domaine || LOGOS[norm(canon(j.entreprise))];
         const logoBox = `<span class="job-logo offer-logo" aria-hidden="true"><span class="job-ini">${esc(initials(j.entreprise))}</span>${d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=256" alt="" width="64" height="64" loading="lazy" onerror="this.remove()">` : ''}</span>`;
         const tool = n => { const t = toolOf(n); return t && t.page ? `<a class="chip" href="${L(t.path)}">${esc(n)}</a>` : `<span class="chip">${esc(n)}</span>`; };
         const others = JOBS.filter(x => x.slug !== j.slug).sort((a, b) => (b.metier === j.metier) - (a.metier === j.metier) || (b.entreprise === j.entreprise) - (a.entreprise === j.entreprise)).slice(0, 3);
-        let h = `<section class="page-head"><p class="eyebrow pinkd"><a href="${L('premier-job/')}">${tr('Premier job', 'First job')}</a> · ${esc(contrat)}${metier ? ' · ' + esc(metier.nom) : ''}</p>` +
-          `<h1 class="h1 offer-h1">${esc(j.titre)}</h1><p class="lead wide"><strong>${esc(j.entreprise)}</strong>${j.ville ? ' · ' + esc(j.ville) : ''}${j.pourquoi ? '. ' + esc(j.pourquoi) : ''}</p></section>`;
+        let h = `<section class="page-head"><p class="eyebrow">${esc(contrat)}${metier ? ' · ' + esc(metier.nom) : ''}</p>` +
+          `<h1 class="offer-h1">${esc(j.titre)}</h1><p class="lead wide"><strong>${esc(j.entreprise)}</strong>${j.ville ? ' · ' + esc(j.ville) : ''}${j.pourquoi ? '. ' + esc(j.pourquoi) : ''}</p></section>`;
         if (j.archivee) h += `<p class="offer-closed" role="note"><strong>${tr('Offre archivée.', 'Archived offer.')}</strong> ${tr("Cette annonce a été pourvue ou n'est plus en ligne. On garde la page pour montrer à quoi ressemblent les postes juniors du métier.", 'This listing has been filled or is no longer online. We keep the page to show what junior roles in the field look like.')}</p>`;
         h += '<div class="offer-grid"><article class="offer-main">' +
           (j.fiche ? ficheHtml(j.fiche) : '') +
           (j.avis.length ? `<h2 class="h3">${tr('Notre regard', 'Our take')}</h2>` + j.avis.map(t => `<p>${esc(t)}</p>`).join('') : '') +
           (j.relais.length ? `<h2 class="h3">${tr("Ce qu'en disent nos talents", 'What our talents say')}</h2><ul class="offer-rel">` + j.relais.map(r => `<li><a class="fp-i" href="${L(r.p.path)}">${portrait(r.p, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(r.p.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(r.p.poste)} · ${esc(r.p.entreprise)}</span>${esc(r.txt)}</span></span></a></li>`).join('') + '</ul>' : '') +
           (j.conseil ? `<h2 class="h3">${tr('Pour candidater', 'Applying')}</h2><p>${esc(j.conseil)}</p>` : '') +
+          (() => { const t = ALL.find(p => p.metier === j.metier && !j.relais.some(r => r.p === p)); return t ? `<h2 class="h3">${tr('Un talent NextGen du même métier', 'A NextGen talent in the same field')}</h2><ul class="offer-rel"><li><a class="fp-i" href="${L(t.path)}">${portrait(t, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(t.nom)}</strong><span class="fp-row"><span class="fp-k">${esc(t.poste)} · ${esc(t.entreprise)}</span>${t.citation ? OQ + esc(t.citation) + CQ : tr('Découvrir son parcours →', 'Discover their path →')}</span></span></a></li></ul>` : ''; })() +
           `</article>` +
           `<aside class="offer-aside" aria-label="${tr("L'essentiel", 'Key facts')}">${logoBox}<h2 class="eyebrow">${tr("L'essentiel", 'Key facts')}</h2><dl class="offer-facts">` +
           `<div><dt>${tr('Entreprise', 'Company')}</dt><dd>${esc(j.entreprise)}</dd></div><div><dt>${tr('Contrat', 'Contract')}</dt><dd>${esc(contrat)}</dd></div>` +
@@ -789,11 +877,11 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- PROPOSER UN TALENT ---------- */
   if (EMAIL) page({
     path: 'proposer-un-talent/', nav: 'proposer', priority: '0.5', crumbs: [[tr('Proposer un talent', 'Suggest a talent'), 'proposer-un-talent/']],
-    title: tr('Proposer un talent CRO ou e-commerce — ', 'Suggest a CRO or e-commerce talent — ') + BRAND,
+    title: T60(tr('Proposer un talent CRO ou e-commerce', 'Suggest a CRO or e-commerce talent')),
     desc: tr('Vous connaissez une future pépite du CRO ou de l\'e-commerce ? Envoyez son profil LinkedIn pour qu\'elle soit interviewée sur ', 'Know a rising star in CRO or e-commerce? Send their LinkedIn profile so they can be interviewed on ') + BRAND + '.',
     main: L => {
       const subj = tr('Proposition de talent NextGen', 'NextGen talent suggestion');
-      return `<section class="page-head"><p class="eyebrow pinkd">${tr('Proposer un talent', 'Suggest a talent')}</p><h1 class="h1">${tr('Qui sera la prochaine Next Gen ?', 'Who will be the next Next Gen?')}</h1>` +
+      return `<section class="page-head"><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h1>${tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h1>` +
         `<p class="lead">${ENG ? `Know a rising star in CRO or e-commerce? Send their LinkedIn profile to ${esc(first(AUTHOR.nom))}, who will reach out to them.` : `Vous connaissez une future pépite du CRO ou de l'e-commerce ? Envoyez son profil LinkedIn à ${esc(first(AUTHOR.nom))}, qui ira à sa rencontre.`}</p></section>` +
         `<form class="suggest" action="mailto:${esc(EMAIL)}?subject=${encodeURIComponent(subj)}" method="post" enctype="text/plain" data-to="${esc(EMAIL)}" data-subject="${esc(subj)}">` +
         `<label for="s-li">${tr('Profil LinkedIn du talent', "The talent's LinkedIn profile")} <span class="req">*</span></label><input id="s-li" name="linkedin" type="url" required inputmode="url" placeholder="https://www.linkedin.com/in/…" pattern="https?://([a-zA-Z]+\\.)?linkedin\\.com/.+" title="${tr('Une adresse de profil LinkedIn, par ex. https://www.linkedin.com/in/prenom-nom/', 'A LinkedIn profile URL, e.g. https://www.linkedin.com/in/first-last/')}">` +
@@ -803,7 +891,7 @@ function buildSite(SITE, RAW, opts) {
         `<p class="note">${tr('Le bouton ouvre votre messagerie avec le message prérempli : il ne reste qu\'à l\'envoyer. Vous pouvez aussi écrire directement à', 'The button opens your email app with the message ready: just hit send. You can also write directly to')} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p></form>` +
         `<script>(function(){var f=document.currentScript.previousElementSibling;f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (f.elements[n].value||'').trim();};` +
         `var b=${JSON.stringify(tr('Profil LinkedIn : ', 'LinkedIn profile: '))}+g('linkedin')+(g('pourquoi')?'\\n\\n'+${JSON.stringify(tr('Pourquoi : ', 'Why: '))}+g('pourquoi'):'')+(g('nom')?'\\n\\n'+${JSON.stringify(tr('Proposé par : ', 'Suggested by: '))}+g('nom'):'');` +
-        `location.href='mailto:'+f.getAttribute('data-to')+'?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(b);});})();</script>`;
+        `location.href='mailto:'+f.getAttribute('data-to')+'?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(b);});var v=new URLSearchParams(location.search).get('linkedin');if(v)f.elements.linkedin.value=v;})();</script>`;
     }
   });
 
@@ -811,14 +899,14 @@ function buildSite(SITE, RAW, opts) {
   const A = SITE.apropos || {};
   page({
     path: 'a-propos/', nav: 'apropos', crumbs: [[tr('À propos', 'About'), 'a-propos/']], image: authorPhoto || '', imageAlt: authorPhoto ? tr('Portrait de ', 'Portrait of ') + AUTHOR.nom : '',
-    title: tr('À propos : pourquoi ' + BRAND + ' existe — ', 'About: why ' + BRAND + ' exists — ') + BRAND,
+    title: T60(tr('À propos : pourquoi ce projet existe', 'About: why this project exists')),
     desc: clamp(tr('Pourquoi ' + BRAND + ' existe, pourquoi maintenant, le format des interviews et qui est derrière le projet : ', 'Why ' + BRAND + ' exists, why now, the interview format and who is behind the project: ') + (AUTHOR.nom || '') + (AUTHOR.entreprise ? ' (' + AUTHOR.entreprise + ')' : '') + '.'),
     ld: [Object.assign({}, ROBIN, { description: AUTHOR.bio || '', knowsAbout: list(AUTHOR.tags), address: AUTHOR.lieu ? { '@type': 'PostalAddress', addressLocality: String(AUTHOR.lieu).split(',')[0].trim(), addressCountry: 'FR' } : undefined }),
       { '@type': 'AboutPage', name: tr('À propos', 'About'), url: U('a-propos/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, mainEntity: { '@id': ROBIN['@id'] } }],
     main: L => {
       const au = AUTHOR; let k = 0;
       const s = (lbl, body, cls) => { k++; return `<section class="sec${cls ? ' ' + cls : ''}"><div class="sec-l"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="sec-h">${lbl}</h2></div><div class="sec-b">${body}</div></section>`; };
-      let h = `<header class="ab-hero"><h1 class="eyebrow pinkd">${tr('À propos ' + esc(de(BRAND)), 'About ' + esc(BRAND))}</h1>${A.citation ? `<blockquote class="ab-q"><p>${A.citation}</p>${A.citationAuteur ? `<footer>— ${esc(A.citationAuteur)}</footer>` : ''}</blockquote>` : ''}</header>`;
+      let h = `<section class="page-head ab-head"><p class="eyebrow">${tr('À propos', 'About')}</p><h1>${tr('À propos ' + esc(de(BRAND)), 'About ' + esc(BRAND))}</h1>${A.citation ? `<blockquote class="ab-q"><p>${A.citation}</p>${A.citationAuteur ? `<footer>— ${esc(A.citationAuteur)}</footer>` : ''}</blockquote>` : ''}</section>`;
       h += s(tr('Pourquoi NextGen existe', 'Why NextGen exists'), list(A.pourquoi).map((t, i) => `<p${i ? '' : ' class="big"'}>${t}</p>`).join(''));
       h += s(tr('Pourquoi maintenant', 'Why now'), list(A.maintenant).map(t => `<p>${t}</p>`).join('') + (A.maintenantCitation ? `<blockquote class="pull"><p>${esc(A.maintenantCitation)}</p><footer>— ${esc(A.maintenantAuteur || '')}</footer></blockquote>` : ''));
       h += s(tr('Le format', 'The format'), `<p>${tr('Chaque interview explore cinq angles. Simple et sans filtre.', 'Every interview explores five angles. Simple and unfiltered.')}</p><ol class="fmt">${list(A.format).map((f, i) => `<li><span>${pad(i + 1)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.texte)}</p></li>`).join('')}</ol>`);
@@ -838,7 +926,7 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- INSIGHTS ---------- */
   if (INSIGHTS.length) {
     page({
-      path: 'insights/', nav: 'insights', priority: '0.8', crumbs: [['Insights', 'insights/']], title: tr('Insights CRO & e-commerce de la Next Gen — ', 'Next Gen CRO & e-commerce insights — ') + BRAND,
+      path: 'insights/', nav: 'insights', priority: '0.8', crumbs: [['Insights', 'insights/']], title: T60(tr('Insights CRO & e-commerce', 'CRO & e-commerce insights')),
       desc: clamp(tr('Ce que la nouvelle génération du CRO pense, utilise et apprend : ', 'What the new generation of CRO thinks, uses and learns: ') + INSIGHTS.slice(0, 3).map(x => x.titre).join(' · ')),
       main: L => `<section class="page-head"><p class="eyebrow pinkd">${plural(INSIGHTS.length, 'insight', 'insights')}</p><h1 class="h1">Insights</h1><p class="lead">${tr('Des enseignements transversaux, tirés des interviews.', 'Cross-cutting lessons drawn from the interviews.')}</p></section>` +
         `<ul class="ins-list">${INSIGHTS.map(x => `<li><a href="${L(x.path)}"><span class="mono small">${esc(fmtDate(x.date))}</span><h2>${esc(x.titre)}</h2>${x.chapo ? `<p>${esc(x.chapo)}</p>` : ''}</a></li>`).join('')}</ul>`
@@ -846,7 +934,7 @@ function buildSite(SITE, RAW, opts) {
     INSIGHTS.forEach(x => {
       const ppl = Array.from(new Set([].concat(...x.sections.map(s => s.people))));
       page({
-        path: x.path, nav: 'insights', ogType: 'article', published: x.date, lastmod: x.date || LAST, crumbs: [['Insights', 'insights/'], [x.titre, x.path]], title: x.titre + ' — ' + BRAND, desc: clamp(x.chapo || x.titre),
+        path: x.path, nav: 'insights', ogType: 'article', published: x.date, lastmod: x.date || LAST, crumbs: [['Insights', 'insights/'], [x.titre, x.path]], title: T60(x.titre), desc: clamp(x.chapo || x.titre),
         ld: [{ '@type': 'Article', headline: clamp(x.titre, 110), description: x.chapo, datePublished: x.date || undefined, author: ROBIN, publisher: { '@id': ORG['@id'] }, url: U(x.path), inLanguage: INLANG, mentions: ppl.map(p => ({ '@type': 'Person', name: p.nom, url: U(p.path) })) }, ORG],
         main: L => `<nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('insights/')}">← Insights</a></nav><article><header class="page-head"><p class="eyebrow pinkd">Insight${x.date ? ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + '</time>' : ''}</p><h1 class="h1">${esc(x.titre)}</h1>${x.chapo ? `<p class="lead">${esc(x.chapo)}</p>` : ''}</header>` +
           x.sections.map((s, i) => `<section class="sec"><div class="sec-l"><p class="eyebrow pinkd">${pad(i + 1)}</p><h2 class="sec-h">${esc(s.titre)}</h2></div><div class="sec-b">${s.texte.map(t => `<p>${esc(t)}</p>`).join('')}${s.people.length ? `<p class="mono small">${tr('Avec', 'With')} ${s.people.map(p => `<a href="${L(p.path)}">${esc(p.nom)}</a>`).join(', ')}</p>` : ''}</div></section>`).join('') + '</article>' +
@@ -857,13 +945,18 @@ function buildSite(SITE, RAW, opts) {
 
   /* ---------- 404, redirections, sitemap, robots, llms ---------- */
   page({
-    path: '404/', file: '404.html', absolute: true, noindex: true, title: tr('Page introuvable — ', 'Page not found — ') + BRAND, desc: tr('Cette page n\'existe pas.', 'This page does not exist.'),
-    main: L => `<section class="page-head center">${mascot(L, 240)}<p class="eyebrow pinkd">${tr('Erreur 404', 'Error 404')}</p><h1 class="h1">${tr('Page introuvable', 'Page not found')}</h1><p class="lead">${tr("Le croco a dû la manger. Revenez à l'accueil ou partez à la rencontre des Talents.", 'The croc must have eaten it. Head back home or go meet the Talents.')}</p><div class="ctas"><a class="btn" href="${L('')}">${tr('Accueil', 'Home')}</a><a class="btn white" href="${L('talents/')}">Meet the Next Gen</a></div></section>`
+    path: '404/', file: '404.html', absolute: true, noindex: true, title: T60(tr('Page introuvable', 'Page not found')), desc: tr('Cette page n\'existe pas.', 'This page does not exist.'),
+    main: L => `<section class="page-head center">${mascot(L, 240)}<p class="eyebrow pinkd">${tr('Erreur 404', 'Error 404')}</p><h1 class="h1">${tr('Page introuvable', 'Page not found')}</h1><p class="lead">${tr("Le croco a dû la manger. Revenez à l'accueil ou partez à la rencontre des Talents.", 'The croc must have eaten it. Head back home or go meet the Talents.')}</p><div class="ctas"><a class="btn" href="${L('')}">${tr('Accueil', 'Home')}</a><a class="btn ghost" href="${L('talents/')}">Meet the Next Gen</a></div></section>`
   });
   const idx = LOCAL ? 'index.html' : '';
   if (!ENG) {
   FILES['interview.html'] = `<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>Redirection… — ${esc(BRAND)}</title>\n<script>var id=new URLSearchParams(location.search).get("id");location.replace(id?"talents/"+encodeURIComponent(id)+"/${idx}":"talents/${idx}");</script>\n</head>\n<body>\n<p><a href="talents/${idx}">Voir tous les Talents</a></p>\n</body>\n</html>\n`;
-  FILES['_redirects'] = ['/people /talents/ 301', '/people/ /talents/ 301', '/people/* /talents/:splat 301', '/interviews /talents/ 301', '/interviews/ /talents/ 301', '/interviews/* /talents/:splat 301', '/profils/ /talents/ 301', '/profils /talents/ 301', '/mentors/ /inspirations/ 301', '/mentors /inspirations/ 301', '/outils /inspirations/ 301', '/outils/ /inspirations/ 301', '/marques-outils/ /inspirations/ 301', '/marques-outils /inspirations/ 301', '/interviews.html /talents/ 301', '/profils.html /talents/ 301', '/mentors.html /inspirations/ 301', '/marques-outils.html /inspirations/ 301', '/mur-de-mots.html /mur-de-mots/ 301', '/a-propos.html /a-propos/ 301'].concat(COMMU ? [] : ['/communaute/ / 302', '/communaute / 302', '/en/community/ /en/ 302', '/en/community /en/ 302']).join('\n') + '\n';
+  FILES['_redirects'] = ['/people /talents/ 301', '/people/ /talents/ 301', '/people/* /talents/:splat 301', '/interviews /talents/ 301', '/interviews/ /talents/ 301', '/interviews/* /talents/:splat 301', '/profils/ /talents/ 301', '/profils /talents/ 301', '/mentors/ /inspirations/ 301', '/mentors /inspirations/ 301', '/outils /inspirations/ 301', '/outils/ /inspirations/ 301', '/marques-outils/ /inspirations/ 301', '/marques-outils /inspirations/ 301', '/interviews.html /talents/ 301', '/profils.html /talents/ 301', '/mentors.html /inspirations/ 301', '/marques-outils.html /inspirations/ 301', '/mur-de-mots.html /mur-de-mots/ 301', '/a-propos.html /a-propos/ 301'].concat(COMMU ? [] : ['/communaute/ / 302', '/communaute / 302'],
+    // Version anglaise retirée : chaque ancienne URL /en/ renvoie vers son équivalent français
+    ['/en / 301', '/en/ / 301', '/en/talents /talents/ 301', '/en/talents/* /talents/:splat 301', '/en/inspirations /inspirations/ 301', '/en/inspirations/* /inspirations/ 301',
+      '/en/tools/* /outils/:splat 301', '/en/first-job /premier-job/ 301', '/en/first-job/* /premier-job/:splat 301', '/en/about /a-propos/ 301', '/en/about/ /a-propos/ 301',
+      '/en/word-wall /mur-de-mots/ 301', '/en/word-wall/ /mur-de-mots/ 301', '/en/suggest-a-talent /proposer-un-talent/ 301', '/en/suggest-a-talent/ /proposer-un-talent/ 301',
+      '/en/community / 302', '/en/community/ / 302', '/en/llms.txt /llms.txt 301', '/en/* / 301']).join('\n') + '\n';
   FILES['sitemap.xml'] = sitemapXml(SITEMAP); // remplacé par le sitemap bilingue complet dans l'exécution Node
   const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'CCBot'];
   FILES['robots.txt'] = `# ${BRAND} — tous les robots sont les bienvenus, y compris ceux des IA.\n\nUser-agent: *\nAllow: /\n\n` + BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n') + `\nSitemap: ${abs('sitemap.xml')}\n`;
@@ -897,7 +990,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
     catch (e) { console.error('✗ Erreur dans ' + file + ' : ' + e.message + '\n  (virgule ou guillemet manquant ?)'); process.exit(1); }
     return ctx.window[key];
   };
-  const SITE = load('data/site.js', 'SITE'), INTERVIEWS = load('data/interviews.js', 'INTERVIEWS'), EN = load('data/en.js', 'EN', true);
+  const SITE = load('data/site.js', 'SITE'), INTERVIEWS = load('data/interviews.js', 'INTERVIEWS'), EN = null; // version anglaise retirée le 2026-12-04 (redirections 301 dans _redirects)
   const ver = require('crypto').createHash('md5').update(['assets/css/style.css', 'assets/js/app.js'].map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f)) : '').join('')).digest('hex').slice(0, 8);
   const common = { ver, jobs: load('data/jobs.js', 'JOBS', true), insights: load('data/insights.js', 'INSIGHTS', true), local: args.indexOf('--local') >= 0, exists: p => fs.existsSync(path.join(ROOT, p)) };
   const res = buildSite(SITE, INTERVIEWS, Object.assign({}, common, { lang: 'fr', bilingue: !!EN }));

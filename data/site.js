@@ -9,6 +9,15 @@ window.SITE = {
   description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de jeunes talents.",
 
   // Accueil
+  accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
+  // Bandeau qui défile sous le hero : entreprises des talents (ajoutées automatiquement) + celles-ci (interviews à venir, parcours)
+  entreprisesEnPlus: ["Cofidis", "Croix-Rouge", "Fitness Park"],
+  // Bloc « Ce qui les fait avancer » : pictos des tuiles Outils et Contenus (images dans images/logos/).
+  // Outils et contenus cités dans des interviews pas encore en ligne : affichés « en avance de phase ».
+  ressourcesAccueil: {
+    outils: [["Figma", "figma"], ["Air360", "air360"], ["Contentsquare", "contentsquare"], ["Wingify (VWO)", "vwo"], ["Piano Analytics", "piano"]],
+    contenus: [["Génération IA, la newsletter de Flint", "generationia"], ["Le podcast de Pauline Laigneau", "pauline"]]
+  },
   baseline: "La nouvelle génération du CRO & e-commerce.",
   sousTitre: "Découvrez les parcours, méthodes et convictions des talents qui font bouger le digital commerce.",
   projetCourt: "Des conversations sans filtre sur leur parcours, leurs réussites, leurs échecs, leurs inspirations et leur vision du e-commerce de demain.",
@@ -166,7 +175,7 @@ window.SITE = {
     "Showroomprivé": "showroomprive.com",
     "Confluence": "atlassian.com",
     "Jira": "atlassian.com",
-    "CEWE": "cewe.fr",
+    "Cewe": "cewe.fr",
     "Croix-Rouge française": "croix-rouge.fr",
     "Orange": "orange.fr",
     "Air360": "air360.io"

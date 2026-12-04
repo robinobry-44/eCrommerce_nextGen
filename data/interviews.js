@@ -425,7 +425,7 @@ window.INTERVIEWS = [
     marques: [],
     outils: [],
     mentors: [
-      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "" }
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
     ],
     ressources: [
       { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },

@@ -37,7 +37,7 @@
     expertises: ["CRO", "Data"],     // 1 à 4. Servent aux filtres (voir SITE.expertises)
     citation: "La phrase la plus forte, mot pour mot.", // citation principale (hero, Featured, citation XXL)
     accroche: "Autre phrase réelle de l'interview.",    // facultatif · description / survol
-    intro: "100 à 150 mots : qui est la personne, son parcours, ce qui la distingue, ce qu'on va découvrir.",
+    intro: "50 à 60 mots : qui est la personne, son parcours en une phrase, sa conviction.",
 
     careerPath: [                    // facultatif · timeline visuelle
       { etape: "École", type: "formation" },
@@ -94,7 +94,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "E-commerce", "Experimentation", "Data"],
     citation: "Le CRO est un métier de couture plus qu'un métier d'outil.",
     accroche: "Un simple test A/B ou la suppression d'une friction peut générer plus d'impact qu'une campagne marketing.",
-    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Passé par STAPS puis KEDGE, il a construit son parcours dans le retail sportif, de GO Sport à Fitness Park, Intersport puis Sport 2000. C'est en voyant à quel point le parcours client digital influençait la performance, en ligne comme en magasin, qu'il s'est orienté vers le CRO. Pour lui, le métier est transversal : il faut savoir dialoguer avec les développeurs, les analystes et les équipes contenu, et l'outil ne fait pas la méthode. Dans cette interview, il revient sur son déclic, les outils qu'il utilise pour tester et analyser, les voix qui l'inspirent, et sa position sur l'IA et le GEO.",
+    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Après STAPS et KEDGE, il a fait tout son parcours dans le retail sportif, de GO Sport à Intersport. Il est venu au CRO en voyant le poids du parcours digital sur la performance, en ligne comme en magasin. Pour lui, l'outil ne fait pas la méthode.",
     careerPath: [
       { etape: "STAPS", type: "formation" },
       { etape: "KEDGE", type: "formation" },
@@ -152,7 +152,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "Experimentation", "Data"],
     citation: "Le CRO, c'est l'art de transformer la curiosité en conviction.",
     accroche: "C'est l'intuition qui génère les meilleures hypothèses, la data te dit si tu avais raison.",
-    intro: "Caroline Hoang est chargée de CRO en alternance chez Showroomprivé. Son parcours s'est construit par étapes : le commerce d'abord avec un BTS Commerce International, puis le digital avec un Bachelor Design & Digital Marketing, et enfin la data avec un Master Digital Marketing & Data Analytics à l'EMLV. En deux ans, elle a touché à toutes les étapes du CRO, de l'idéation à l'analyse des résultats en passant par l'implémentation technique des tests A/B. Deux mois après son arrivée, un test de social proof sur l'univers Voyages a fait bondir les transactions par session sur web mobile. Dans cette interview, elle revient sur ce premier succès, sur l'équilibre entre intuition et data, sur la personnalisation émotionnelle et sur sa conviction : le CRO est un investissement stratégique, pas une collection de quick wins.",
+    intro: "Caroline Hoang est chargée de CRO en alternance chez Showroomprivé, après un parcours commerce, digital puis data, avec un Master à l'EMLV. Deux mois après son arrivée, un test de social proof sur l'univers Voyages a fait bondir les transactions par session sur mobile. Sa conviction : le CRO est un investissement stratégique, pas une collection de quick wins.",
     careerPath: [
       { etape: "BTS Commerce International", type: "formation" },
       { etape: "Bachelor Design & Digital Marketing", type: "formation" },
@@ -209,7 +209,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "Experimentation", "Data", "UX"],
     citation: "Moins de certitudes, plus d'expérimentations.",
     accroche: "La data te donne la piste, mais l'empathie humaine donne la solution.",
-    intro: "Salomé Klein est CRO & Web Analyst chez Cewe. Passée par l'EM Strasbourg puis BSB Lyon, elle découvre l'UX/UI en école, puis a son déclic chez Orange en pilotant la refonte du projet Datorama et la création de dashboards. À la Croix-Rouge française, elle structure la méthode CRO et forme les équipes pour inscrire le réflexe data dans la culture interne. Chez Cewe, elle apprend qu'enchaîner les tests ne sert à rien sans cadrage strict : aucun test ne part plus sans croiser data quantitative et qualitative, poser une vraie hypothèse et passer par une grille de priorisation. Dans cette interview, elle parle de priorisation, de KPIs, de la culture du HiPPO, de l'IA comme copilote et de sa conviction : le CRO est un sport d'équipe.",
+    intro: "Salomé Klein est CRO & Web Analyst chez Cewe. Passée par l'EM Strasbourg et BSB Lyon, puis par Orange et la Croix-Rouge française, elle a appris qu'aucun test ne vaut sans cadrage : data quantitative et qualitative croisées, vraie hypothèse, grille de priorisation. Sa conviction : le CRO est un sport d'équipe.",
     careerPath: [
       { etape: "EM Strasbourg", type: "formation", detail: "Bachelor Affaires Internationales" },
       { etape: "BSB Lyon", type: "formation", detail: "Master Digital Project Management" },

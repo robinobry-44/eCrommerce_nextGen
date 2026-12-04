@@ -575,3 +575,9 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 .tside .tb-side .tb-i h3{font-size:15px}
 .tside .tb-side .tb-i p{font-size:13px;line-height:1.45}
 .tside .tb-side .link-arrow{display:inline-block;margin-top:8px;font-size:14px}
+/* Parcours : logo au-dessus, texte en dessous (étapes plus étroites) */
+.career li{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 10px 9px}
+.career .c-t{justify-items:center}
+@media (min-width:1001px){.career ol,.career ol.long{flex-wrap:nowrap;align-items:stretch}.career li,.career ol.long li{flex:1 1 auto;min-width:0}}
+.career strong,.career .c-d{overflow-wrap:break-word;hyphens:manual}
+.career .logo{margin-top:2px}

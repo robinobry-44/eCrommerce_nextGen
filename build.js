@@ -341,7 +341,13 @@ function buildSite(SITE, RAW, opts) {
       ? `<span aria-hidden="true">${esc(initials(name))}</span><img src="${esc(L.a(photo))}" alt="${tr('Portrait de', 'Portrait of')} ${esc(name)}" width="${size}" height="${size}" loading="lazy" onerror="this.remove()">`
       : `<span aria-hidden="true">${esc(initials(name))}</span>`) + '</span>';
   }
+  // Picto local (images/logos/<nom>.webp, le même que sur l'accueil) prioritaire sur le favicon
+  const LOCAL_LOGOS = {}; ((SITE.ressourcesAccueil || {}).outils || []).concat((SITE.ressourcesAccueil || {}).contenus || []).forEach(o => { LOCAL_LOGOS[norm(canon(o[0]))] = o[1]; });
+  let CUR_L = null; // L de la page en cours (chemins relatifs en mode --local)
+  const LOCAL_LOGO = name => { const f = LOCAL_LOGOS[norm(canon(name))]; return f && CUR_L ? CUR_L.a('images/logos/' + f + '.webp') : ''; };
   function logo(name, size, deco) {
+    const loc = LOCAL_LOGO(name);
+    if (loc) return `<span class="logo" style="width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.3)}px"><img src="${loc}" alt="${deco ? '' : 'Logo ' + esc(name)}" width="${size}" height="${size}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></span>`;
     const d = LOGOS[norm(name)];
     return `<span class="logo" style="width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.3)}px;font-size:${Math.round(size * 0.34)}px">` +
       (d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=128" alt="${deco ? '' : 'Logo ' + esc(name)}" width="${Math.round(size * 0.6)}" height="${Math.round(size * 0.6)}" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(name))}'">` : `<span aria-hidden="true">${esc(initials(name))}</span>`) + '</span>';
@@ -414,7 +420,7 @@ function buildSite(SITE, RAW, opts) {
   function page(o) {
     const FPATH = loc(LANG, o.path);
     const L = linker(FPATH, o.absolute);
-    const main = o.main(L);
+    CUR_L = L; const main = o.main(L);
     const url = abs(FPATH);
     const ALT = BILINGUE && !o.noindex ? { fr: abs(o.path), en: abs(loc('en', o.path)), 'x-default': abs(o.path) } : null;
     const other = ENG ? 'fr' : 'en';
@@ -602,13 +608,8 @@ function buildSite(SITE, RAW, opts) {
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
         h += '<div class="wrap pbody"><div class="tgrid"><article class="fiche">';
         let side = '';
-        // En bref (bloc : intro + expertises + fiche d'identité)
-        const brief = [[tr('Rôle', 'Role'), esc(p.poste)], [tr('Entreprise', 'Company'), co(p.entreprise, 28)]];
-        if (p.secteur) brief.push([tr('Secteur', 'Sector'), esc(p.secteur)]);
-        if (!p.careerPath.length) (S.parcours || []).forEach(r => { if (r.question && lines(r.reponse).length) brief.push([esc(r.question), lines(r.reponse).map(esc).join(' · ')]); });
-        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${esc(p.intro || autoIntro)}</p>` +
-          (p.expertises.length ? `<p class="chips" aria-label="${tr('Expertises', 'Expertise')}">${p.expertises.map((x, i) => `<span class="chip${i % 2 ? ' l' : ''}">${esc(x)}</span>`).join('')}</p>` : '') +
-          `<dl>${brief.map(b => `<div><dt>${b[0]}</dt><dd>${b[1]}</dd></div>`).join('')}</dl></section>`;
+        // En bref (bloc court : l'intro seule)
+        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${esc(p.intro || autoIntro)}</p></section>`;
         // À retenir
         if (p.aRetenir) {
           const pts = list(p.aRetenir.points);
@@ -619,7 +620,7 @@ function buildSite(SITE, RAW, opts) {
         if (p.careerPath.length) {
           const xp = p.careerPath.filter(c => c.type !== 'formation'), lastI = p.careerPath.length - 1;
           const lab = (c, i) => c.type === 'formation' ? tr('Formation', 'Education') : i === lastI ? tr("Aujourd'hui", 'Today') : c === xp[0] ? tr('Premier pas', 'First step') : tr('Expérience', 'Experience');
-          h += `<section class="career" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2><ol${p.careerPath.length > 5 ? ' class="long"' : ''}>${p.careerPath.map((c, i) => `<li${i === lastI ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] ? logo(c.etape, 24, true) : ''}<span class="c-t"><span class="vh">${lab(c, i)} : </span><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol></section>`;
+          h += `<section class="career" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2><ol${p.careerPath.length > 5 ? ' class="long"' : ''}>${p.careerPath.map((c, i) => `<li${i === lastI ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] ? logo(c.etape, 30, true) : ''}<span class="c-t"><span class="vh">${lab(c, i)} : </span><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol></section>`;
         }
         // Déclic
         const dec = (S.declic || []).filter(r => has(r.reponse));

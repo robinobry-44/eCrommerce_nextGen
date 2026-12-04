@@ -633,13 +633,11 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .band.pb-s{padding-bottom:clamp(36px,5vw,64px)}
 .band.ires.pt-s{padding-top:clamp(36px,5vw,64px)}
 .hc-wrap{position:relative}
-.hc-b{position:absolute;top:42%;transform:translateY(-50%);z-index:3;width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:var(--pink);color:#fff;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(227,67,126,.45);display:grid;place-items:center;transition:transform .15s,opacity .2s}
-.hc-next{right:-10px;animation:hcp 1.8s ease-in-out infinite}.hc-prev{left:-10px}
-.hc-b:hover{background:var(--pinkd);transform:translateY(-50%) scale(1.08);animation:none}
+.hc-b{position:absolute;top:42%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--pinkd);font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(30,21,40,.12);display:grid;place-items:center;transition:transform .15s,background .15s,color .15s;backdrop-filter:blur(4px)}
+.hc-next{right:-8px}.hc-prev{left:-10px}
+.hc-b:hover{background:var(--pink);color:#fff;transform:translateY(-50%) scale(1.06)}
 .hc-b:disabled{opacity:0;pointer-events:none}
-@keyframes hcp{0%,100%{box-shadow:0 8px 24px rgba(227,67,126,.45),0 0 0 0 rgba(227,67,126,.45)}50%{box-shadow:0 8px 24px rgba(227,67,126,.45),0 0 0 10px rgba(227,67,126,0)}}
-@media (prefers-reduced-motion:reduce){.hc-next{animation:none}}
-@media (max-width:640px){.hc-b{width:44px;height:44px;font-size:19px}.hc-next{right:-4px}.hc-prev{left:-4px}}
+@media (max-width:640px){.hc-b{width:40px;height:40px;font-size:17px}.hc-next{right:-4px}.hc-prev{left:-4px}}
 .pgrid.hrow{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;margin:-6px -2px 0}
 .pgrid.hrow::-webkit-scrollbar{display:none}
 .pgrid.hrow>*{scroll-snap-align:start}

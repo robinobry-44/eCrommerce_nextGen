@@ -316,7 +316,7 @@ window.INTERVIEWS = [
     secteur: "Crédit & assurance",
     date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 5,
+    numero: 6,                           // décalé : Chaza est #05 dans le post LinkedIn
     featured: true,
     photo: "images/interviews/baptiste-bugnicourt.jpg",
     photos: [],
@@ -369,5 +369,126 @@ window.INTERVIEWS = [
     methode: null,
     aRetenir: { synthese: true, points: [{ titre: "Pas d'a priori.", texte: "Ce sont souvent les petites variations de parcours qui donnent les plus gros gains." }, { titre: "Être un caméléon.", texte: "S'adapter à chaque interlocuteur et vulgariser le digital pour embarquer tout le monde." }, { titre: "Livrer vite.", texte: "Un test gagnant qui dort six mois dans un backlog, ce sont des gains perdus." }] },
     motsCles: ["Mise en production rapide"]
+  },
+  {
+    slug: "chaza-shqeif",
+    metier: "cro",
+    nom: "Chaza Shqeif",
+    poste: "Spécialiste CRO & Product",
+    entreprise: "",
+    entrepriseMasquee: true,             // Confidentialité stricte : aucun employeur, passé ou actuel, ni montant. Seule formule autorisée par Chaza : « un e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois »
+    typeProfil: "annonceur",
+    secteur: "",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 5,                           // NextGen #05 dans le post LinkedIn de Robin
+    featured: true,
+    photo: "images/interviews/chaza-shqeif.jpg",
+    photos: [],
+    lienLinkedin: "",                    // À FOURNIR
+    expertises: ["CRO", "Product", "Experimentation"],
+    citation: "Je ne cherche pas un test positif. Je cherche où il est positif.",
+    accroche: "Ce n'est pas parce qu'un produit est beau qu'il est compris.",
+    intro: "Chaza Shqeif est spécialiste CRO & Product. Après un master en gestion de projets culturels et des années dans la culture, elle a suivi un bootcamp Product Owner, puis piloté la feuille de route CRO d'un e-commerce de cosmétique naturelle. Sa méthode « Diagnostic-First » part toujours d'un problème prouvé. Sa conviction : pas de CRO sans écoute.",
+    careerPath: [
+      { etape: "Université Bordeaux Montaigne", type: "formation", detail: "Master gestion de projets culturels" },
+      { etape: "Secteur culturel", type: "experience", detail: "Projets culturels et associatifs", phase: "Culture", anonyme: true },
+      { etape: "Oreegami", type: "formation", detail: "Bootcamp Product Owner", phase: "Reconversion" },
+      { etape: "E-commerce de cosmétique naturelle", type: "experience", detail: "Product Owner & spécialiste CRO", phase: "CRO", anonyme: true }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["Master gestion de projets culturels · Université Bordeaux Montaigne", "Bootcamp Product Owner · Oreegami", "Conversion Optimization (Google), Heuristic Evaluation (CXL), GA4"] },
+      { section: "parcours", question: "Expériences", reponse: ["Projets culturels et associatifs", "Product Owner & spécialiste CRO · e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois"] },
+      { section: "Son parcours", titreSection: "De la culture au CRO : le parcours de Chaza", question: "Ton parcours et ta formation ?", reponse: "Mon parcours n'est pas classique. J'ai fait un master en gestion de projets culturels à l'Université Bordeaux Montaigne, puis j'ai travaillé dans la culture. Ce métier m'a appris à mettre le public au centre, et à faire travailler ensemble des gens très différents. C'est le cœur du CRO. J'ai suivi un bootcamp Product Owner chez Oreegami. Puis je suis entrée dans un e-commerce de cosmétique naturelle à plusieurs millions de visiteurs par mois, comme Product Owner et spécialiste CRO. J'y ai construit et piloté la feuille de route CRO avec les équipes UX, e-merchandising et dev, et lancé une trentaine de tests A/B en un an et demi." },
+      { section: "declic", titreSection: "Comment Chaza est arrivée dans le CRO", question: "Quel a été ton déclic ?", reponse: "Le déclic est venu quand j'ai découvert l'UX et l'agilité. J'ai eu une sensation de déjà-vu. Dans les projets culturels et associatifs, on fait la même chose : on essaie, on écoute le public, on ajuste. L'UX et l'agilité, c'est ça, avec des données en plus. Je n'ai pas changé de valeurs, j'ai changé d'outils." },
+      { section: "La leçon apprise sur le tas", titreSection: "Apprendre à traduire", question: "Ce que tu as appris sur le tas ?", reponse: "Traduire. Un même test, je devais l'expliquer à l'équipe UX, à l'e-merchandising et aux dev, chacun avec ses mots et ses priorités. J'ai même appris un peu de code (HTML, CSS, JavaScript) pour mieux travailler avec les dev. En sortant d'un master culture, je ne l'aurais jamais imaginé !" },
+      { section: "Sa plus belle réussite", titreSection: "Une recherche qui montre les best-sellers en image", question: "Ta réussite préférée ?", reponse: "Ma réussite préférée part d'une phrase. Les avis clients et les retours NPS répétaient : « je ne trouve pas ». Les chiffres allaient dans le même sens : peu de clics sur les suggestions de recherche, beaucoup de recherches sans résultat. Et les heatmaps montraient que les gens se jetaient sur la barre de recherche. En regardant les mots les plus cherchés, j'ai compris que les gens savaient très bien ce qu'ils voulaient : les produits phares. Le problème venait de la réponse du site. On montrait du texte. J'ai testé les best-sellers en image contre du texte : +2 % de CA par visite, et le taux de clic sur la recherche est passé d'environ 5 % à 8 %." },
+      { section: "Son plus gros défi", titreSection: "Remettre de l'ordre dans le panier", question: "Le projet qui t'a le plus challengée ?", reponse: "Le panier. Il affichait trois prix en même temps, tous en gras : total, TVA, livraison. Les gens étaient perdus. J'ai remis de l'ordre dans ces prix. Et j'ai ajouté une barre qui montre combien il manque pour la livraison gratuite quand on est en dessous. Une aide pour ajouter un produit, pas une pression pour acheter. Résultat : +5 % de passage au paiement, +3 % de CA sur desktop, et un panier moyen en hausse sur tous les segments. Ce que j'en ai appris : conversion, panier moyen et fréquence d'achat sont trois leviers différents. Il faut savoir lequel on vise avant de tester." },
+      { section: "Un échec qui l'a fait grandir", titreSection: "Un test perdant qui change de cap", question: "Un échec qui t'a appris ?", reponse: "On a déplacé le bouton « ajouter au panier » sur les fiches produit afin de mettre en avant la livraison. Aucun effet. Ce test nous a montré que le bouton n'était pas le problème. Les gens ne comprenaient déjà pas assez le produit pour l'acheter. Alors on a changé de cap : on a remplacé les longues descriptions par les bénéfices clés, faciles à lire. Un test perdant qui change la direction du programme vaut plus qu'un test gagnant à +0,5 %." },
+      { section: "Sa plus grande surprise", titreSection: "Gagnant sur mobile, perdant sur desktop", question: "Ta plus grande surprise ?", reponse: "Le test sur la recherche. +2 % au global… mais +4 % sur mobile et −4 % sur desktop. La même idée gagnait sur un écran et perdait sur l'autre. Si on avait tout déployé, on aurait perdu de la valeur sur la moitié du trafic. On l'a déployé seulement sur mobile. Depuis, je ne cherche plus un test positif. Je cherche où il est positif." },
+      { section: "Sa définition du CRO", titreSection: "Trouver où le parcours casse, et pour qui", question: "Ta définition du CRO et ses challenges ?", reponse: "Le CRO, c'est trouver où le parcours casse, pour qui, et comment le réparer. Le plus gros challenge, c'est de prioriser. On a toujours trop d'idées ! Le risque, c'est de tester ce qui est facile et rapide à mettre en place au lieu de ce qui compte pour l'entreprise. C'est pour cette raison que j'adapte ma matrice de priorisation aux objectifs visés. Le deuxième challenge, c'est l'analyse : un chiffre global peut cacher un gagnant et un perdant." },
+      { section: "Ses inspirations", titreSection: "Qui inspire Chaza", question: "Qui t'inspire ?", reponse: "Lucia van den Brink. Elle a cofondé Women in Experimentation, une communauté de femmes dans l'expérimentation, et fondé The Initial. Elle enseigne aussi chez CXL, où j'ai suivi ma formation en expérimentation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin. Les contenus que je recommande : CXL, la newsletter Wetalk de Clément Hornec, Nielsen Norman Group, Baymard Institute, Reforge, The Rundown AI, les réseaux sociaux (c'est important de savoir ce qui se dit sur votre secteur), et par-dessus tout : les avis clients de votre propre site, c'est la ressource la plus précieuse." },
+      { section: "mindset", titreSection: "La philosophie de Chaza", titre: "Ce n'est pas parce qu'un produit est beau qu'il est compris.", auteur: "Chaza Shqeif", reponse: "Si les gens ne comprennent pas le produit, ils ne l'achètent pas. L'utilisateur doit rester au centre." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "L'IA pour lire les retours clients", question: "La tendance qui t'enthousiasme ?", reponse: "L'IA pour lire les retours clients. Trier des milliers d'avis et repérer les phrases qui reviennent, en quelques minutes. Avant, on n'avait pas le temps. Maintenant, on n'a plus d'excuse pour ne pas écouter." },
+      { section: "L'e-commerce dans 3 ans", titreSection: "Le CRO, de « bonus » à « indispensable »", question: "L'e-commerce dans 3 ans ?", reponse: "La publicité coûte de plus en plus cher, et le GEO prend de plus en plus de place. Les marques ne pourront plus seulement acheter du trafic. Elles devront mieux convertir celui qu'elles ont déjà. Le CRO va passer de « bonus » à « indispensable »." },
+      { section: "Le mythe à déconstruire", titreSection: "Le CRO n'est pas une liste de bonnes pratiques", question: "Le mythe à déconstruire ?", reponse: "« Le CRO, c'est appliquer des bonnes pratiques. » Une bonne pratique, c'est ce qui a marché chez quelqu'un d'autre. Sur un même site, la même idée peut gagner sur mobile et perdre sur desktop. Pour moi, le CRO sert d'abord à réduire les risques : vérifier une idée avant de la déployer partout." },
+      { section: "Ses KPI", titreSection: "Les KPI préférés, négligés et mal utilisés de Chaza", question: "Tes KPI ?", reponse: ["Le préféré : le CA par visite, toujours découpé par segment (mobile, desktop, première visite, clientèle fidèle…).", "Le plus négligé : le panier moyen. Le panier moyen et la fréquence d'achat sont des leviers à part entière.", "Le plus mal utilisé : le taux de conversion seul. On peut le faire monter en vendant moins cher… et perdre de l'argent."] },
+      { section: "Ce qu'elle changerait", titreSection: "Une communauté CRO pour les profils intermédiaires", question: "Ce que tu changerais ?", reponse: "Il manque une vraie communauté CRO pour les profils entre junior et confirmé·e. On a passé les bases, on n'est pas encore expert·e, et c'est là qu'on a le plus de questions." },
+      { section: "Et demain ?", titreSection: "Où Chaza se voit dans 3 à 5 ans", question: "Où te vois-tu dans 3 à 5 ans ?", reponse: "En freelance, aux côtés des entreprises à impact, responsables et engagées. Elles paient cher pour attirer des visiteurs, et en perdent beaucoup en route. Je veux les aider à mieux convertir le trafic qu'elles ont déjà. Pour passer au niveau d'après, je veux approfondir la discovery et la recherche utilisateur, progresser en data analytics, et apprendre le métier d'entrepreneure." },
+      { section: "conseil", titreSection: "Le conseil de Chaza pour se lancer", question: "Ton conseil ?", titre: "Si vous venez d'un autre métier, ne le cachez pas.", reponse: "Moi, je viens de la culture. C'est là que j'ai appris à mettre le public au centre, et c'est devenu ma force en CRO. Et commencez par parler à vos utilisateurs et lire les avis clients, ce sont des mines d'or." },
+      { section: "Sa secret sauce", titreSection: "Lire chaque résultat par segment", question: "Ta secret sauce et ton hack ?", reponse: "Je lis chaque résultat par segment avant de dire « ça marche » : mobile, desktop, nouveau visiteur, client récurrent. C'est souvent là que se cachent les vraies réponses. Mon hack pour progresser vite : tenir un carnet de tests. Pour chaque test : l'idée, le résultat, et ce que j'en ai appris. Et relire surtout les tests perdants : ils en apprennent plus que les victoires." },
+      { section: "Sans filtre", titreSection: "Un beau site ne fait pas vendre", question: "Ce que tout le monde croit, et qui est faux ?", reponse: "Qu'un beau site fait vendre. Beau ne veut pas dire clair. Si les gens ne comprennent pas le produit, le plus beau design du monde ne les fera pas acheter. Et ce que personne n'ose dire : pour commencer le CRO, pas besoin d'attendre d'avoir beaucoup de moyens. Lire les avis clients, c'est gratuit. Et c'est souvent là que tout commence." },
+      { section: "L'IA, on en fait trop ?", titreSection: "L'IA sans la vision à 360°", question: "L'IA, on en fait trop ?", reponse: "Un peu, oui. L'IA aide à aller plus vite : trier des avis, repérer ce qui revient, préparer des hypothèses. Mais c'est en croisant avec les chiffres, les heatmaps, les enregistrements et les objectifs qu'on vise en interne qu'on décèle un problème. L'IA, c'est un bon outil, mais n'a pas la vision à 360° qu'un humain peut avoir." },
+      { section: "Le CRO, un travail d'atelier", titreSection: "Le CRO, c'est du sur-mesure", question: "Libre antenne", reponse: "J'ai une activité créative, je fais des œuvres à la main. Je vois le CRO comme un travail d'atelier. On observe la matière avant de la modeler. On fabrique ses propres outils, comme mon framework de priorisation. On retouche une œuvre plusieurs fois. Finalement le CRO, c'est du sur-mesure !" },
+      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans écoute", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans écoute, ce n'est plus du CRO. Écouter ce que les gens disent, et regarder ce qu'ils font." }
+    ],
+    marques: [],
+    outils: [],
+    mentors: [
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "" }
+    ],
+    ressources: [
+      { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
+      { titre: "Wetalk", type: "newsletter", auteur: "Clément Hornec", lien: "", image: "", raison: "", relation: "recommends" },
+      { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "The Rundown AI", type: "newsletter", auteur: "", lien: "https://www.therundown.ai/", image: "", raison: "", relation: "recommends" }
+    ],
+    sujets: ["Priorisation", "Segmentation", "Voix du client", "IA", "Reconversion"],
+    methode: { titre: "Diagnostic-First", synthese: false, etapes: [
+      { titre: "Diagnostic", texte: "Les chiffres, un audit UX, et la voix des clients (avis, verbatims). Le mieux est de prévoir un temps pour s'entretenir avec des vrais utilisateurs, c'est de l'or." },
+      { titre: "Priorisation", texte: "Avec un framework de priorisation conçu selon l'objectif business et l'étape du funnel. On ne choisit pas au feeling." },
+      { titre: "Test A/B", texte: "" },
+      { titre: "Itération", texte: "On déploie ce qui marche, et on note ce qu'on apprend, même quand ça perd." }
+    ] },
+    aRetenir: { synthese: true, points: [{ titre: "Partir d'un problème prouvé.", texte: "Chiffres, audit UX et voix des clients avant toute solution." }, { titre: "Lire par segment.", texte: "Un résultat global peut cacher un gagnant sur mobile et un perdant sur desktop." }, { titre: "Assumer son parcours.", texte: "Venir d'un autre métier, comme la culture, peut devenir une force en CRO." }] },
+    motsCles: ["Écoute"]
+  },
+  {
+    slug: "laurine-perris",
+    metier: "analytics",
+    nom: "Laurine Perris",
+    poste: "Consultante confirmée Data & Optimisation",
+    entreprise: "Welyft",
+    typeProfil: "agence",
+    secteur: "Agence data marketing",
+    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 7,                           // À CONFIRMER par Robin
+    featured: true,
+    photo: "",                           // À FOURNIR : pas de photo dans le dossier
+    photos: [],
+    lienLinkedin: "",                    // À FOURNIR
+    expertises: ["CRO", "Data"],
+    citation: "Le CRO sans méthodologie, ce n'est plus du CRO.",
+    accroche: "Ce sont vraiment les process qui permettent de garder le cap.",
+    intro: "Laurine Perris est consultante confirmée Data & Optimisation chez Welyft. Formée à l'IAE de Lille puis à Skema, elle a fait ses armes en alternance chez Decathlon Pro et Sisley avant de rejoindre l'agence pour approfondir le CRO et la data. Sa conviction : la rigueur des process permet de profiter de l'IA sans sacrifier la fiabilité.",
+    careerPath: [
+      { etape: "IAE de Lille", type: "formation", detail: "Master" },
+      { etape: "Skema", type: "formation", detail: "Master spécialisé Marketing Data" },
+      { etape: "Decathlon Pro", type: "experience", detail: "E-merchandiser en alternance" },
+      { etape: "Sisley", type: "experience", detail: "Cheffe de projet digital analytics en alternance" },
+      { etape: "Welyft", type: "experience", detail: "Consultante confirmée Data & Optimisation", phase: "Aujourd'hui" }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["Master · IAE de Lille", "Master spécialisé Marketing Data · Skema"] },
+      { section: "parcours", question: "Expériences", reponse: ["E-merchandiser en alternance · Decathlon Pro", "Cheffe de projet digital analytics en alternance · Sisley", "Consultante confirmée Data & Optimisation · Welyft"] },
+      { section: "Son parcours", titreSection: "De l'alternance à l'agence : le parcours de Laurine", question: "Ton parcours et ta formation ?", reponse: "J'ai fait des études liées au digital depuis ma première année post-bac, mais c'est mon master qui m'a vraiment spécialisée (IAE de Lille), puis mon master spécialisé en Marketing Data (Skema). Des années d'études que j'ai pu faire en alternance : d'abord chez Decathlon Pro en tant qu'e-merchandiser, puis chez Sisley en tant que cheffe de projet digital analytics, 2 expériences qui m'ont permis de voir des univers très différents. Puis j'ai intégré Welyft, car j'avais justement apprécié cette diversité d'expériences et je voulais surtout approfondir les sujets CRO/data." },
+      { section: "Son plus gros challenge", titreSection: "Garder de la rigueur quand tout bouge", question: "Le plus gros challenge du CRO ?", reponse: "Garder de la rigueur dans un environnement qui évolue en permanence. Les outils, les contextes clients et les tendances changent vite, et il est facile de se laisser emporter par la nouveauté ou l'urgence au détriment de la qualité des décisions. Ce sont vraiment les process qui permettent de garder le cap : insights solides, hypothèses structurées, grille de priorisation, etc. Ils permettent d'intégrer le meilleur des nouveautés, comme l'IA, sans sacrifier la fiabilité des résultats ni la qualité du travail." },
+      { section: "La tendance qui l'enthousiasme", titreSection: "L'IA, bien utilisée", question: "Ce qui t'enthousiasme le plus ?", reponse: "Ce qui m'enthousiasme le plus aujourd'hui, c'est l'IA. C'est le plus gros changement du secteur, et bien utilisée, elle permet d'aller plus vite sans dégrader la qualité. On gagne du temps sur des tâches à faible valeur ajoutée, ce qui en libère pour aller plus loin dans l'analyse et concentrer les efforts là où ils comptent vraiment. Mais la rigueur est essentielle, car on peut faire tout et n'importe quoi. Les process deviennent encore plus importants qu'avant." },
+      { section: "conseil", titreSection: "Le conseil de Laurine pour se lancer", question: "Ton conseil pour se lancer ou évoluer ?", titre: "Rester curieux.", reponse: "Le secteur évolue vite, les pratiques aussi, et l'expérience utilisateur doit suivre. Aujourd'hui, les moyens de se former sont nombreux : webinars, articles, communautés, IA... Il ne faut pas hésiter à s'en servir, à tester et à se tenir à jour en continu." },
+      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans méthodologie", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans méthodologie, ce n'est plus du CRO." }
+    ],
+    marques: ["Welyft", "Decathlon Pro", "Sisley"],
+    outils: [
+      { nom: "Welyft", usage: "« En outil, je ne peux que recommander l'extension Welyft ! »" }
+    ],
+    mentors: [],
+    ressources: [],
+    sujets: ["IA", "Process", "Priorisation"],
+    methode: null,
+    aRetenir: { synthese: true, points: [{ titre: "Des process pour garder le cap.", texte: "Insights solides, hypothèses structurées, grille de priorisation." }, { titre: "L'IA, avec rigueur.", texte: "Gagner du temps sur les tâches à faible valeur pour aller plus loin dans l'analyse." }, { titre: "Rester curieux.", texte: "Webinars, articles, communautés, IA : se former en continu." }] },
+    motsCles: ["Méthodologie"]
   }
 ];

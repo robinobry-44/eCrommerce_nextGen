@@ -192,6 +192,11 @@ window.SITE = {
     "Welyft": "welyft.com",
     "Cofidis": "cofidis.fr",
     "Bonduelle": "bonduelle.com",
+    "Sisley": "sisley-paris.com",
+    "Skema": "skema.edu",
+    "IAE de Lille": "iae.univ-lille.fr",
+    "Oreegami": "oreegami.com",
+    "Université Bordeaux Montaigne": "u-bordeaux-montaigne.fr",
     "Université Catholique de Lille": "univ-catholille.fr",
     "Lovable": "lovable.dev",
     "Claude Design": "claude.ai"

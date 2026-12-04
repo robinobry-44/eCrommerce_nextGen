@@ -385,7 +385,7 @@ window.INTERVIEWS = [
     featured: true,
     photo: "images/interviews/chaza-shqeif.jpg",
     photos: [],
-    lienLinkedin: "",                    // À FOURNIR
+    lienLinkedin: "https://fr.linkedin.com/in/chaza-shqeif",
     expertises: ["CRO", "Product", "Experimentation"],
     citation: "Je ne cherche pas un test positif. Je cherche où il est positif.",
     accroche: "Ce n'est pas parce qu'un produit est beau qu'il est compris.",
@@ -457,9 +457,9 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 7,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "",                           // À FOURNIR : pas de photo dans le dossier
+    photo: "images/interviews/laurine-perris.jpg", // source 200×200 : une photo plus grande serait plus nette
     photos: [],
-    lienLinkedin: "",                    // À FOURNIR
+    lienLinkedin: "https://fr.linkedin.com/in/laurine-perris-71464b174",
     expertises: ["CRO", "Data"],
     citation: "Le CRO sans méthodologie, ce n'est plus du CRO.",
     accroche: "Ce sont vraiment les process qui permettent de garder le cap.",

@@ -482,7 +482,7 @@ window.INTERVIEWS = [
     ],
     marques: ["Welyft", "Decathlon Pro", "Sisley"],
     outils: [
-      { nom: "Welyft", usage: "« En outil, je ne peux que recommander l'extension Welyft ! »" }
+      { nom: "Welyft A/B Tests Identifier", usage: "« En outil, je ne peux que recommander l'extension Welyft ! »" }
     ],
     mentors: [],
     ressources: [],

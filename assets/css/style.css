@@ -695,3 +695,9 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .pn-av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 2px 8px rgba(30,21,40,.12)}
 .pn-av.ini{display:grid;place-items:center;background:var(--hl);color:var(--pinkd);font-weight:800;font-size:14px}
 @media (max-width:640px){.pn a.r{justify-content:flex-start;flex-direction:row-reverse}}
+
+/* Tuile KPI : mascotte à la loupe posée sur le bord des cartes */
+.v-kpic .sec-l{padding-right:130px}
+.v-kpi{position:relative;margin-top:8px}
+.v-kpi-m{position:absolute;right:14px;bottom:100%;width:120px;height:auto;pointer-events:none}
+@media (max-width:640px){.v-kpic .sec-l{padding-right:0}.v-kpi{margin-top:96px}.v-kpi-m{width:100px}}

@@ -306,9 +306,9 @@ window.INTERVIEWS = [
     motsCles: ["UX"]
   },
   {
-    slug: "baptiste-b",                  // À CONFIRMER : nom de famille de Baptiste
+    slug: "baptiste-bugnicourt",
     metier: "cro",
-    nom: "Baptiste B.",                  // À CONFIRMER
+    nom: "Baptiste Bugnicourt",
     poste: "Responsable CRO des parcours de demande de crédit", // À CONFIRMER : intitulé exact du poste
     entreprise: "Cofidis",
     typeProfil: "annonceur",
@@ -317,7 +317,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 5,
     featured: true,
-    photo: "images/interviews/baptiste-b.jpg",
+    photo: "images/interviews/baptiste-bugnicourt.jpg",
     photos: [],
     lienLinkedin: "",                    // À FOURNIR
     expertises: ["CRO", "Experimentation", "Data", "UX"],

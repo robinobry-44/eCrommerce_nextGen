@@ -581,3 +581,11 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 @media (min-width:1001px){.career ol,.career ol.long{flex-wrap:nowrap;align-items:stretch}.career li,.career ol.long li{flex:1 1 auto;min-width:0}}
 .career strong,.career .c-d{overflow-wrap:break-word;hyphens:manual}
 .career .logo{margin-top:2px}
+/* Parcours groupé par phases (Formation, Stage, Premier emploi) */
+.career .c-phases{display:flex;gap:10px 20px;list-style:none;padding:0;margin:0;align-items:stretch}
+.career .c-phase{position:relative;display:grid;border:0;background:none;padding:0;border-radius:0;box-shadow:none;align-items:stretch;flex-direction:initial;text-align:initial;justify-content:stretch;justify-items:stretch;grid-template-rows:1fr auto;gap:10px;flex:var(--n) 1 0;min-width:0}
+.career .c-phase+.c-phase::before{content:"→";position:absolute;left:-16px;top:calc(50% - 16px);transform:translateY(-50%);color:var(--pink);font-weight:700}
+.career .c-steps{display:flex;gap:20px;list-style:none;padding:0;margin:0;align-items:stretch}
+.career .c-steps li{flex:1 1 0;min-width:0;justify-content:center}
+.career .ph-l{text-align:center;font-size:14px;font-weight:700;border-top:2px solid var(--line);padding-top:8px;margin:0}
+@media (max-width:1000px){.career .c-phases{flex-direction:column;gap:24px}.career .c-phase+.c-phase::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}.career .c-steps{flex-direction:column;gap:20px}.career .c-steps li+li::before{content:"↓";left:50%;top:-10px;transform:translate(-50%,-50%)}.career .c-phase{gap:6px}}

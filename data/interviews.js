@@ -42,8 +42,8 @@
     careerPath: [                    // facultatif · timeline visuelle
       { etape: "École", type: "formation" },
       { etape: "Entreprise A", type: "experience" },
-      { etape: "Entreprise actuelle", type: "experience", detail: "Poste" }
-    ],
+      { etape: "Entreprise actuelle", type: "experience", detail: "Poste", phase: "Premier emploi" }
+    ],                               // phase (facultatif) : libellé souligné sous les étapes ; par défaut Formation, Stage, Alternance ou Emploi
 
     // Réponses, regroupées par section. Sections reconnues :
     //   "parcours" → question = intitulé court, reponse = texte ou ["…", "…"]
@@ -214,8 +214,8 @@ window.INTERVIEWS = [
       { etape: "EM Strasbourg", type: "formation", detail: "Bachelor Affaires Internationales" },
       { etape: "BSB Lyon", type: "formation", detail: "Master Digital Project Management" },
       { etape: "Orange", type: "experience", detail: "Stage" },
-      { etape: "Croix-Rouge française", type: "experience", detail: "Digital Analyst & CRO" },
-      { etape: "Cewe", type: "experience", detail: "CRO & Web Analyst" }
+      { etape: "Croix-Rouge française", type: "experience", detail: "Digital Analyst & CRO", phase: "Premier emploi" },
+      { etape: "Cewe", type: "experience", detail: "CRO & Web Analyst", phase: "Premier emploi" }
     ],
     reponses: [
       { section: "parcours", question: "Formation", reponse: ["Bachelor Affaires Internationales · EM Strasbourg", "Master Digital Project Management · BSB Lyon"] },

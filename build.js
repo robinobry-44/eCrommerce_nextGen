@@ -613,14 +613,17 @@ function buildSite(SITE, RAW, opts) {
         // À retenir
         if (p.aRetenir) {
           const pts = list(p.aRetenir.points);
-          h += `<section class="remember" aria-labelledby="rem-h"><div class="sec-l"><p class="eyebrow pinkd">${tr('À retenir', 'Key takeaways')}</p><h2 class="sec-h" id="rem-h">${tr(`${pts.length} choses à retenir de l'interview ${esc(dP)}`, `${pts.length} takeaways from ${esc(poss(P))} interview`)}</h2>${p.aRetenir.synthese ? `<p class="note">${tr("Synthèse NextGen, fondée sur les réponses de l'interview.", 'NextGen summary, based on the interview answers.')}</p>` : ''}</div>` +
+          h += `<section class="remember" aria-labelledby="rem-h"><div class="sec-l"><p class="eyebrow pinkd">${tr('À retenir', 'Key takeaways')}</p><h2 class="sec-h" id="rem-h">${tr(`${pts.length} choses à retenir de l'interview ${esc(dP)}`, `${pts.length} takeaways from ${esc(poss(P))} interview`)}</h2></div>` +
             `<ol>${pts.map((x, k) => `<li><span class="r-n">${pad(k + 1)}</span><h3>${esc(x.titre)}</h3>${x.texte ? `<p>${esc(x.texte)}</p>` : ''}</li>`).join('')}</ol></section>`;
         }
-        // Son parcours (étapes reliées par des flèches, logos écoles et entreprises)
+        // Son parcours : étapes (logo + nom + poste) reliées par des flèches, regroupées par phase soulignée (Formation, Stage, Premier emploi…)
         if (p.careerPath.length) {
-          const xp = p.careerPath.filter(c => c.type !== 'formation'), lastI = p.careerPath.length - 1;
-          const lab = (c, i) => c.type === 'formation' ? tr('Formation', 'Education') : i === lastI ? tr("Aujourd'hui", 'Today') : c === xp[0] ? tr('Premier pas', 'First step') : tr('Expérience', 'Experience');
-          h += `<section class="career" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2><ol${p.careerPath.length > 5 ? ' class="long"' : ''}>${p.careerPath.map((c, i) => `<li${i === lastI ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] ? logo(c.etape, 30, true) : ''}<span class="c-t"><span class="vh">${lab(c, i)} : </span><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol></section>`;
+          const phaseOf = c => has(c.phase) ? String(c.phase) : c.type === 'formation' ? tr('Formation', 'Education') : /stage|intern/i.test(c.detail || '') ? tr('Stage', 'Internship') : /altern/i.test(c.detail || '') ? tr('Alternance', 'Work-study') : tr('Emploi', 'Job');
+          const groups = [];
+          p.careerPath.forEach(c => { const ph = phaseOf(c), g = groups[groups.length - 1]; if (g && g.ph === ph) g.items.push(c); else groups.push({ ph, items: [c] }); });
+          const lastC = p.careerPath[p.careerPath.length - 1];
+          h += `<section class="career" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2><ol class="c-phases">` +
+            groups.map(g => `<li class="c-phase" style="--n:${g.items.length}"><ol class="c-steps">${g.items.map(c => `<li${c === lastC ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] || LOCAL_LOGO(c.etape) ? logo(c.etape, 30, true) : ''}<span class="c-t"><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol><p class="ph-l"><span class="hl">${esc(g.ph)}</span></p></li>`).join('') + '</ol></section>';
         }
         // Déclic
         const dec = (S.declic || []).filter(r => has(r.reponse));

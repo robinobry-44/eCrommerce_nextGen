@@ -326,7 +326,7 @@ function buildSite(SITE, RAW, opts) {
   const mascot = (L, w, cls) => `<img class="${cls || 'mascot'}" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${esc(MASCOT_ALT)}" width="${w}" height="${Math.round(w * 313 / 360)}" loading="lazy" decoding="async">`;
   // Pastille visage d'un talent, cliquable vers sa fiche (le libellé reste lisible par Google et les lecteurs d'écran)
   const face = (p, L, label) => `<a class="face" href="${L(p.path)}" title="${esc(label)}" aria-label="${esc(label)}">${portrait(p, L, { cls: 'fc', sizes: '44px' })}</a>`;
-  const faces = (by, L, verb) => { const seen = new Set(); return `<div class="faces">${by.filter(x => !seen.has(x.p.slug) && seen.add(x.p.slug)).map(x => face(x.p, L, (verb || (REL[x.relation] || {}).by || tr('Cité par', 'Cited by')) + ' ' + x.p.nom)).join('')}</div>`; };
+  const faces = (by, L, verb) => { const seen = new Set(); return `<div class="tfaces">${by.filter(x => !seen.has(x.p.slug) && seen.add(x.p.slug)).map(x => face(x.p, L, (verb || (REL[x.relation] || {}).by || tr('Cité par', 'Cited by')) + ' ' + x.p.nom)).join('')}</div>`; };
   function portrait(p, L, o) {
     o = o || {};
     let img = '';

@@ -617,10 +617,10 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 @media (max-width:640px){.ip-i{grid-template-columns:84px minmax(0,1fr)}}
 /* Ressources v3 : pastilles des talents groupées dans le coin haut droit de chaque tuile */
 .ip-i,.rwl-i,.itb-list>li{position:relative}
-.faces{position:absolute;top:12px;right:12px;display:flex;z-index:1}
-.faces .face+.face{margin-left:-8px}
-.faces .face .portrait.fc{width:30px;height:30px;border:2px solid var(--card);box-shadow:none}
-.faces .face .portrait.fc .ini{font-size:11px}
+.tfaces{position:absolute;top:12px;right:12px;display:flex;z-index:1}
+.tfaces .face+.face{margin-left:-8px}
+.tfaces .face .portrait.fc{width:30px;height:30px;border:2px solid var(--card);box-shadow:none}
+.tfaces .face .portrait.fc .ini{font-size:11px}
 .ip-i .ip-txt>.ip-q{grid-column:1/-1;font-size:15px;padding-top:10px;margin-top:6px;border-top:1px solid var(--line)}
 .ip-i .ip-txt>h3{padding-right:56px}
 .li-ico-l{display:inline-flex;margin-top:6px;color:#0A66C2}

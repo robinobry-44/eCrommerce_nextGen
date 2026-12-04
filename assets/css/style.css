@@ -629,3 +629,13 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .itb-name{padding-right:60px}
 .itb-uses li{border-top:1px solid var(--line);padding-top:8px}
 .itb-uses li p{color:var(--ink)}
+/* Accueil : talents à suivre en carrousel sur une ligne, avec flèches */
+.hc-nav{display:flex;align-items:center;gap:10px}
+.hc-b{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;box-shadow:var(--sh);display:inline-grid;place-items:center}
+.hc-b:hover:not(:disabled){background:var(--btn);color:var(--btnt)}
+.hc-b:disabled{opacity:.35;cursor:default}
+.pgrid.hrow{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 14px;margin:-6px -2px 0}
+.pgrid.hrow::-webkit-scrollbar{display:none}
+.pgrid.hrow>*{scroll-snap-align:start}
+@media (max-width:1000px){.pgrid.hrow{grid-auto-columns:calc((100% - 18px)/2.3)}}
+@media (max-width:640px){.pgrid.hrow{grid-auto-columns:72%;gap:12px}}

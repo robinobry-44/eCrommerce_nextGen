@@ -135,7 +135,7 @@ function buildSite(SITE, RAW, opts) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : '';
     const mots = list(it.motsCles).map(w => String(w).trim()).filter(Boolean);
     const p = {
-      slug, nom: it.nom || slug, poste: it.poste || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
+      slug, entrepriseMasquee: !!it.entrepriseMasquee, nom: it.nom || slug, poste: it.poste || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
       typeProfil: norm(it.typeProfil), date, maj: /^\d{4}-\d{2}-\d{2}$/.test(it.dateMiseAJour || '') ? it.dateMiseAJour : '',
       promo: String(it.promo || (date ? date.slice(0, 4) : SITE.promoActuelle || '')),
       numeroFixe: +it.numero || 0, featured: !!it.featured, exemple: !!it.exemple,
@@ -506,7 +506,11 @@ function buildSite(SITE, RAW, opts) {
         `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
         `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +
         (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>${latest.entreprise ? ', ' + esc(latest.entreprise) : ''}</span></a>` : '') + '</div>';
-      const cos = Array.from(new Set(ALL.map(p => p.entreprise).filter(has).concat(list(SITE.entreprisesEnPlus))));
+      // Entreprises actuelles + passées (parcours), sauf talents à entreprise masquée (ni actuelle ni anciennes)
+      const cos = []; const seen = new Set();
+      const addCo = c => { if (!has(c)) return; const k = norm(canon(c)); if ([...seen].some(x => x === k || x.startsWith(k) || k.startsWith(x))) return; seen.add(k); cos.push(c); };
+      ALL.forEach(p => addCo(p.entreprise)); list(SITE.entreprisesEnPlus).forEach(addCo);
+      ALL.filter(p => !p.entrepriseMasquee).forEach(p => list(p.careerPath).filter(c => c.type === 'experience').forEach(c => addCo(c.etape)));
       if (cos.length) h += `<div class="wrap"><p class="logos-t">${tr('Les talents NextGen travaillent chez', 'NextGen talents work at')}</p><div class="marq"><div class="mtrack"><ul class="mrun">${cos.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div></div>` +
         `<script>(function(){var t=document.currentScript.previousElementSibling.querySelector('.mtrack'),r=t.firstElementChild;for(var i=0;i<3;i++){var c=r.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}})();</script>`;
       h += '</section>';

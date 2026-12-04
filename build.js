@@ -489,11 +489,11 @@ function buildSite(SITE, RAW, opts) {
       Object.assign({}, ORG, { founder: ROBIN })],
     main: L => {
       const latest = ALL[0];
-      let h = `<section class="hero"><div class="wrap center"><p class="eyebrow">${PROMO}${esc(SITE.promoActuelle || '')} · ${tr('par', 'by')} ${esc(AUTHOR.nom || '')}</p>` +
+      let h = `<section class="hero"><div class="wrap center"><p class="eyebrow">${esc(AUTHOR.nom || '')} ${tr('interroge', 'interviews')}</p>` +
         `<h1>${tr('La nouvelle génération du <span class="hl2">CRO</span> et du <span class="hl nw">e-commerce.</span>', 'The new generation of <span class="hl2">CRO</span> and <span class="hl nw">e-commerce.</span>')}</h1>` +
         `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
         `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +
-        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>, ${esc(latest.entreprise)} →</span></a>` : '') + '</div>';
+        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>, ${esc(latest.entreprise)}</span></a>` : '') + '</div>';
       const cos = Array.from(new Set(ALL.map(p => p.entreprise).concat(list(SITE.entreprisesEnPlus))));
       if (cos.length) h += `<div class="wrap"><p class="logos-t">${tr('Les talents NextGen travaillent chez', 'NextGen talents work at')}</p><div class="marq"><div class="mtrack"><ul class="mrun">${cos.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></div></div>` +
         `<script>(function(){var t=document.currentScript.previousElementSibling.querySelector('.mtrack'),r=t.firstElementChild;for(var i=0;i<3;i++){var c=r.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}})();</script>`;
@@ -509,7 +509,7 @@ function buildSite(SITE, RAW, opts) {
         `<a class="icard" href="${L('inspirations/')}#people"><span class="picto" aria-hidden="true">${mentorsPh.map(m => `<i class="ph"><img src="${esc(L.a(m.photo))}" alt="" width="44" height="44" loading="lazy"></i>`).join('')}</span><span class="ie c1">${tr('Mentors &amp; références', 'Mentors &amp; references')}</span><b>${tr('Les personnes', 'The people')}</b><small>${tr('qui les inspirent', 'who inspire them')}</small></a>` +
         `<a class="icard" href="${L('inspirations/')}#toolbox"><span class="picto" aria-hidden="true">${list(RA.outils).map(o => `<i class="lg"><img src="${L.a('images/logos/' + o[1] + '.webp')}" alt="" width="40" height="40" loading="lazy" title="${esc(o[0])}"></i>`).join('')}</span><span class="ie c2">${tr('Au quotidien', 'Every day')}</span><b>${tr('Les outils', 'The tools')}</b><small>${tr("qu'ils utilisent", 'they use')}</small></a>` +
         `<a class="icard" href="${L('inspirations/')}#rwl"><span class="picto" aria-hidden="true">${books.map(r => `<i class="cv"><img src="${esc(L.a(r.image))}" alt="" width="40" height="40" loading="lazy"></i>`).join('')}${list(RA.contenus).map(o => `<i class="cv"><img src="${L.a('images/logos/' + o[1] + '.webp')}" alt="" width="40" height="40" loading="lazy" title="${esc(o[0])}"></i>`).join('')}</span><span class="ie c3">${tr('Pour aller plus loin', 'Going further')}</span><b>${tr('Les contenus', 'The content')}</b><small>${tr('qui nourrissent leur pratique', 'that feeds their practice')}</small></a>` +
-        `</div><p class="imore"><a class="btn ghost" href="${L('inspirations/')}">${tr('Tout voir dans Ressources →', 'See all resources →')}</a></p></div></section>`;
+        `</div><p class="imore"><a class="btn ghost" href="${L('inspirations/')}">${tr('Voir les ressources →', 'See the resources →')}</a></p></div></section>`;
       // Premier job : top 3 des offres les plus récentes
       if (JOBS_RAW && JOBS.length) {
         const top = JOBS.slice().sort((a, b) => (b.vuLe || '').localeCompare(a.vuLe || '')).slice(0, 3);

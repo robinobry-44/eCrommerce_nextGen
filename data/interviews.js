@@ -560,6 +560,6 @@ window.INTERVIEWS = [
     sujets: ["IA", "Personnalisation", "Psychologie cognitive", "Checkout", "Priorisation"],
     methode: null,
     aRetenir: { synthese: true, points: [{ titre: "Ne jamais s'arrêter à un KPI.", texte: "Creuser, croiser les sources et chercher la cause derrière le chiffre." }, { titre: "Une hypothèse, pas une intuition.", texte: "Partir d'un vrai point de friction, formuler une hypothèse, puis tester." }, { titre: "Try, fail, learn, repeat.", texte: "Un test négatif écarte une hypothèse : c'est déjà un apprentissage." }] },
-    motsCles: ["Compréhension de l'utilisateur", "Data"]
+    motsCles: ["Compréhension utilisateur", "Data"]
   }
 ];

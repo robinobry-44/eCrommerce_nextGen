@@ -30,6 +30,7 @@ window.SITE = {
   communaute: false,
   // Adresse qui reçoit les propositions de talents (page « Proposer un talent »)
   email: "robin@ecrommerce-nextgen.fr",
+  tally: "X5DGZe",                     // formulaire Tally « Proposer un talent » (https://tally.so/r/X5DGZe)
 
   // Lien d'invitation du groupe WhatsApp
   whatsapp: "https://chat.whatsapp.com/",

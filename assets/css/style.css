@@ -716,3 +716,12 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .kw b{display:flex;align-items:center;justify-content:center;height:clamp(44px,4vw,56px);line-height:1}
 /* Extraits d'interviews : le sous-titre tient sur une ligne en desktop */
 @media(min-width:901px){.lead.one{max-width:none;white-space:nowrap}}
+/* Formulaire Tally « Proposer un talent » : carte blanche dans le bandeau final et sur la page dédiée */
+.tally-card{background:#fff;color:#1E1528;border-radius:20px;padding:clamp(16px,2vw,24px) clamp(18px,2.2vw,28px) 6px;box-shadow:0 18px 40px -18px #0006}
+.tally-card iframe{display:block;width:100%;border:0;color-scheme:light}
+.final.fin-tally{grid-template-columns:auto minmax(0,1fr) minmax(320px,440px);align-items:end}
+.final.fin-tally>div:not(.tally-card){align-self:center}
+.final.fin-tally .tally-card{align-self:center;margin-bottom:clamp(32px,5vw,64px)}
+.tally-page{max-width:620px;margin-top:8px}
+@media(max-width:1100px){.final.fin-tally{grid-template-columns:auto minmax(0,1fr)}.final.fin-tally .tally-card{grid-column:1/-1;margin-top:-8px}}
+@media(max-width:900px){.final.fin-tally{grid-template-columns:minmax(0,1fr)}.final.fin-tally .tally-card{grid-column:auto;margin:0}.final.fin-tally .fcroc{order:3}}

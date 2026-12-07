@@ -484,7 +484,7 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 /* 404 */
 .mascot{width:clamp(160px,20vw,240px);height:auto}
 /* hero : la dernière pastille (dernier portrait) reliée à « Nouveau » par une flèche dessinée */
-.farr{color:var(--pink);flex:none;margin:0 -4px 0 -13px;transform:translateY(-3px)}
+.farr{color:var(--pink);flex:none;margin:0 -4px 0 -13px;transform:translateY(1px)}
 @media(max-width:600px){.faces{flex-direction:column;gap:2px}.farr{transform:translateX(92px) rotate(120deg) scaleY(-1);margin:0;width:22px;height:15px}}
 
 /* ---------- Insights ---------- */
@@ -714,3 +714,5 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .kw{container-type:inline-size}
 .kw b{white-space:nowrap;font-size:min(clamp(28px,2.6vw,36px),calc(175cqi / var(--n,8)))}
 .kw b{display:flex;align-items:center;justify-content:center;height:clamp(44px,4vw,56px);line-height:1}
+/* Extraits d'interviews : le sous-titre tient sur une ligne en desktop */
+@media(min-width:901px){.lead.one{max-width:none;white-space:nowrap}}

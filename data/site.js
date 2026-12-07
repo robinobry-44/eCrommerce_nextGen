@@ -164,7 +164,9 @@ window.SITE = {
   logosLocaux: {
     "Google Analytics": "google-analytics",
     "KEDGE": "kedge",
-    "ISCID-CO": "iscid-co"
+    "ISCID-CO": "iscid-co",
+    "Power BI": "power-bi",
+    "Excel": "excel"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

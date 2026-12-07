@@ -669,6 +669,7 @@ function buildSite(SITE, RAW, opts) {
         // Chapitres : parcours → apprentissages → vécu → expertise → inspirations → vision et partis pris → conseils
         const CH = [['parcours', tr('Formation et débuts', 'Education and early days')], ['appris', tr('Sur le terrain', 'On the job')], ['vecu', tr('Réussites, défis et erreurs', 'Wins, challenges and mistakes')], ['expertise', tr('Expertise et méthode', 'Expertise and method')], ['inspirations', tr('Inspirations', 'Inspirations')], ['vision', tr('Vision et partis pris', 'Vision and hot takes')], ['conseils', tr('Conseils', 'Advice')]];
         const chapOf = k => /sur le tas|^ce qu.elle a appris/.test(k) ? 'appris' : /reussite|defi\b|echec|erreur|ce que ca lui a appris|surprise|decouverte/.test(k) ? 'vecu' : /definition|challenge|framework|stack|kpi|secret sauce/.test(k) ? 'expertise' : /inspiration/.test(k) ? 'inspirations' : /conseil|hack pour|dernier mot|libre antenne/.test(k) ? 'conseils' : /parcours|profil|declic/.test(k) ? 'parcours' : 'vision';
+        const SHOWREL = { mentor: 1, recommends: 1 }; // seuls « Mentor » et « Recommandé » apportent une information
         const blocks = {}; CH.forEach(c => { blocks[c[0]] = []; });
         let seq = 0;
         const add = (ch, html, o) => blocks[ch].push(Object.assign({ html, seq: seq++, ord: 0 }, o || {}));
@@ -727,13 +728,13 @@ function buildSite(SITE, RAW, opts) {
         if (p.mentors.length) {
           add('inspirations', sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
-            return `<div class="insp-i">${avatar(m.nom, m.photo, 112, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
+            return `<div class="insp-i">${avatar(m.nom, m.photo, 112, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3>${SHOWREL[m.relation] ? `<p class="rel">${REL[m.relation].tag}</p>` : ''}` +
               ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
               (m.citation ? `<p>${esc(m.citation)}</p>` : '') + `<a class="mono small" href="${esc(m.lienLinkedin || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></div>`;
           }).join('')}</div>`, 'sec-insp'), { ord: 5 });
         }
         if (p.ressources.length) {
-          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`}<div class="rwl-b"><div class="rwl-top"><span class="rtype">${TYPES[r.type]}</span><span class="rel">${REL[r.relation].tag}</span></div><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}</div></div>`; }).join('')}</div>`), { ord: 6 });
+          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`}<div class="rwl-b"><div class="rwl-top"><span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}</div><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}</div></div>`; }).join('')}</div>`), { ord: 6 });
         }
         // Hot take (structuré : Oui / Non)
         const hotTake = () => (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {

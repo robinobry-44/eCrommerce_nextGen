@@ -758,8 +758,8 @@ function buildSite(SITE, RAW, opts) {
           const items = S[k].filter(r => has(r.reponse) && !r._fused && !(/cro sans quoi/i.test(r.question || '') && k === 'libre antenne'));
           if (k === 'hottake') { hotTake(); return; }
           if (!items.length) return;
-          // « Ses inspirations » : si les cartes (personnes, contenus) sont affichées, la réponse n'est pas répétée en tuile ; seule sa phrase propre (data/mise-en-page.js) reste en citation
-          if (/^ses inspirations$/.test(k) && (p.mentors.length || p.ressources.length) && ((LB[items[0].section] || {}).extrait)) { add('inspirations', pullOf(items[0].section), { ord: 10 }); return; }
+          // « Ses inspirations » : quand la réponse ne fait que répéter les cartes (personnes, contenus) et que data/mise-en-page.js le demande (masquer: true), seule sa phrase propre reste en citation
+          if (/^ses inspirations$/.test(k) && (p.mentors.length || p.ressources.length) && ((LB[items[0].section] || {}).masquer) && ((LB[items[0].section] || {}).extrait)) { add('inspirations', pullOf(items[0].section), { ord: 10 }); return; }
           const ch = chapOf(k), od = k === 'et demain' ? 8 : 0, put = (html, o) => { add(ch, html, Object.assign({ ord: od }, o || {})); const pq = pullOf(lbl0); if (pq) add(ch, pq, { ord: od }); };
           const lbl0 = items[0].section || tr('Et aussi', 'And also'), T0 = ttl(items, lbl0), r0 = items[0], txt = lines(r0.reponse).join(' ');
           const plain = () => items.map(r => q(r, T0) + lines(r.reponse).concat(r._extra || []).map(l => `<p>${rich(lbl0, l)}</p>`).join('')).join('');

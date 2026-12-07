@@ -30,7 +30,7 @@ window.SITE = {
   communaute: false,
   // Adresse qui reçoit les propositions de talents (page « Proposer un talent »)
   email: "robin@ecrommerce-nextgen.fr",
-  web3formsKey: "",                   // clé d'accès Web3Forms (https://web3forms.com) : « Proposer un talent » en un clic, reçu par email. Vide = repli sur Tally.
+  web3formsKey: "2bd7f372-6dee-46ad-928b-586ef01bc966",                   // clé d'accès Web3Forms (https://web3forms.com) : « Proposer un talent » en un clic, reçu par email. Vide = repli sur Tally.
   tally: "X5DGZe",                     // formulaire Tally « Proposer un talent » (https://tally.so/r/X5DGZe)
 
   // Lien d'invitation du groupe WhatsApp

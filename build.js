@@ -660,8 +660,8 @@ function buildSite(SITE, RAW, opts) {
         const toks = s => norm(strip(s)).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => (w.length >= 3 || /^\d+$/.test(w)) && !STOPW.test(w)).map(w => w.slice(0, 4));
         const redundant = (a, b) => { const A = toks(a || ''), B = toks(b || ''); if (!A.length || !B.length) return false; return A.filter(w => B.indexOf(w) >= 0).length / Math.min(A.length, B.length) >= .6; };
         const bid = t => 'b-' + slugify(strip(t)).slice(0, 48);
-        const sec = (lbl, title, body, cls, rq) => `<section class="sec${cls ? ' ' + cls : ''}%%F%%" id="${bid(title)}"><div class="sec-l">${lbl && !redundant(lbl, title) && !redundant(lbl, rq) ? `<p class="eyebrow pinkd">${lbl}</p>` : ''}<h2 class="sec-h">${title}</h2></div><div class="sec-b">${body}</div></section>`;
-        const q = (r, title) => r.question && !/^libre antenne$/i.test(r.question) && !redundant(r.question, title) ? `<h3 class="q-sub">${esc(r.question)}</h3>` : '';
+        const sec = (lbl, title, body, cls, rq) => `<section class="sec${cls ? ' ' + cls : ''}%%F%%" id="${bid(title)}"><div class="sec-l">${lbl && !redundant(lbl, title) && !redundant(lbl, rq) ? `<p class="eyebrow pinkd">${lbl}</p>` : ''}${rq && !/^libre antenne$/i.test(rq) && !redundant(rq, title) ? `<p class="q-sub">${esc(rq)}</p>` : ''}<h2 class="sec-h">${title}</h2></div><div class="sec-b">${body}</div></section>`;
+        const q = () => ''; // la question (pastille violette) est affichée par sec(), avant le titre
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
         // Mots mis en avant (expressions reprises mot pour mot de la réponse, voir data/mise-en-page.js)
         const rich = (name, txt) => { let s = esc(txt); ((LB[name] || {}).mots || []).forEach(m => { const e = esc(m), i = s.indexOf(e); if (i >= 0) s = s.slice(0, i) + '<mark class="u">' + e + '</mark>' + s.slice(i + e.length); }); return s; };
@@ -727,13 +727,13 @@ function buildSite(SITE, RAW, opts) {
         if (p.mentors.length) {
           add('inspirations', sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
-            return `<div class="insp-i">${avatar(m.nom, m.photo, 56, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
+            return `<div class="insp-i">${avatar(m.nom, m.photo, 112, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
               ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
               (m.citation ? `<p>${esc(m.citation)}</p>` : '') + `<a class="mono small" href="${esc(m.lienLinkedin || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></div>`;
           }).join('')}</div>`, 'sec-insp'), { ord: 5 });
         }
         if (p.ressources.length) {
-          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="96" height="125" loading="lazy">` : ''}<span class="rtype">${TYPES[r.type]}</span><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}<p class="rel">${REL[r.relation].tag}</p></div>`; }).join('')}</div>`), { ord: 6 });
+          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`}<div class="rwl-b"><div class="rwl-top"><span class="rtype">${TYPES[r.type]}</span><span class="rel">${REL[r.relation].tag}</span></div><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}</div></div>`; }).join('')}</div>`), { ord: 6 });
         }
         // Hot take (structuré : Oui / Non)
         const hotTake = () => (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {
@@ -769,7 +769,7 @@ function buildSite(SITE, RAW, opts) {
           cn++;
           h += `<p class="chap" id="ch-${c[0]}"><span class="chap-n">${pad(cn)}</span><span class="chap-t">${esc(c[1])}</span></p>`;
           const items = [];
-          bl.forEach(b => { const mid = /^<section[^>]*\sid="([^"]+)"/.exec(b.html); if (!mid) return; const lab = /<h3 class="(?:q-sub|hot-question)">(.*?)<\/h3>/.exec(b.html) || /<h2 class="(?:sec-h|mind-h)"[^>]*>(.*?)(?:<span class="vh">|<\/h2>)/.exec(b.html); items.push([mid[1], lab ? lab[1].replace(/<[^>]+>/g, '') : '']); });
+          bl.forEach(b => { const mid = /^<section[^>]*\sid="([^"]+)"/.exec(b.html); if (!mid) return; const lab = /<(?:p|h3) class="(?:q-sub|hot-question)">(.*?)<\/(?:p|h3)>/.exec(b.html) || /<h2 class="(?:sec-h|mind-h)"[^>]*>(.*?)(?:<span class="vh">|<\/h2>)/.exec(b.html); items.push([mid[1], lab ? lab[1].replace(/<[^>]+>/g, '') : '']); });
           tocData.push({ id: c[0], n: pad(cn), t: c[1], items });
           let streak = 0; // pas plus de deux tuiles blanches d'affilée : la troisième est « à plat » (sans carte)
           bl.forEach(b => { if (b.tile) { if (streak >= 2) { h += b.html.replace('%%F%%', ' flat'); streak = 0; } else { h += b.html.replace('%%F%%', ''); streak++; } } else { h += b.html.replace('%%F%%', ''); streak = 0; } });
@@ -780,8 +780,7 @@ function buildSite(SITE, RAW, opts) {
         h = h.replace('%%TOC%%', tocHtml);
         if (p.sujets.length) h += `<section class="radar" aria-labelledby="radar-h"><h2 class="eyebrow" id="radar-h">${tr(`Sur le radar ${esc(dP)}`, `On ${esc(poss(P))} radar`)}</h2><ul>${p.sujets.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
         if (p.motFin) {
-          const fin = (S['libre antenne'] || []).find(r => /cro sans quoi/i.test(r.question || '') && has(r.reponse)), finM = fin ? /ce n.est plus du CRO\s*[.:]\s*(.+)$/i.exec(lines(fin.reponse).join(' ')) : null, finNote = finM ? finM[1].trim().replace(/^./, c => c.toUpperCase()) : '';
-          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="vh" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length};--L:${Math.max(...String(p.motFin).split(/\s+/).map(w => [...w].length))}"><span>${esc(p.motFin)}</span></p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>${finNote ? `<p class="mf-note">${esc(finNote)}</p>` : ''}` +
+          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="vh" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length};--L:${Math.max(...String(p.motFin).split(/\s+/).map(w => [...w].length))}"><span>${esc(p.motFin)}</span></p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>` +
             `<a class="link-arrow" href="${L('mur-de-mots/')}">${tr('Voir le mur des mots →', 'See the word wall →')}</a></section>`;
         }
         side += tbSide;

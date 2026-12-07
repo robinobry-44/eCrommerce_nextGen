@@ -758,5 +758,5 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .ftr-nav{display:flex;flex-direction:column;gap:7px}
 .nl.nl-cap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:8px 24px;padding:20px 24px}
 .nl-cap .nl-form{display:grid;gap:4px}
-@media(max-width:1000px){.ftr-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nl.nl-cap{grid-column:1/-1}}
+@media(max-width:1180px){.ftr-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nl.nl-cap{grid-column:1/-1}}
 @media(max-width:600px){.ftr-in{grid-template-columns:minmax(0,1fr)}.nl.nl-cap{grid-template-columns:minmax(0,1fr)}}

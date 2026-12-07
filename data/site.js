@@ -187,7 +187,8 @@ window.SITE = {
     "Decathlon Pro": "decathlon-pro",
     "Welyft": "welyft",
     "IAE de Lille": "iae-lille",
-    "Showroomprivé": "showroomprive"
+    "Showroomprivé": "showroomprive",
+    "Sisley": "sisley"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

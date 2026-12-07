@@ -576,7 +576,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 9,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "",                           // PHOTO À FOURNIR (images/interviews/enora-guillemot.jpg)
+    photo: "images/interviews/enora-guillemot.jpg",
     photos: [],
     lienLinkedin: "",                    // LINKEDIN À FOURNIR
     expertises: ["CRO", "Data"],

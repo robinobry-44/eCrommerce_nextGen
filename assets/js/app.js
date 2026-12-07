@@ -64,3 +64,37 @@
   var tri = params.get('tri') === 'az' ? 'prenom' : params.get('tri');
   if (sorts.length && (tri === 'prenom' || tri === 'nom')) sortBy(tri);
 })();
+
+/* Sommaire des portraits : chapitre en cours, fil de progression, menu « Aller à… » */
+(function () {
+  var nav = document.querySelector('[data-toc]');
+  if (!nav) return;
+  var det = nav.querySelector('details'), art = document.querySelector('.fiche'), fill = nav.querySelector('.toc-prog i');
+  var chs = [].slice.call(document.querySelectorAll('.chap')), nEl = nav.querySelector('.toc-n'), tEl = nav.querySelector('.toc-t');
+  var links = [].slice.call(nav.querySelectorAll('.toc-c li a')), targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var cur = -1, curLink = null, tick = false, OFF = 150;
+  function top(el) { return el.getBoundingClientRect().top; }
+  function update() {
+    tick = false;
+    var i = -1, k, j = -1;
+    for (k = 0; k < chs.length; k++) if (top(chs[k]) <= OFF) i = k;
+    if (i !== cur) {
+      cur = i;
+      nEl.textContent = i >= 0 ? chs[i].querySelector('.chap-n').textContent : '';
+      tEl.textContent = i >= 0 ? chs[i].querySelector('.chap-t').textContent : nav.getAttribute('data-start');
+    }
+    for (k = 0; k < targets.length; k++) if (targets[k] && top(targets[k]) <= OFF + 40) j = k;
+    var l = j >= 0 ? links[j] : null;
+    if (l !== curLink) { if (curLink) curLink.classList.remove('on'); if (l) l.classList.add('on'); curLink = l; }
+    var r = art.getBoundingClientRect(), p = (innerHeight * 0.55 - r.top) / (r.height - innerHeight * 0.1);
+    fill.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+  }
+  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  nav.querySelector('.toc-prev').addEventListener('click', function () { var t = chs[Math.max(0, (cur >= 0 && top(chs[cur]) < -8 ? cur : cur - 1))]; if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  nav.querySelector('.toc-next').addEventListener('click', function () { var t = chs[Math.min(chs.length - 1, cur + 1)]; if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  nav.querySelectorAll('.toc-panel a').forEach(function (a) { a.addEventListener('click', function () { det.open = false; }); });
+  document.addEventListener('click', function (e) { if (det.open && !det.contains(e.target)) det.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && det.open) { det.open = false; det.querySelector('summary').focus(); } });
+  update();
+})();

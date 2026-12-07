@@ -648,7 +648,7 @@ function buildSite(SITE, RAW, opts) {
     page({
       path: p.path, nav: 'people', ogType: 'article', published: p.date, lastmod: p.maj || p.date, priority: '0.8', image: p.photo, imageAlt: tr('Portrait de ', 'Portrait of ') + p.nom, preload: p.photo,
       crumbs: [['Talents', 'talents/'], [p.nom, p.path]],
-      title: T60(`${p.nom}, ${p.poste}`), full: true,
+      title: T60(`${p.nom}, ${p.poste}`), full: true, script: true,
       desc, ld: [profile, art, ORG],
       main: L => {
         const S = p.sections, lines = v => list(v).filter(has);
@@ -679,7 +679,7 @@ function buildSite(SITE, RAW, opts) {
           (p.citation ? `<blockquote class="tq" style="--n:${[...String(p.citation)].length + 2}"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
-        h += '<div class="wrap pbody"><div class="tgrid"><article class="fiche">';
+        h += '<div class="wrap pbody">%%TOC%%<div class="tgrid"><article class="fiche">';
         let side = '';
         // En bref (bloc court : l'intro seule)
         h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${esc(p.intro || autoIntro)}</p></section>`;
@@ -696,7 +696,7 @@ function buildSite(SITE, RAW, opts) {
           p.careerPath.forEach(c => { const ph = phaseOf(c), g = groups[groups.length - 1]; if (g && g.ph === ph) g.items.push(c); else groups.push({ ph, items: [c] }); });
           const lastC = p.careerPath[p.careerPath.length - 1];
           const longC = p.careerPath.length > 5;
-          add('parcours', `<section class="career${longC ? ' c-long' : ''}" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2>${longC ? `<div class="c-scroll"><button class="c-arr c-prev js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes précédentes', 'Previous steps')}" disabled>←</button><button class="c-arr c-next js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes suivantes', 'Next steps')}">→</button>` : ''}<ol class="c-phases" id="c-phases">` +
+          add('parcours', `<section class="career${longC ? ' c-long' : ''}" id="b-parcours" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2>${longC ? `<div class="c-scroll"><button class="c-arr c-prev js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes précédentes', 'Previous steps')}" disabled>←</button><button class="c-arr c-next js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes suivantes', 'Next steps')}">→</button>` : ''}<ol class="c-phases" id="c-phases">` +
             groups.map(g => `<li class="c-phase" style="--n:${g.items.length}"><ol class="c-steps">${g.items.map(c => `<li${c === lastC ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] || LOCAL_LOGO(c.etape) ? logo(c.etape, 54, true) : ''}<span class="c-t"><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol><p class="ph-l"><span class="hl">${esc(g.ph)}</span></p></li>`).join('') + '</ol>' + (longC ? `</div><script>(function(){var r=document.getElementById('c-phases'),w=r.parentNode,a=w.querySelector('.c-prev'),b=w.querySelector('.c-next');function st(){a.disabled=r.scrollLeft<4;b.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;w.classList.toggle('c-fits',r.scrollWidth<=r.clientWidth+4);}a.onclick=function(){r.scrollBy({left:-r.clientWidth*.6,behavior:'smooth'});};b.onclick=function(){r.scrollBy({left:r.clientWidth*.6,behavior:'smooth'});};r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();})();</script>` : '') + '</section>');
         }
         // Déclic
@@ -761,16 +761,23 @@ function buildSite(SITE, RAW, opts) {
           put(sec(esc(lbl0), T0, plain(), '', r0.question), { tile: true });
         });
         let xxlDone = !xxlHtml, cn = 0;
+        const tocData = [];
         CH.forEach(c => {
           const bl = blocks[c[0]].slice().sort((a, b) => a.ord - b.ord || a.seq - b.seq);
           if (!bl.length) return;
           if (!xxlDone && ['expertise', 'inspirations', 'vision', 'conseils'].indexOf(c[0]) >= 0) { h += xxlHtml; xxlDone = true; }
           cn++;
           h += `<p class="chap" id="ch-${c[0]}"><span class="chap-n">${pad(cn)}</span><span class="chap-t">${esc(c[1])}</span></p>`;
+          const items = [];
+          bl.forEach(b => { const mid = /^<section[^>]*\sid="([^"]+)"/.exec(b.html); if (!mid) return; const lab = /<h3 class="(?:q-sub|hot-question)">(.*?)<\/h3>/.exec(b.html) || /<h2 class="(?:sec-h|mind-h)"[^>]*>(.*?)(?:<span class="vh">|<\/h2>)/.exec(b.html); items.push([mid[1], lab ? lab[1].replace(/<[^>]+>/g, '') : '']); });
+          tocData.push({ id: c[0], n: pad(cn), t: c[1], items });
           let streak = 0; // pas plus de deux tuiles blanches d'affilée : la troisième est « à plat » (sans carte)
           bl.forEach(b => { if (b.tile) { if (streak >= 2) { h += b.html.replace('%%F%%', ' flat'); streak = 0; } else { h += b.html.replace('%%F%%', ''); streak++; } } else { h += b.html.replace('%%F%%', ''); streak = 0; } });
         });
         if (!xxlDone) h += xxlHtml;
+        // Sommaire « Aller à… » (menu repliable collé sous l'en-tête + fil de progression de lecture)
+        const tocHtml = tocData.length >= 3 ? `<nav class="toc" data-toc data-start="${esc(tr('Début du portrait', 'Start of the portrait'))}" aria-label="${tr('Sommaire du portrait', 'Portrait contents')}"><div class="toc-bar"><details class="toc-d"><summary class="toc-btn"><span aria-hidden="true">☰</span> ${tr('Aller à…', 'Jump to…')}</summary><div class="toc-panel"><p class="toc-h">${tr('Aller à une question', 'Jump to a question')}</p>${tocData.map(c => `<div class="toc-c"><h2><a href="#ch-${c.id}"><s>${c.n}</s>${esc(c.t)}</a></h2>${c.items.length ? `<ul>${c.items.map(it => `<li><a href="#${it[0]}">${it[1]}</a></li>`).join('')}</ul>` : ''}</div>`).join('')}</div></details><span class="toc-cur">${tr('Vous lisez :', 'Reading:')} <b><span class="toc-n"></span> <span class="toc-t">${esc(tr('Début du portrait', 'Start of the portrait'))}</span></b></span><span class="toc-arr js-only"><button type="button" class="toc-prev" aria-label="${tr('Chapitre précédent', 'Previous chapter')}">←</button><button type="button" class="toc-next" aria-label="${tr('Chapitre suivant', 'Next chapter')}">→</button></span></div><div class="toc-prog" aria-hidden="true"><i></i></div></nav>` : '';
+        h = h.replace('%%TOC%%', tocHtml);
         if (p.sujets.length) h += `<section class="radar" aria-labelledby="radar-h"><h2 class="eyebrow" id="radar-h">${tr(`Sur le radar ${esc(dP)}`, `On ${esc(poss(P))} radar`)}</h2><ul>${p.sujets.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
         if (p.motFin) {
           const fin = (S['libre antenne'] || []).find(r => /cro sans quoi/i.test(r.question || '') && has(r.reponse)), finM = fin ? /ce n.est plus du CRO\s*[.:]\s*(.+)$/i.exec(lines(fin.reponse).join(' ')) : null, finNote = finM ? finM[1].trim().replace(/^./, c => c.toUpperCase()) : '';

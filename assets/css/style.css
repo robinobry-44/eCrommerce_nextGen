@@ -857,3 +857,6 @@ mark.u{background:var(--hl);color:inherit;padding:.04em .14em;margin:0 -.04em;bo
 .rwl-top .rel,.insp-i .rel,.rwl-m .rel{display:inline-block;width:fit-content;justify-self:start;margin:0}
 .rwl-m h3{margin-top:2px}
 @media(max-width:520px){.insp-i,.rwl-m{grid-template-columns:auto minmax(0,1fr);gap:12px}.rwl-thumb,.rwl-ph{width:96px;height:128px}.insp-i .av{width:84px!important;height:84px!important;font-size:28px!important}}
+/* Inspirations : pas de cadre dans la tuile (trop d'encadrés), étiquette plus discrète */
+.insp-i,.rwl-m{border:0;background:none;padding:6px 0;border-radius:0}
+.insp-i p.rel,.rwl-m .rel{font-size:12px;line-height:1.5;padding:2px 9px}

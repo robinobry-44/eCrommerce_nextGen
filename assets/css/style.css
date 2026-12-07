@@ -742,3 +742,8 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .nl-cap .btn{padding:9px 14px;font-size:14px}
 .nl-cap .nl-note{margin-top:4px}
 @media(max-width:700px){.nl.nl-cap{flex-basis:100%}}
+/* Pied de page : croco au micro posé sur un filet, liens en colonne */
+.ftr-logo{display:flex;align-items:flex-end;gap:12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;border-bottom:1px solid var(--line);padding-right:12px}
+.ftr-logo img{width:130px;height:auto;display:block}
+.ftr-logo span{padding-bottom:14px}
+.ftr-nav{flex-direction:column;gap:8px}

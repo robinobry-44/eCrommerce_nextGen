@@ -754,7 +754,7 @@ function buildSite(SITE, RAW, opts) {
         // Sections libres
         const KNOWN = ['parcours', 'declic', 'mindset', 'conseil'];
         const VARIANT = k => /sans filtre|hot take|personne n.ose/.test(k) ? 'hot' : /mythe/.test(k) ? 'myth' : /waouh|aie/.test(k) ? 'duel' : /kpi/.test(k) ? 'kpi' : /reussite|surprise|defi|echec|erreur/.test(k) ? 'figs' : '';
-        Object.keys(S).filter(k => KNOWN.indexOf(k) < 0).forEach(k => {
+        Object.keys(S).filter(k => KNOWN.indexOf(k) < 0 && !(p.outils.length && /^sa stack$/.test(k))).forEach(k => {
           const items = S[k].filter(r => has(r.reponse) && !r._fused && !(/cro sans quoi/i.test(r.question || '') && k === 'libre antenne'));
           if (k === 'hottake') { hotTake(); return; }
           if (!items.length) return;

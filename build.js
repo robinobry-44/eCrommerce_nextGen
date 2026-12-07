@@ -173,8 +173,8 @@ function buildSite(SITE, RAW, opts) {
       marques: list(it.marques).filter(has).map(canon), marque: it.marque || '',
       outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '' })),
       mentors: list(it.mentors).map(m => typeof m === 'string' ? { nom: m } : m).filter(m => m && has(m.nom))
-        .map(m => ({ nom: canon(m.nom), expertise: m.expertise || '', citation: m.citation || '', organisation: has(m.organisation) ? canon(m.organisation) : '', lienLinkedin: m.lienLinkedin || '', photo: checkImg(m.photo, m.nom), relation: REL[norm(m.relation)] ? norm(m.relation) : 'inspired_by' })),
-      ressources: list(it.ressources).filter(r => r && has(r.titre)).map(r => ({ titre: String(r.titre).trim(), type: TYPES[norm(r.type)] ? norm(r.type) : 'website', auteur: r.auteur || '', lien: r.lien || '', image: checkImg(r.image, r.titre), raison: r.raison || '', relation: REL[norm(r.relation)] ? norm(r.relation) : 'mentions' })),
+        .map(m => ({ nom: canon(m.nom), expertise: m.expertise || '', citation: m.citation || '', organisation: has(m.organisation) ? canon(m.organisation) : '', lienLinkedin: m.lienLinkedin || '', liens: list(m.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), photo: checkImg(m.photo, m.nom), relation: REL[norm(m.relation)] ? norm(m.relation) : 'inspired_by' })),
+      ressources: list(it.ressources).filter(r => r && has(r.titre)).map(r => ({ titre: String(r.titre).trim(), type: TYPES[norm(r.type)] ? norm(r.type) : 'website', auteur: r.auteur || '', lien: r.lien || '', liens: list(r.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), image: checkImg(r.image, r.titre), raison: r.raison || '', relation: REL[norm(r.relation)] ? norm(r.relation) : 'mentions' })),
       sujets: list(it.sujets).filter(has),
       methode: it.methode && list(it.methode.etapes).length ? it.methode : null,
       aRetenir: it.aRetenir && list(it.aRetenir.points).length ? it.aRetenir : null,
@@ -659,7 +659,7 @@ function buildSite(SITE, RAW, opts) {
         const STOPW = /^(les|des|que|qui|une|sur|dans|pour|par|est|pas|ton|tes|ses|son|aux|avec|vos|nos|elle|lui|ils|mon|mes|the|and)$/;
         const toks = s => norm(strip(s)).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => (w.length >= 3 || /^\d+$/.test(w)) && !STOPW.test(w)).map(w => w.slice(0, 4));
         const redundant = (a, b) => { const A = toks(a || ''), B = toks(b || ''); if (!A.length || !B.length) return false; return A.filter(w => B.indexOf(w) >= 0).length / Math.min(A.length, B.length) >= .6; };
-        const bid = t => 'b-' + slugify(strip(t)).slice(0, 48);
+        const usedIds = {}, bid = t => { const b0 = 'b-' + slugify(strip(t)).slice(0, 48); usedIds[b0] = (usedIds[b0] || 0) + 1; return usedIds[b0] > 1 ? b0 + '-' + usedIds[b0] : b0; };
         const sec = (lbl, title, body, cls, rq) => `<section class="sec${cls ? ' ' + cls : ''}%%F%%" id="${bid(title)}"><div class="sec-l">${lbl && !redundant(lbl, title) && !redundant(lbl, rq) ? `<p class="eyebrow pinkd">${lbl}</p>` : ''}${rq && !/^libre antenne$/i.test(rq) && !redundant(rq, title) ? `<p class="q-sub">${esc(rq)}</p>` : ''}<h2 class="sec-h">${title}</h2></div><div class="sec-b">${body}</div></section>`;
         const q = () => ''; // la question (pastille violette) est affichée par sec(), avant le titre
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
@@ -725,16 +725,25 @@ function buildSite(SITE, RAW, opts) {
             `</div><a class="link-arrow" href="${L('inspirations/')}#toolbox">${tr('Les outils des autres talents →', 'The other talents\' tools →')}</a></section>`;
         }
         // Inspirations
+        // Inspirations et contenus : 1-2 éléments = « affiches » (image en grand) ; 3 ou plus = une vedette + une liste. Liens multiples = puces (la première est la principale).
+        const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), media: tr('Lire', 'Read') };
+        const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
+        const ibGrid = items => { const n = items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? (k === 0 ? ' ib-hero' : ' ib-row') : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
         if (p.mentors.length) {
-          add('inspirations', sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
+          const items = p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
-            return `<div class="insp-i">${avatar(m.nom, m.photo, 112, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3>${SHOWREL[m.relation] ? `<p class="rel">${REL[m.relation].tag}</p>` : ''}` +
-              ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
-              (m.citation ? `<p>${esc(m.citation)}</p>` : '') + `<a class="mono small" href="${esc(m.lienLinkedin || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></div>`;
-          }).join('')}</div>`, 'sec-insp'), { ord: 5 });
+            const links = [{ label: tr('LinkedIn', 'LinkedIn'), url: m.lienLinkedin || liSearch(m.nom), attrs: ` data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}"` }].concat(m.liens.map(l => ({ label: l.label || tr('Site', 'Website'), url: l.url })));
+            return { kind: 'm', img: avatar(m.nom, m.photo, 112, L), top: SHOWREL[m.relation] ? `<span class="rel">${REL[m.relation].tag}</span>` : '', title: fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`, sub: [m.expertise, m.organisation].filter(Boolean).map(esc).join(' · '), quote: esc(m.citation), links };
+          });
+          add('inspirations', sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), ibGrid(items), 'sec-insp'), { ord: 5 });
         }
         if (p.ressources.length) {
-          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`}<div class="rwl-b"><div class="rwl-top"><span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}</div><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}</div></div>`; }).join('')}</div>`), { ord: 6 });
+          const items = p.ressources.map(r => {
+            const ro = resOf(r.titre);
+            const links = (r.lien ? [{ label: IB_LINK[r.type] || tr('Voir', 'View'), url: r.lien }] : []).concat(r.liens.map(l => ({ label: l.label || tr('Voir', 'View'), url: l.url })));
+            return { kind: 'r', img: r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`, top: `<span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}`, title: `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`, sub: esc(r.auteur), quote: r.raison ? `${OQ}${esc(r.raison)}${CQ}` : '', links };
+          });
+          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), ibGrid(items)), { ord: 6 });
         }
         // Hot take (structuré : Oui / Non)
         const hotTake = () => (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {

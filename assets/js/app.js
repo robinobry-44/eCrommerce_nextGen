@@ -48,14 +48,19 @@
     $$('.pgrid').forEach(function (g) {
       var cards = Array.prototype.slice.call(g.querySelectorAll('[data-item]')), tail = Array.prototype.slice.call(g.children).filter(function (c) { return cards.indexOf(c) < 0; });
       cards.sort(function (a, b) {
-        return mode === 'az' ? (a.getAttribute('data-nom') || '').localeCompare(b.getAttribute('data-nom') || '', 'fr') : (+a.getAttribute('data-num') || 0) - (+b.getAttribute('data-num') || 0);
+        if (mode === 'prenom' || mode === 'nom') {
+          var k = mode === 'prenom' ? 'data-prenom' : 'data-fam', k2 = mode === 'prenom' ? 'data-fam' : 'data-prenom';
+          return (a.getAttribute(k) || '').localeCompare(b.getAttribute(k) || '', 'fr') || (a.getAttribute(k2) || '').localeCompare(b.getAttribute(k2) || '', 'fr');
+        }
+        return (+a.getAttribute('data-num') || 0) - (+b.getAttribute('data-num') || 0);
       });
       cards.concat(tail).forEach(function (c) { g.appendChild(c); });
     });
     sorts.forEach(function (b) { var on = b.getAttribute('data-sort') === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    try { var u = new URLSearchParams(location.search); if (mode === 'az') u.set('tri', 'az'); else u.delete('tri'); history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file:// */ }
+    try { var u = new URLSearchParams(location.search); if (mode === 'prenom' || mode === 'nom') u.set('tri', mode); else u.delete('tri'); history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file:// */ }
   }
   sorts.forEach(function (b) { b.addEventListener('click', function () { sortBy(b.getAttribute('data-sort')); }); });
   render();
-  if (sorts.length && params.get('tri') === 'az') sortBy('az');
+  var tri = params.get('tri') === 'az' ? 'prenom' : params.get('tri');
+  if (sorts.length && (tri === 'prenom' || tri === 'nom')) sortBy(tri);
 })();

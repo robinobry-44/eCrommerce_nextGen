@@ -298,7 +298,7 @@ window.INTERVIEWS = [
     ],
     mentors: [],
     ressources: [
-      { titre: "Le podcast de Pauline Laigneau", type: "podcast", auteur: "Pauline Laigneau", lien: "", image: "images/logos/pauline.webp", raison: "Je consomme beaucoup de contenus secteur : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large.", relation: "follows" },
+      { titre: "Le podcast de Pauline Laigneau", type: "podcast", auteur: "Pauline Laigneau", lien: "https://soundcloud.com/pauline-laigneau", image: "images/logos/pauline.webp", raison: "Je consomme beaucoup de contenus secteur : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large.", relation: "follows" },
       { titre: "Journal du Luxe", type: "media", auteur: "", lien: "", image: "", raison: "Prendre de la hauteur permet de nourrir ses réflexions et de mieux comprendre les enjeux business de son entreprise.", relation: "follows" }
     ],
     sujets: ["IA", "Recherche utilisateur", "Organisation", "Luxe"],

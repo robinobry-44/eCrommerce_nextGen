@@ -43,6 +43,7 @@ window.SITE = {
     referral: "https://buttondown.com/refer/RobinCRO",
     surtitre: "Newsletter · bientôt",
     titre: "La newsletter arrive bientôt",
+    texteCourt: "Inscris-toi pour recevoir le premier numéro et les nouveaux portraits.",
     texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen.",
     bouton: "Rejoindre la liste d'attente",
     merci: "C'est noté, tu es sur la liste d'attente ! Pense à vérifier ta boîte mail (et tes spams) pour confirmer ton inscription."
@@ -63,6 +64,7 @@ window.SITE = {
   seuilPageOutil: 2,
 
   footer: {
+    signature: "Imaginé par",                // suivi du nom de l'auteur, lié à son LinkedIn
     gauche: "#eCROmmerce NextGen — une série de Robin Aubry, CRO · UX · E-commerce @ Air360",
     droite: "#Stay Tuned · prochain portrait à venir…"
   },

@@ -730,3 +730,15 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .final.fin-tally h2{font-size:clamp(30px,3.2vw,44px)}
 @media(max-width:1100px){.final.fin-tally{grid-template-columns:auto minmax(0,1fr)}}
 @media(max-width:900px){.final.fin-tally{grid-template-columns:minmax(0,1fr)}.final.fin-tally .fcroc{width:150px}}
+/* Pied de page : liens + signature à gauche, capsule newsletter à droite */
+.ftr-in{align-items:flex-start;justify-content:space-between}
+.ftr-l{display:grid;gap:14px;justify-items:start;flex:1 1 320px}
+.ftr-by{color:var(--mut);margin:0}.ftr-by a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.nl.nl-cap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;flex:0 1 400px;padding:20px 22px;border-radius:20px;margin:0}
+.nl-cap .nl-h{font-size:20px}
+.nl-cap .nl-txt{gap:4px}.nl-cap .nl-txt p{font-size:14px;margin:0}
+.nl-cap .eyebrow{font-size:11px}
+.nl-cap .nl-field input{min-height:40px;padding:9px 12px;font-size:15px}
+.nl-cap .btn{padding:9px 14px;font-size:14px}
+.nl-cap .nl-note{margin-top:4px}
+@media(max-width:700px){.nl.nl-cap{flex-basis:100%}}

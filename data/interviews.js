@@ -503,7 +503,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 8,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "",                           // À FOURNIR : photo détourée (initiales en attendant)
+    photo: "images/interviews/fahd-gueddi.jpg", // source 200×200 : une photo plus grande serait plus nette
     photos: [],
     lienLinkedin: "",                    // À FOURNIR
     expertises: ["CRO", "Data", "E-commerce"],

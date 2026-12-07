@@ -346,6 +346,8 @@ function buildSite(SITE, RAW, opts) {
   }
   // Picto local (images/logos/<nom>.webp, le même que sur l'accueil) prioritaire sur le favicon
   const LOCAL_LOGOS = {}; ((SITE.ressourcesAccueil || {}).outils || []).concat((SITE.ressourcesAccueil || {}).contenus || []).forEach(o => { LOCAL_LOGOS[norm(canon(o[0]))] = o[1]; });
+  // Logos fournis par Robin (images/logos/<fichier>.webp), hors tuiles de l'accueil
+  Object.keys(SITE.logosLocaux || {}).forEach(k => { LOCAL_LOGOS[norm(canon(k))] = SITE.logosLocaux[k]; });
   let CUR_L = null; // L de la page en cours (chemins relatifs en mode --local)
   const LOCAL_LOGO = name => { const f = LOCAL_LOGOS[norm(canon(name))]; return f && CUR_L ? CUR_L.a('images/logos/' + f + '.webp') : ''; };
   function logo(name, size, deco) {

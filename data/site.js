@@ -160,6 +160,13 @@ window.SITE = {
     "Similarweb": "Veille concurrentielle"
   },
 
+  // LOGOS LOCAUX : nom officiel (outil, école ou entreprise) → fichier images/logos/<fichier>.webp. Prioritaires sur les logos récupérés par domaine.
+  logosLocaux: {
+    "Google Analytics": "google-analytics",
+    "KEDGE": "kedge",
+    "ISCID-CO": "iscid-co"
+  },
+
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
   logos: {
     "Sport 2000": "sport2000.fr",

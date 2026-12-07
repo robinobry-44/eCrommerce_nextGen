@@ -767,3 +767,14 @@ main>section.band:last-child:has(.final){padding-bottom:32px}
 .ftr-by a{font-weight:500}
 .ftr-nav a{font-weight:400;color:var(--ink)}
 .nl-cap .nl-h{font-weight:700}
+/* Formulaire « Proposer un talent » en un clic */
+.sg{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:640px}
+.sg input[type=url]{flex:1.4 1 240px}.sg input[type=email]{flex:1 1 180px}
+.sg .btn{flex:none}
+.sg-ok,.sg-err{flex-basis:100%;margin:4px 0 0;font-weight:600}
+.final .sg-ok{color:#FF8DB8}.final .sg-err a{color:inherit}
+.sg-card{max-width:680px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);box-shadow:var(--sh);display:grid;gap:12px}
+.sg-card input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;min-height:44px}
+.sg-card .sg-ok{color:var(--pinkd)}
+.final form.sg{max-width:640px}
+.final .sg input[type=url]{flex:1.4 1 220px}.final .sg input[type=email]{flex:1 1 170px}

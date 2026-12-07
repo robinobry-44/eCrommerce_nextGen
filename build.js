@@ -64,6 +64,25 @@ function buildSite(SITE, RAW, opts) {
   const COMMU = SITE.communaute !== false; // false = tout ce qui concerne la communauté WhatsApp est masqué
   const EMAIL = SITE.email || '';
   const TALLY = SITE.tally || '';
+  const W3F = SITE.web3formsKey || '';
+  // Formulaire « Proposer un talent » en un clic : URL LinkedIn + email facultatif, envoyé à Web3Forms (mail à l'auteur).
+  // Sans clé Web3Forms, repli sur la fenêtre Tally (URL transmise en champ caché).
+  let SG_N = 0;
+  const suggestForm = (pos) => { const n = ++SG_N; return `<form class="sg" data-pos="${pos}"><label class="vh" for="sg-li-${n}">${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}</label>` +
+    `<input id="sg-li-${n}" name="linkedin" type="url" required inputmode="url" placeholder="${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}" pattern="https?://([a-zA-Z]+\\.)?linkedin\\.com/.+" title="${tr('Une adresse de profil LinkedIn, par ex. https://www.linkedin.com/in/prenom-nom/', 'A LinkedIn profile URL')}">` +
+    `<label class="vh" for="sg-em-${n}">${tr('Ton email (facultatif)', 'Your email (optional)')}</label><input id="sg-em-${n}" name="email" type="email" autocomplete="email" placeholder="${tr('Ton email (facultatif)', 'Your email (optional)')}">` +
+    `<input type="checkbox" name="botcheck" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">` +
+    `<button class="btn" type="submit" data-umami-event="proposer-talent-envoi" data-umami-event-position="${pos}">${tr('Proposer →', 'Suggest →')}</button>` +
+    `<p class="sg-ok" role="status" aria-live="polite" hidden>${tr("Merci, c'est noté ! On va aller à sa rencontre.", "Thanks, noted! We'll reach out.")}</p>` +
+    `<p class="sg-err" role="alert" hidden>${tr("Oups, l'envoi n'a pas marché. Réessaie ou écris à", 'Oops, sending failed. Try again or write to')} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p></form>`; };
+  const SUGGEST_JS = `<script>(function(){var K=${JSON.stringify(W3F)},T=${JSON.stringify(TALLY)};` +
+    `if(!K&&T){var s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';s.async=true;document.body.appendChild(s);}` +
+    `document.querySelectorAll('form.sg').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var li=f.elements.linkedin.value.trim(),em=f.elements.email.value.trim();` +
+    `if(!K){if(T&&window.Tally&&Tally.openPopup)Tally.openPopup(T,{layout:'modal',width:480,hideTitle:true,overlay:true,hiddenFields:{linkedin:li}});else if(T)location.href='https://tally.so/r/'+T+'?linkedin='+encodeURIComponent(li);return;}` +
+    `var b=f.querySelector('button');b.disabled=true;f.querySelector('.sg-err').hidden=true;` +
+    `fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:K,subject:'Nouveau talent proposé sur NextGen',from_name:'eCROmmerce NextGen',linkedin:li,email:em||'non renseigné',replyto:em||undefined,page:location.pathname,botcheck:f.elements.botcheck.checked})})` +
+    `.then(function(r){return r.json();}).then(function(d){if(!d.success)throw 0;[].forEach.call(f.querySelectorAll('input,button'),function(x){x.hidden=true;});f.querySelector('.sg-ok').hidden=false;})` +
+    `.catch(function(){b.disabled=false;f.querySelector('.sg-err').hidden=false;});});});})();</script>`;
   const TALLY_SRC = TALLY ? `https://tally.so/embed/${TALLY}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1` : '';
   const TALLY_JS = `<script>(function(){var d=document,w='https://tally.so/widgets/embed.js',v=function(){if(typeof Tally!=='undefined')Tally.loadEmbeds();else d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function(e){e.src=e.dataset.tallySrc;});};if(typeof Tally!=='undefined')v();else if(!d.querySelector('script[src="'+w+'"]')){var s=d.createElement('script');s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}})();</script>`;
   const tallyFrame = (title, h) => `<div class="tally-card"><iframe data-tally-src="${TALLY_SRC}" loading="lazy" width="100%" height="${h || 470}" frameborder="0" marginheight="0" marginwidth="0" title="${esc(title)}"></iframe></div>`;
@@ -564,8 +583,7 @@ function buildSite(SITE, RAW, opts) {
       // Proposer un talent
       if (EMAIL) h += `<section class="band pt0" aria-labelledby="fin-h"><div class="wrap"><div class="final"><img class="fcroc" src="${L.a('images/mascottes/m-loupe.webp')}" alt="${tr('La mascotte crocodile cherche le prochain talent à la loupe', 'The crocodile mascot looking for the next talent with a magnifying glass')}" width="360" height="313" loading="lazy" decoding="async">` +
         `<div><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h2 id="fin-h">${tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h2><p>${tr("Tu connais une future pépite du CRO ou de l'e-commerce ?<br>Envoie son profil LinkedIn : la prochaine Next Gen est peut-être déjà dans ton réseau.", 'Know a rising star in CRO or e-commerce? Send their LinkedIn profile: the next Next Gen may already be in your network.')}</p>` +
-        `<form class="js-tally" action="${L('proposer-un-talent/')}" method="get"><label class="vh" for="f-li">${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}</label><input id="f-li" name="linkedin" type="url" required placeholder="${tr('URL LinkedIn du talent', "The talent's LinkedIn URL")}"><button class="btn" type="submit" data-umami-event="cta-proposer" data-umami-event-position="accueil-fin">${tr('Proposer →', 'Suggest →')}</button></form></div>` + (TALLY ? `<script>(function(){var f=document.querySelector('form.js-tally');if(!f)return;var id=${JSON.stringify(TALLY)},w='https://tally.so/widgets/embed.js';var s=document.createElement('script');s.src=w;s.async=true;document.body.appendChild(s);` +
-          `f.addEventListener('submit',function(e){var v=f.elements.linkedin.value.trim();e.preventDefault();if(window.Tally&&Tally.openPopup){Tally.openPopup(id,{layout:'modal',width:480,hideTitle:true,overlay:true,emoji:{text:'🐊',animation:'wave'},hiddenFields:{linkedin:v}});}else{location.href='https://tally.so/r/'+id+'?linkedin='+encodeURIComponent(v);}});})();</script>` : '') + '</div></div></section>';
+        suggestForm('accueil-fin') + '</div>' + SUGGEST_JS + '</div></div></section>';
       return h;
     }
   });
@@ -920,17 +938,7 @@ function buildSite(SITE, RAW, opts) {
       const subj = tr('Proposition de talent NextGen', 'NextGen talent suggestion');
       return `<section class="page-head"><p class="eyebrow">${tr('Proposer un talent', 'Suggest a talent')}</p><h1>${tr('Qui sera la prochaine <span class="hl">Next Gen ?</span>', 'Who will be the next <span class="hl">Next Gen?</span>')}</h1>` +
         `<p class="lead">${ENG ? `Know a rising star in CRO or e-commerce? Send their LinkedIn profile to ${esc(first(AUTHOR.nom))}, who will reach out to them.` : `Vous connaissez une future pépite du CRO ou de l'e-commerce ? Envoyez son profil LinkedIn à ${esc(first(AUTHOR.nom))}, qui ira à sa rencontre.`}</p></section>` +
-        (TALLY ? tallyFrame(tr('Formulaire : proposer un talent', 'Form: suggest a talent'), 260).replace('class="tally-card"', 'class="tally-card tally-page"') + `<p class="note">${tr('Une question ? Écrivez directement à', 'A question? Write directly to')} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>` +
-          `<script>(function(){var v=new URLSearchParams(location.search).get('linkedin');if(!v)return;var f=document.querySelector('iframe[data-tally-src]');f.setAttribute('data-tally-src',f.getAttribute('data-tally-src')+'&linkedin='+encodeURIComponent(v));})();</script>` + TALLY_JS :
-`<form class="suggest" action="mailto:${esc(EMAIL)}?subject=${encodeURIComponent(subj)}" method="post" enctype="text/plain" data-to="${esc(EMAIL)}" data-subject="${esc(subj)}">` +
-        `<label for="s-li">${tr('Profil LinkedIn du talent', "The talent's LinkedIn profile")} <span class="req">*</span></label><input id="s-li" name="linkedin" type="url" required inputmode="url" placeholder="https://www.linkedin.com/in/…" pattern="https?://([a-zA-Z]+\\.)?linkedin\\.com/.+" title="${tr('Une adresse de profil LinkedIn, par ex. https://www.linkedin.com/in/prenom-nom/', 'A LinkedIn profile URL, e.g. https://www.linkedin.com/in/first-last/')}">` +
-        `<label for="s-why">${tr('Pourquoi cette personne ?', 'Why this person?')} <span class="opt">${tr('facultatif', 'optional')}</span></label><textarea id="s-why" name="pourquoi" rows="4"></textarea>` +
-        `<label for="s-name">${tr('Votre nom', 'Your name')} <span class="opt">${tr('facultatif', 'optional')}</span></label><input id="s-name" name="nom" type="text" autocomplete="name">` +
-        `<button class="btn" type="submit" data-umami-event="proposer-talent-envoi">${tr('Envoyer la proposition →', 'Send the suggestion →')}</button>` +
-        `<p class="note">${tr('Le bouton ouvre votre messagerie avec le message prérempli : il ne reste qu\'à l\'envoyer. Vous pouvez aussi écrire directement à', 'The button opens your email app with the message ready: just hit send. You can also write directly to')} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p></form>` +
-        `<script>(function(){var f=document.currentScript.previousElementSibling;f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return (f.elements[n].value||'').trim();};` +
-        `var b=${JSON.stringify(tr('Profil LinkedIn : ', 'LinkedIn profile: '))}+g('linkedin')+(g('pourquoi')?'\\n\\n'+${JSON.stringify(tr('Pourquoi : ', 'Why: '))}+g('pourquoi'):'')+(g('nom')?'\\n\\n'+${JSON.stringify(tr('Proposé par : ', 'Suggested by: '))}+g('nom'):'');` +
-        `location.href='mailto:'+f.getAttribute('data-to')+'?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(b);});var v=new URLSearchParams(location.search).get('linkedin');if(v)f.elements.linkedin.value=v;})();</script>`);
+        `<div class="sg-card">${suggestForm('page-proposer')}<p class="note">${tr('Ton email sert seulement à te recontacter si besoin. Une question ? Écris à', 'Your email is only used to get back to you. A question? Write to')} <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p></div>` + SUGGEST_JS;
     }
   });
 

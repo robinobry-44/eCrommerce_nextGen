@@ -176,7 +176,7 @@ span.logo{display:inline-grid;place-items:center;background:#fff;border:1px soli
 /* bloc Premier job de l'accueil */
 .jobs-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 0;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .jin{display:grid;justify-items:start;gap:12px}
-.jcroc{width:clamp(150px,15vw,210px);height:auto;display:block;margin:6px 0 0 auto;transform:translateX(12%)}
+.jcroc{width:clamp(150px,15vw,210px);height:auto;display:block;margin:6px clamp(24px,4vw,60px) 0 auto}
 .jlist{display:grid;gap:10px;padding-bottom:clamp(24px,4vw,44px);align-self:center}
 .jlist ul{display:grid;gap:10px}
 .job.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}

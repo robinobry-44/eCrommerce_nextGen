@@ -64,7 +64,7 @@ window.SITE = {
   seuilPageOutil: 2,
 
   footer: {
-    signature: "Imaginé par",                // suivi du nom de l'auteur, lié à son LinkedIn
+    signature: "Derrière le micro :",                // suivi du nom de l'auteur, lié à son LinkedIn
     gauche: "#eCROmmerce NextGen — une série de Robin Aubry, CRO · UX · E-commerce @ Air360",
     droite: "#Stay Tuned · prochain portrait à venir…"
   },

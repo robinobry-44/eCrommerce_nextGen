@@ -465,9 +465,9 @@ function buildSite(SITE, RAW, opts) {
       `<nav class="links" aria-label="${tr('Navigation principale', 'Main navigation')}">${NAV.map(n => `<a href="${L(n[1])}"${o.nav === n[0] ? ' class="on" aria-current="page"' : ''}>${esc(n[2])}</a>`).join('')}</nav>` +
       (EMAIL ? `<a class="btn sm" href="${L('proposer-un-talent/')}" data-umami-event="cta-proposer" data-umami-event-position="header"${o.nav === 'proposer' ? ' aria-current="page"' : ''}>${tr('Proposer', 'Suggest')}<span class="long">${tr('&nbsp;un talent', '&nbsp;a talent')}</span> →</a>` : '') + `</div></header>\n` +
       `<main id="main">\n${o.full ? main : wrapMain(main, o, L)}\n</main>\n` +
-      `<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-l"><a class="ftr-logo" href="${L('')}"><img src="${L.a('images/mascottes/m-micro.webp')}" alt="" width="480" height="376" loading="lazy"><span>${esc(NAME)}</span></a>` +
+      `<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-l"><a class="ftr-logo" href="${L('')}"><img src="${L.a('images/mascottes/m-micro.webp')}" alt="" width="480" height="376" loading="lazy"></a>` +
+      `<p class="ftr-name">${esc(NAME)}</p><p class="ftr-by">${esc(f.signature || 'Derrière le micro :')} ${LINKS.linkedin ? `<a href="${esc(LINKS.linkedin)}" target="_blank" rel="noopener" data-umami-event="footer-linkedin">${esc(AUTHOR.nom || 'Robin Aubry')}</a>` : esc(AUTHOR.nom || 'Robin Aubry')}</p></div>` +
       `<nav class="ftr-nav" aria-label="${tr('Pied de page', 'Footer')}">${FOOTLINKS.map(l => `<a href="${L(l[0])}">${esc(l[1])}</a>`).join('')}</nav>` +
-      `<p class="ftr-by">${esc(f.signature || 'Imaginé par')} ${LINKS.linkedin ? `<a href="${esc(LINKS.linkedin)}" target="_blank" rel="noopener" data-umami-event="footer-linkedin">${esc(AUTHOR.nom || 'Robin Aubry')}</a>` : esc(AUTHOR.nom || 'Robin Aubry')}</p></div>` +
       `${o.noindex ? '' : nlBlock()}</div></footer>\n` +
       (o.script ? `<script src="${L.a('assets/js/app.js')}${VER}" defer></script>\n` : '') + '</body>\n</html>\n';
     FILES[o.file ? (ENG ? 'en/' : '') + o.file : FPATH + 'index.html'] = html;

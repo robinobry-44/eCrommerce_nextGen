@@ -357,7 +357,8 @@ window.INTERVIEWS = [
     outils: [
       { nom: "Figma", usage: "Cartographier les parcours et les nombreuses pages qui les composent" },
       { nom: "Piano Analytics", usage: "Avec les web analysts, une source inépuisable d'apprentissages ; l'extension Chrome donne les données d'une page en un clic" },
-      { nom: "AB Tasty", usage: "Des petits tests nécessitant peu de développement" }
+      { nom: "AB Tasty", usage: "Des petits tests nécessitant peu de développement" },
+      { nom: "Simulateur de téléphone (extension Chrome)", usage: "Visualiser les pages web sous un vrai format mobile, même si ça ne vaut pas un vrai test mobile ; sa capture d'écran sert à partager avec les collègues ou à faire des présentations avec le mockup mobile" }
     ],
     mentors: [
       { nom: "Jérémie Cayla", relation: "mentor", expertise: "", organisation: "Bonduelle", citation: "Mon tuteur d'alternance en master, qui m'a permis de comprendre que j'avais trouvé ma voie. C'est avec lui que j'ai commencé à apprendre le rôle d'expert digital.", lienLinkedin: "", photo: "images/inspirations/jeremie-cayla.jpg" }

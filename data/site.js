@@ -168,7 +168,8 @@ window.SITE = {
     "Claude Design": "IA · Design",
     "Power BI": "Business Intelligence",
     "Excel": "Tableur",
-    "Similarweb": "Veille concurrentielle"
+    "Similarweb": "Veille concurrentielle",
+    "Simulateur de téléphone (extension Chrome)": "Extension Chrome"
   },
 
   // LOGOS LOCAUX : nom officiel (outil, école ou entreprise) → fichier images/logos/<fichier>.webp. Prioritaires sur les logos récupérés par domaine.

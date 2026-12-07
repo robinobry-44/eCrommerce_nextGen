@@ -725,3 +725,8 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .tally-page{max-width:620px;margin-top:8px}
 @media(max-width:1100px){.final.fin-tally{grid-template-columns:auto minmax(0,1fr)}.final.fin-tally .tally-card{grid-column:1/-1;margin-top:-8px}}
 @media(max-width:900px){.final.fin-tally{grid-template-columns:minmax(0,1fr)}.final.fin-tally .tally-card{grid-column:auto;margin:0}.final.fin-tally .fcroc{order:3}}
+.final.fin-tally{grid-template-columns:auto minmax(0,1fr) minmax(300px,400px);gap:clamp(16px,3vw,40px)}
+.final.fin-tally .fcroc{width:clamp(150px,13vw,200px)}
+.final.fin-tally h2{font-size:clamp(30px,3.2vw,44px)}
+@media(max-width:1100px){.final.fin-tally{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:900px){.final.fin-tally{grid-template-columns:minmax(0,1fr)}.final.fin-tally .fcroc{width:150px}}

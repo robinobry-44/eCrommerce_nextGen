@@ -762,3 +762,8 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 @media(max-width:600px){.ftr-in{grid-template-columns:minmax(0,1fr)}.nl.nl-cap{grid-template-columns:minmax(0,1fr)}}
 /* Accueil : le pied de page remonte sous le bandeau « Proposer un talent » */
 main>section.band:last-child:has(.final){padding-bottom:32px}
+/* Pied de page allégé : moins de gras */
+.ftr-name{font-weight:600}
+.ftr-by a{font-weight:500}
+.ftr-nav a{font-weight:400;color:var(--ink)}
+.nl-cap .nl-h{font-weight:700}

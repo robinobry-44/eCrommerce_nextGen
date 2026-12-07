@@ -710,7 +710,7 @@ function buildSite(SITE, RAW, opts) {
             (r.reponse ? `<p class="mind-p">${esc(r.reponse)}</p>` : '') + (r._extra || []).map(l => `<p class="mind-p">${esc(l)}</p>`).join('') + '</section>', { ord: 9 });
         });
         if (p.methode) {
-          add('expertise', `<section class="method"<div class="sec-l"><p class="eyebrow pinkd">${tr('Méthode', 'Method')}</p><h2 class="sec-h">${esc(p.methode.titre || tr('La méthode ' + dP, poss(P) + ' method'))}</h2>${p.methode.synthese ? `<p class="note">${tr(`Synthèse rédigée par NextGen à partir de l'interview, et non une méthode formulée telle quelle par ${esc(P)}.`, `Summary written by NextGen from the interview, not a method stated as such by ${esc(P)}.`)}</p>` : ''}</div>` +
+          add('expertise', `<section class="method"><div class="sec-l"><p class="eyebrow pinkd">${tr('Méthode', 'Method')}</p><h2 class="sec-h">${esc(p.methode.titre || tr('La méthode ' + dP, poss(P) + ' method'))}</h2>${p.methode.synthese ? `<p class="note">${tr(`Synthèse rédigée par NextGen à partir de l'interview, et non une méthode formulée telle quelle par ${esc(P)}.`, `Summary written by NextGen from the interview, not a method stated as such by ${esc(P)}.`)}</p>` : ''}</div>` +
             `<ol class="steps">${list(p.methode.etapes).map((e, k) => `<li><span>${pad(k + 1)}</span><h3>${esc(e.titre)}</h3>${e.texte ? `<p>${esc(e.texte)}</p>` : ''}</li>`).join('')}</ol></section>`, { ord: -1 });
         }
         const xxlHtml = p.citation ? `<figure class="xxl"><blockquote><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote></figure>` : '';

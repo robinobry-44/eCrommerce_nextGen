@@ -760,3 +760,5 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 .nl-cap .nl-form{display:grid;gap:4px}
 @media(max-width:1180px){.ftr-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nl.nl-cap{grid-column:1/-1}}
 @media(max-width:600px){.ftr-in{grid-template-columns:minmax(0,1fr)}.nl.nl-cap{grid-template-columns:minmax(0,1fr)}}
+/* Accueil : le pied de page remonte sous le bandeau « Proposer un talent » */
+main>section.band:last-child:has(.final){padding-bottom:32px}

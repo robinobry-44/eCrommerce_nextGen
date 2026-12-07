@@ -496,7 +496,7 @@ window.INTERVIEWS = [
     metier: "analytics",
     nom: "Fahd Gueddi",
     poste: "CRO & E-commerce Data Analyst",
-    entreprise: "Inditex",               // champ « Entreprise » du formulaire ; il cite Zara dans ses réponses
+    entreprise: "Inditex (Zara)",        // champ « Entreprise » du formulaire ; il cite Zara dans ses réponses
     typeProfil: "annonceur",
     secteur: "Mode",
     date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)

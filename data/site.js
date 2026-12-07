@@ -11,7 +11,7 @@ window.SITE = {
   // Accueil
   accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
   // Bandeau qui défile sous le hero : entreprises des talents (ajoutées automatiquement) + celles-ci (interviews à venir, parcours)
-  entreprisesEnPlus: ["Cofidis", "Croix-Rouge", "Fitness Park"],
+  entreprisesEnPlus: ["Zara", "Cofidis", "Croix-Rouge", "Fitness Park"],
   // Bloc « Ce qui les fait avancer » : pictos des tuiles Outils et Contenus (images dans images/logos/).
   // Outils et contenus cités dans des interviews pas encore en ligne : affichés « en avance de phase ».
   ressourcesAccueil: {
@@ -118,6 +118,7 @@ window.SITE = {
 
   // ALIAS : regroupe les variantes d'un même nom (casse ignorée). Variante → nom officiel.
   alias: {
+    "inditex (zara)": "Inditex",
     "ab tasty": "AB Tasty",
     "abtasty": "AB Tasty",
     "GA4": "Google Analytics",

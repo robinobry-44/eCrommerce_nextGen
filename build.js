@@ -201,7 +201,23 @@ function buildSite(SITE, RAW, opts) {
     p.path = 'talents/' + p.slug + '/';
     p.prenom = first(p.nom);
     p.sections = {};
+    // Mise en page éditoriale (data/mise-en-page.js) : une réponse « libre antenne » peut être fusionnée dans une autre section au lieu de faire un bloc de plus
+    const LAYP = (opts.layout || {})[p.slug] || {}, FUS = LAYP.fusions || {};
+    p.reponses.forEach(r => {
+      const to = FUS[r.section];
+      if (to) {
+        const tk = norm(to), tgt = p.reponses.find(x => x !== r && norm(x.section) === tk);
+        if (tgt) { (tgt._extra = tgt._extra || []).push(...list(r.reponse).filter(has)); r._fused = true; return; }
+        warn('Mise en page « ' + p.slug + ' » : section cible introuvable pour la fusion « ' + to + ' ».');
+      }
+    });
     p.reponses.forEach(r => { const k = norm(r.section || 'autre'); (p.sections[k] = p.sections[k] || []).push(r); });
+    Object.keys(LAYP.blocs || {}).forEach(name => {
+      const rs = p.reponses.filter(r => norm(r.section) === norm(name)), txt = rs.map(r => list(r.reponse).join(' ') + ' ' + (r.titre || '')).join(' ') + ' ' + rs.map(r => (r._extra || []).join(' ')).join(' ');
+      if (!rs.length) { warn('Mise en page « ' + p.slug + ' » : section « ' + name + ' » introuvable.'); return; }
+      const b = LAYP.blocs[name];
+      [b.extrait].concat(b.mots || []).filter(Boolean).forEach(f => { if (txt.toLowerCase().indexOf(String(f).toLowerCase()) < 0) warn('Mise en page « ' + p.slug + ' / ' + name + ' » : passage introuvable mot pour mot : « ' + f.slice(0, 60) + '… »'); });
+    });
     bySlug[p.slug] = p; byName[norm(p.nom)] = p;
   });
   const FEATURED = ALL.filter(p => p.featured).concat(ALL.filter(p => !p.featured));
@@ -636,16 +652,31 @@ function buildSite(SITE, RAW, opts) {
       desc, ld: [profile, art, ORG],
       main: L => {
         const S = p.sections, lines = v => list(v).filter(has);
-        let n = 0, h = '';
-        const label = t => { n++; return `<p class="eyebrow pinkd">${pad(n)} — ${t}</p>`; };
-        const sec = (lbl, title, body, cls) => `<section class="sec${cls ? ' ' + cls : ''}"><div class="sec-l">${label(lbl)}<h2 class="sec-h">${title}</h2></div><div class="sec-b">${body}</div></section>`;
-        const q = r => r.question ? `<h3 class="q-sub">${esc(r.question)}</h3>` : '';
+        let h = '';
+        const LAY = (opts.layout || {})[p.slug] || {}, LB = LAY.blocs || {};
+        const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, ' ');
+        // Redondance : deux libellés qui disent la même chose (mots de contenu communs) ne sont pas affichés tous les deux
+        const STOPW = /^(les|des|que|qui|une|sur|dans|pour|par|est|pas|ton|tes|ses|son|aux|avec|vos|nos|elle|lui|ils|mon|mes|the|and)$/;
+        const toks = s => norm(strip(s)).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => (w.length >= 3 || /^\d+$/.test(w)) && !STOPW.test(w)).map(w => w.slice(0, 4));
+        const redundant = (a, b) => { const A = toks(a || ''), B = toks(b || ''); if (!A.length || !B.length) return false; return A.filter(w => B.indexOf(w) >= 0).length / Math.min(A.length, B.length) >= .6; };
+        const bid = t => 'b-' + slugify(strip(t)).slice(0, 48);
+        const sec = (lbl, title, body, cls, rq) => `<section class="sec${cls ? ' ' + cls : ''}%%F%%" id="${bid(title)}"><div class="sec-l">${lbl && !redundant(lbl, title) && !redundant(lbl, rq) ? `<p class="eyebrow pinkd">${lbl}</p>` : ''}<h2 class="sec-h">${title}</h2></div><div class="sec-b">${body}</div></section>`;
+        const q = (r, title) => r.question && !/^libre antenne$/i.test(r.question) && !redundant(r.question, title) ? `<h3 class="q-sub">${esc(r.question)}</h3>` : '';
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
+        // Mots mis en avant (expressions reprises mot pour mot de la réponse, voir data/mise-en-page.js)
+        const rich = (name, txt) => { let s = esc(txt); ((LB[name] || {}).mots || []).forEach(m => { const e = esc(m), i = s.indexOf(e); if (i >= 0) s = s.slice(0, i) + '<mark class="u">' + e + '</mark>' + s.slice(i + e.length); }); return s; };
+        const pullOf = name => { const e = (LB[name] || {}).extrait; return e ? `<figure class="pull"><blockquote><p>${OQ}${esc(e.charAt(0).toUpperCase() + e.slice(1))}${CQ}</p></blockquote><figcaption>${esc(P)}</figcaption></figure>` : ''; };
+        // Chapitres : parcours → apprentissages → vécu → expertise → inspirations → vision et partis pris → conseils
+        const CH = [['parcours', tr('Formation et débuts', 'Education and early days')], ['appris', tr('Sur le terrain', 'On the job')], ['vecu', tr('Réussites, défis et erreurs', 'Wins, challenges and mistakes')], ['expertise', tr('Expertise et méthode', 'Expertise and method')], ['inspirations', tr('Inspirations', 'Inspirations')], ['vision', tr('Vision et partis pris', 'Vision and hot takes')], ['conseils', tr('Conseils', 'Advice')]];
+        const chapOf = k => /sur le tas|^ce qu.elle a appris/.test(k) ? 'appris' : /reussite|defi\b|echec|erreur|ce que ca lui a appris|surprise|decouverte/.test(k) ? 'vecu' : /definition|challenge|framework|stack|kpi|secret sauce/.test(k) ? 'expertise' : /inspiration/.test(k) ? 'inspirations' : /conseil|hack pour|dernier mot|libre antenne/.test(k) ? 'conseils' : /parcours|profil|declic/.test(k) ? 'parcours' : 'vision';
+        const blocks = {}; CH.forEach(c => { blocks[c[0]] = []; });
+        let seq = 0;
+        const add = (ch, html, o) => blocks[ch].push(Object.assign({ html, seq: seq++, ord: 0 }, o || {}));
 
         h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
           `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}</p>` +
           `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.entreprise ? `<span class="vh">${CHEZW(p)}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
-          (p.citation ? `<blockquote class="tq"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
+          (p.citation ? `<blockquote class="tq" style="--n:${[...String(p.citation)].length + 2}"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;
         h += '<div class="wrap pbody"><div class="tgrid"><article class="fiche">';
@@ -665,30 +696,26 @@ function buildSite(SITE, RAW, opts) {
           p.careerPath.forEach(c => { const ph = phaseOf(c), g = groups[groups.length - 1]; if (g && g.ph === ph) g.items.push(c); else groups.push({ ph, items: [c] }); });
           const lastC = p.careerPath[p.careerPath.length - 1];
           const longC = p.careerPath.length > 5;
-          h += `<section class="career${longC ? ' c-long' : ''}" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2>${longC ? `<div class="c-scroll"><button class="c-arr c-prev js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes précédentes', 'Previous steps')}" disabled>←</button><button class="c-arr c-next js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes suivantes', 'Next steps')}">→</button>` : ''}<ol class="c-phases" id="c-phases">` +
-            groups.map(g => `<li class="c-phase" style="--n:${g.items.length}"><ol class="c-steps">${g.items.map(c => `<li${c === lastC ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] || LOCAL_LOGO(c.etape) ? logo(c.etape, 30, true) : ''}<span class="c-t"><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol><p class="ph-l"><span class="hl">${esc(g.ph)}</span></p></li>`).join('') + '</ol>' + (longC ? `</div><script>(function(){var r=document.getElementById('c-phases'),w=r.parentNode,a=w.querySelector('.c-prev'),b=w.querySelector('.c-next');function st(){a.disabled=r.scrollLeft<4;b.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;w.classList.toggle('c-fits',r.scrollWidth<=r.clientWidth+4);}a.onclick=function(){r.scrollBy({left:-r.clientWidth*.6,behavior:'smooth'});};b.onclick=function(){r.scrollBy({left:r.clientWidth*.6,behavior:'smooth'});};r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();})();</script>` : '') + '</section>';
+          add('parcours', `<section class="career${longC ? ' c-long' : ''}" aria-labelledby="career-h"><h2 class="sec-h" id="career-h">${tr('Son parcours', 'Career path')}<span class="vh"> : ${tr(`le parcours ${esc(dP)} en ${p.careerPath.length} étapes`, `${esc(poss(P))} journey in ${p.careerPath.length} steps`)}</span></h2>${longC ? `<div class="c-scroll"><button class="c-arr c-prev js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes précédentes', 'Previous steps')}" disabled>←</button><button class="c-arr c-next js-only" type="button" aria-controls="c-phases" aria-label="${tr('Étapes suivantes', 'Next steps')}">→</button>` : ''}<ol class="c-phases" id="c-phases">` +
+            groups.map(g => `<li class="c-phase" style="--n:${g.items.length}"><ol class="c-steps">${g.items.map(c => `<li${c === lastC ? ' class="now"' : ''}>${LOGOS[norm(canon(c.etape))] || LOCAL_LOGO(c.etape) ? logo(c.etape, 54, true) : ''}<span class="c-t"><strong>${esc(c.etape)}</strong>${c.detail && c.type !== 'formation' ? `<span class="c-d">${esc(c.detail)}</span>` : ''}</span></li>`).join('')}</ol><p class="ph-l"><span class="hl">${esc(g.ph)}</span></p></li>`).join('') + '</ol>' + (longC ? `</div><script>(function(){var r=document.getElementById('c-phases'),w=r.parentNode,a=w.querySelector('.c-prev'),b=w.querySelector('.c-next');function st(){a.disabled=r.scrollLeft<4;b.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;w.classList.toggle('c-fits',r.scrollWidth<=r.clientWidth+4);}a.onclick=function(){r.scrollBy({left:-r.clientWidth*.6,behavior:'smooth'});};b.onclick=function(){r.scrollBy({left:r.clientWidth*.6,behavior:'smooth'});};r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();})();</script>` : '') + '</section>');
         }
         // Déclic
         const dec = (S.declic || []).filter(r => has(r.reponse));
-        if (dec.length) h += sec(tr('Parcours', 'Career'), ttl(dec, tr(`Le déclic : comment ${P} a découvert le CRO`, `The spark: how ${P} discovered CRO`)), dec.map(r => q(r) + `<p>${esc(r.reponse)}</p>`).join(''));
-        // Mindset
+        if (dec.length) { const T = ttl(dec, tr(`Le déclic : comment ${P} a découvert le CRO`, `The spark: how ${P} discovered CRO`)); add('parcours', sec(tr('Le déclic', 'The spark'), T, dec.map(r => q(r, T) + lines(r.reponse).map(l => `<p>${rich('declic', l)}</p>`).join('')).join(''), '', dec[0].question), { tile: true }); const pq = pullOf('declic'); if (pq) add('parcours', pq); }
+        // Mindset (tuile sombre : change le rythme)
         (S.mindset || []).filter(r => has(r.titre) || has(r.reponse)).forEach(r => {
-          n++;
-          h += `<section class="mind"><p class="eyebrow">${pad(n)} — Mindset</p><h2 class="mind-h">${ttl([r], tr(`La phrase qui guide ${P}`, `The phrase that guides ${P}`))}</h2>` +
+          add('expertise', `<section class="mind" id="b-mindset"><p class="eyebrow">Mindset</p><h2 class="mind-h">${ttl([r], tr(`La phrase qui guide ${P}`, `The phrase that guides ${P}`))}</h2>` +
             (r.titre ? `<blockquote class="mind-q"><p>${OQ}${esc(r.titre)}${CQ}</p>${r.auteur ? `<footer>— ${esc(r.auteur)}</footer>` : ''}</blockquote>` : '') +
-            (r.reponse ? `<p class="mind-p">${esc(r.reponse)}</p><p class="mind-a">— ${esc(p.nom)}</p>` : '') + '</section>';
+            (r.reponse ? `<p class="mind-p">${esc(r.reponse)}</p>` : '') + (r._extra || []).map(l => `<p class="mind-p">${esc(l)}</p>`).join('') + (r.reponse || (r._extra || []).length ? `<p class="mind-a">— ${esc(p.nom)}</p>` : '') + '</section>', { ord: 9 });
         });
-        // Méthode
         if (p.methode) {
-          n++;
-          h += `<section class="method"><div class="sec-l"><p class="eyebrow pinkd">${pad(n)} — ${tr('Méthode', 'Method')}</p><h2 class="sec-h">${esc(p.methode.titre || tr('La méthode ' + dP, poss(P) + ' method'))}</h2>${p.methode.synthese ? `<p class="note">${tr(`Synthèse rédigée par NextGen à partir de l'interview, et non une méthode formulée telle quelle par ${esc(P)}.`, `Summary written by NextGen from the interview, not a method stated as such by ${esc(P)}.`)}</p>` : ''}</div>` +
-            `<ol class="steps">${list(p.methode.etapes).map((e, k) => `<li><span>${pad(k + 1)}</span><h3>${esc(e.titre)}</h3>${e.texte ? `<p>${esc(e.texte)}</p>` : ''}</li>`).join('')}</ol></section>`;
+          add('expertise', `<section class="method"<div class="sec-l"><p class="eyebrow pinkd">${tr('Méthode', 'Method')}</p><h2 class="sec-h">${esc(p.methode.titre || tr('La méthode ' + dP, poss(P) + ' method'))}</h2>${p.methode.synthese ? `<p class="note">${tr(`Synthèse rédigée par NextGen à partir de l'interview, et non une méthode formulée telle quelle par ${esc(P)}.`, `Summary written by NextGen from the interview, not a method stated as such by ${esc(P)}.`)}</p>` : ''}</div>` +
+            `<ol class="steps">${list(p.methode.etapes).map((e, k) => `<li><span>${pad(k + 1)}</span><h3>${esc(e.titre)}</h3>${e.texte ? `<p>${esc(e.texte)}</p>` : ''}</li>`).join('')}</ol></section>`, { ord: -1 });
         }
-        // Citation XXL
-        if (p.citation) h += `<figure class="xxl"><blockquote><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote><figcaption>${attribution(p)}</figcaption></figure>`;
+        const xxlHtml = p.citation ? `<figure class="xxl"><blockquote><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote><figcaption>${attribution(p)}</figcaption></figure>` : '';
         // Conseil
         const cons = (S.conseil || []).filter(r => has(r.titre) || has(r.reponse));
-        if (cons.length) h += sec(tr('Conseil', 'Advice'), ttl(cons, tr(`Le conseil ${dP} aux juniors`, `${poss(P)} advice to juniors`)), cons.map(r => q(r) + (r.titre && norm(r.titre).replace(/[.!]$/, '') !== norm(p.citation).replace(/[.!]$/, '') ? `<p class="big">${esc(r.titre)}</p>` : '') + (r.reponse ? `<p>${esc(r.reponse)}</p>` : '')).join(''));
+        if (cons.length) { const T = ttl(cons, tr(`Le conseil ${dP} aux juniors`, `${poss(P)} advice to juniors`)); add('conseils', sec(tr('Conseil', 'Advice'), T, cons.map(r => q(r, T) + (r.titre && norm(r.titre).replace(/[.!]$/, '') !== norm(p.citation).replace(/[.!]$/, '') ? `<p class="big">${esc(r.titre)}</p>` : '') + (r.reponse ? `<p>${rich('conseil', r.reponse)}</p>` : '')).join(''), '', cons[0].question), { tile: true }); }
         // Toolbox (tuile dans la colonne de droite, sous le mot de la fin)
         let tbSide = '';
         if (p.outils.length) {
@@ -698,43 +725,56 @@ function buildSite(SITE, RAW, opts) {
         }
         // Inspirations
         if (p.mentors.length) {
-          h += sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
+          add('inspirations', sec('Inspirations', tr(`Qui inspire ${esc(P)} ?`, `Who inspires ${esc(P)}?`), `<div class="insp">${p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
             return `<div class="insp-i">${avatar(m.nom, m.photo, 56, L)}<div><h3>${fiche ? `<a href="${L(fiche.path)}">${esc(m.nom)}</a>` : `<a href="${L('inspirations/')}#p-${mo.slug}">${esc(m.nom)}</a>`}</h3><p class="rel">${REL[m.relation].tag}</p>` +
               ((m.expertise || m.organisation) ? `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}</p>` : '') +
               (m.citation ? `<p>${esc(m.citation)}</p>` : '') + `<a class="mono small" href="${esc(m.lienLinkedin || liSearch(m.nom))}" target="_blank" rel="noopener" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${tr('LinkedIn de ' + esc(first(m.nom)), esc(first(m.nom)) + ' on LinkedIn')} ↗</a></div></div>`;
-          }).join('')}</div>`, 'sec-insp');
+          }).join('')}</div>`, 'sec-insp'), { ord: 5 });
         }
         if (p.ressources.length) {
-          h += sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="96" height="125" loading="lazy">` : ''}<span class="rtype">${TYPES[r.type]}</span><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}<p class="rel">${REL[r.relation].tag}</p></div>`; }).join('')}</div>`);
+          add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), `<div class="rwl-mini">${p.ressources.map(r => { const ro = resOf(r.titre); return `<div class="rwl-m">${r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="96" height="125" loading="lazy">` : ''}<span class="rtype">${TYPES[r.type]}</span><h3><a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a></h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}${r.raison ? `<p>${OQ}${esc(r.raison)}${CQ}</p>` : ''}<p class="rel">${REL[r.relation].tag}</p></div>`; }).join('')}</div>`), { ord: 6 });
         }
+        // Hot take (structuré : Oui / Non)
+        const hotTake = () => (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {
+          add('vision', `<section class="hot" id="${bid(r.question)}"><div class="hot-q"><p class="eyebrow pinkd">Vision · ${tr('#SansFiltre', '#NoFilter')}</p><h2 class="sec-h">${ttl([r], tr(`Le hot take ${dP}`, `${poss(P)} hot take`))}</h2><h3 class="hot-question">${esc(r.question)}</h3></div><div class="hot-a">` +
+            (has(r.oui) && r.oui !== '—' ? `<div class="yes"><b>${tr('Oui', 'Yes')}</b>${r.ouiContexte ? `<span class="mono small">${esc(r.ouiContexte)}</span>` : ''}<p>${esc(r.oui)}</p></div>` : '') +
+            (has(r.non) ? `<div><b>${tr('Non', 'No')}</b>${r.nonContexte ? `<span class="mono small">${esc(r.nonContexte)}</span>` : ''}<p>${esc(r.non)}</p></div>` : '') + '</div></section>');
+        });
         // Sections libres
-        const KNOWN = ['parcours', 'declic', 'mindset', 'conseil', 'hottake'];
+        const KNOWN = ['parcours', 'declic', 'mindset', 'conseil'];
         const VARIANT = k => /sans filtre|hot take|personne n.ose/.test(k) ? 'hot' : /mythe/.test(k) ? 'myth' : /waouh|aie/.test(k) ? 'duel' : /kpi/.test(k) ? 'kpi' : /reussite|surprise|defi|echec|erreur/.test(k) ? 'figs' : '';
         Object.keys(S).filter(k => KNOWN.indexOf(k) < 0).forEach(k => {
-          const items = S[k].filter(r => has(r.reponse));
+          const items = S[k].filter(r => has(r.reponse) && !r._fused && !(/cro sans quoi/i.test(r.question || '') && k === 'libre antenne'));
+          if (k === 'hottake') { hotTake(); return; }
           if (!items.length) return;
+          const ch = chapOf(k), od = k === 'et demain' ? 8 : 0, put = (html, o) => { add(ch, html, Object.assign({ ord: od }, o || {})); const pq = pullOf(lbl0); if (pq) add(ch, pq, { ord: od }); };
           const lbl0 = items[0].section || tr('Et aussi', 'And also'), T0 = ttl(items, lbl0), r0 = items[0], txt = lines(r0.reponse).join(' ');
-          const plain = () => items.map(r => q(r) + lines(r.reponse).map(l => `<p>${esc(l)}</p>`).join('')).join('');
+          const plain = () => items.map(r => q(r, T0) + lines(r.reponse).concat(r._extra || []).map(l => `<p>${rich(lbl0, l)}</p>`).join('')).join('');
           const v = VARIANT(k);
           // Tuiles « qui cassent la monotonie », choisies d'après le type de réponse (aucun texte ajouté : tout vient de l'interview)
-          if (v === 'hot') { h += sec('🔥 ' + esc(lbl0), T0, q(r0) + `<p class="v-big">${esc(txt)}</p>`, 'v-hot'); return; }
-          if (v === 'myth') { const m = /^(.+?[.!?](?:\s?»)?)\s+(.+)$/.exec(txt); if (m) { h += sec(esc(lbl0), T0, `<p class="v-myth-k">${tr('Idée reçue', 'Myth')}</p><p class="v-myth-x">${esc(m[1])}</p><p class="v-myth-k ok">${tr('En réalité', 'Actually')}</p><p>${esc(m[2])}</p>`, 'v-myth'); return; } }
-          if (v === 'duel') { const iw = txt.search(/«?\s*waouh/i), ia = txt.search(/«?\s*a[iï]e\b/i); if (iw >= 0 && ia > iw) { const cut = x => x.replace(/[,;]?\s*(mais|et)?\s*$/i, '').trim(), intro = txt.slice(0, iw).trim(); h += sec(esc(lbl0), T0, q(r0) + (intro ? `<p class="v-duel-i">${esc(intro)}</p>` : '') + `<div class="v-duel"><div class="w"><b>${tr('Waouh', 'Wow')}</b><p>${esc(cut(txt.slice(iw, ia).replace(/^«?\s*waouh\s*»?\s*/i, '')))}</p></div><div class="a"><b>${tr('Aïe', 'Ouch')}</b><p>${esc(cut(txt.slice(ia).replace(/^«?\s*a[iï]e\s*»?\s*/i, '')))}</p></div></div>`, 'v-duelc'); return; } }
-          if (v === 'kpi' && lines(r0.reponse).length >= 2) { const tag = l => /pr[ée]f[ée]r/i.test(l) ? tr('Le préféré', 'Favourite') : /n[ée]glig/i.test(l) ? tr('Le plus négligé', 'Most overlooked') : /mal utilis/i.test(l) ? tr('Le plus mal utilisé', 'Most misused') : ''; h += sec(esc(lbl0), T0, q(r0) + `<div class="v-kpi"><img class="v-kpi-m" src="${L.a('images/mascottes/m-loupe.webp')}" alt="" width="120" height="104" loading="lazy" decoding="async">${lines(r0.reponse).map((l, i) => `<div class="k${i}">${tag(l) ? `<span class="v-kpi-t">${tag(l)}</span>` : ''}<p>${esc(l)}</p></div>`).join('')}</div>`, 'v-kpic'); return; }
-          if (v === 'figs') { const figs = []; txt.replace(/([+−–-]\s?\d+(?:[.,]\d+)?\s?%)([^.,;:!?]*)/g, (m0, num, rest) => { const lab = rest.split(/\s(?:et|mais|alors)\s/)[0].trim().split(/\s+/).slice(0, 5).join(' '); if (figs.length < 3 && !figs.some(f => f[0] === num)) figs.push([num.replace('-', '−'), lab]); return m0; }); if (figs.length >= 2) { h += sec(esc(lbl0), T0, `<div class="v-figs">${figs.map(f => `<div><b>${esc(f[0])}</b>${f[1] ? `<span>${esc(f[1])}</span>` : ''}</div>`).join('')}</div>` + plain(), 'v-figc'); return; } }
-          h += sec(esc(lbl0), T0, plain());
+          if (v === 'hot') { put(sec('🔥 ' + esc(lbl0), T0, q(r0, T0) + `<p class="v-big">${rich(lbl0, txt)}</p>`, 'v-hot', r0.question)); return; }
+          if (v === 'myth') { const m = /^(.+?[.!?](?:\s?»)?)\s+(.+)$/.exec(txt); if (m) { put(sec(esc(lbl0), T0, `<p class="v-myth-k">${tr('Idée reçue', 'Myth')}</p><p class="v-myth-x">${rich(lbl0, m[1])}</p><p class="v-myth-k ok">${tr('En réalité', 'Actually')}</p><p>${rich(lbl0, m[2])}</p>`, 'v-myth', r0.question)); return; } }
+          if (v === 'duel') { const iw = txt.search(/«?\s*waouh/i), ia = txt.search(/«?\s*a[iï]e\b/i); if (iw >= 0 && ia > iw) { const cut = x => x.replace(/[,;]?\s*(mais|et)?\s*$/i, '').trim(), intro = txt.slice(0, iw).trim(); put(sec(esc(lbl0), T0, q(r0, T0) + (intro ? `<p class="v-duel-i">${esc(intro)}</p>` : '') + `<div class="v-duel"><div class="w"><b>${tr('Waouh', 'Wow')}</b><p>${esc(cut(txt.slice(iw, ia).replace(/^«?\s*waouh\s*»?\s*/i, '')))}</p></div><div class="a"><b>${tr('Aïe', 'Ouch')}</b><p>${esc(cut(txt.slice(ia).replace(/^«?\s*a[iï]e\s*»?\s*/i, '')))}</p></div></div>`, 'v-duelc', r0.question)); return; } }
+          if (v === 'kpi' && lines(r0.reponse).length >= 2) { const tag = l => /pr[ée]f[ée]r/i.test(l) ? tr('Le préféré', 'Favourite') : /n[ée]glig/i.test(l) ? tr('Le plus négligé', 'Most overlooked') : /mal utilis/i.test(l) ? tr('Le plus mal utilisé', 'Most misused') : ''; put(sec(esc(lbl0), T0, q(r0, T0) + `<div class="v-kpi"><img class="v-kpi-m" src="${L.a('images/mascottes/m-loupe.webp')}" alt="" width="120" height="104" loading="lazy" decoding="async">${lines(r0.reponse).map((l, i) => `<div class="k${i}">${tag(l) ? `<span class="v-kpi-t">${tag(l)}</span>` : ''}<p>${esc(l)}</p></div>`).join('')}</div>`, 'v-kpic', r0.question)); return; }
+          if (v === 'figs') { const figs = []; txt.replace(/([+−–-]\s?\d+(?:[.,]\d+)?\s?%)([^.,;:!?]*)/g, (m0, num, rest) => { const lab = rest.split(/\s(?:et|mais|alors)\s/)[0].trim().split(/\s+/).slice(0, 5).join(' '); if (figs.length < 3 && !figs.some(f => f[0] === num)) figs.push([num.replace('-', '−'), lab]); return m0; }); if (figs.length >= 2) { put(sec(esc(lbl0), T0, `<div class="v-figs">${figs.map(f => `<div><b>${esc(f[0])}</b>${f[1] ? `<span>${esc(f[1])}</span>` : ''}</div>`).join('')}</div>` + plain(), 'v-figc', r0.question)); return; } }
+          put(sec(esc(lbl0), T0, plain(), '', r0.question), { tile: true });
         });
-        // Hot take
-        (S.hottake || []).filter(r => has(r.question) && (has(r.oui) || has(r.non))).forEach(r => {
-          n++;
-          h += `<section class="hot"><div class="hot-q"><p class="eyebrow pinkd">${pad(n)} — Vision · ${tr('#SansFiltre', '#NoFilter')}</p><h2 class="sec-h">${ttl([r], tr(`Le hot take ${dP}`, `${poss(P)} hot take`))}</h2><h3 class="hot-question">${esc(r.question)}</h3></div><div class="hot-a">` +
-            (has(r.oui) && r.oui !== '—' ? `<div class="yes"><b>${tr('Oui', 'Yes')}</b>${r.ouiContexte ? `<span class="mono small">${esc(r.ouiContexte)}</span>` : ''}<p>${esc(r.oui)}</p></div>` : '') +
-            (has(r.non) ? `<div><b>${tr('Non', 'No')}</b>${r.nonContexte ? `<span class="mono small">${esc(r.nonContexte)}</span>` : ''}<p>${esc(r.non)}</p></div>` : '') + '</div></section>';
+        let xxlDone = !xxlHtml, cn = 0;
+        CH.forEach(c => {
+          const bl = blocks[c[0]].slice().sort((a, b) => a.ord - b.ord || a.seq - b.seq);
+          if (!bl.length) return;
+          if (!xxlDone && ['expertise', 'inspirations', 'vision', 'conseils'].indexOf(c[0]) >= 0) { h += xxlHtml; xxlDone = true; }
+          cn++;
+          h += `<p class="chap" id="ch-${c[0]}"><span class="chap-n">${pad(cn)}</span><span class="chap-t">${esc(c[1])}</span></p>`;
+          let streak = 0; // pas plus de deux tuiles blanches d'affilée : la troisième est « à plat » (sans carte)
+          bl.forEach(b => { if (b.tile) { if (streak >= 2) { h += b.html.replace('%%F%%', ' flat'); streak = 0; } else { h += b.html.replace('%%F%%', ''); streak++; } } else { h += b.html.replace('%%F%%', ''); streak = 0; } });
         });
+        if (!xxlDone) h += xxlHtml;
         if (p.sujets.length) h += `<section class="radar" aria-labelledby="radar-h"><h2 class="eyebrow" id="radar-h">${tr(`Sur le radar ${esc(dP)}`, `On ${esc(poss(P))} radar`)}</h2><ul>${p.sujets.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>`;
         if (p.motFin) {
-          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="vh" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length}">${esc(p.motFin)}</p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>` +
+          const fin = (S['libre antenne'] || []).find(r => /cro sans quoi/i.test(r.question || '') && has(r.reponse)), finM = fin ? /ce n.est plus du CRO\s*[.:]\s*(.+)$/i.exec(lines(fin.reponse).join(' ')) : null, finNote = finM ? finM[1].trim().replace(/^./, c => c.toUpperCase()) : '';
+          side += `<section class="motfin" aria-labelledby="mf-h"><img class="mf-croc" src="${L.a('images/mascottes/m-thumb-r.webp')}" alt="" width="360" height="338" loading="lazy" decoding="async"><h2 class="vh" id="mf-h">${tr(`Le mot de la fin ${esc(dP)}`, `${esc(poss(P))} final word`)}</h2><p class="s">${tr('Le CRO sans', 'CRO without')}</p><p class="w" style="--n:${[...String(p.motFin)].length};--L:${Math.max(...String(p.motFin).split(/\s+/).map(w => [...w].length))}"><span>${esc(p.motFin)}</span></p><p class="s">${tr("ce n'est pas du CRO.", "isn't CRO.")}</p>${finNote ? `<p class="mf-note">${esc(finNote)}</p>` : ''}` +
             `<a class="link-arrow" href="${L('mur-de-mots/')}">${tr('Voir le mur des mots →', 'See the word wall →')}</a></section>`;
         }
         side += tbSide;
@@ -1043,7 +1083,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   };
   const SITE = load('data/site.js', 'SITE'), INTERVIEWS = load('data/interviews.js', 'INTERVIEWS'), EN = null; // version anglaise retirée le 2026-12-04 (redirections 301 dans _redirects)
   const ver = require('crypto').createHash('md5').update(['assets/css/style.css', 'assets/js/app.js'].map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f)) : '').join('')).digest('hex').slice(0, 8);
-  const common = { ver, jobs: load('data/jobs.js', 'JOBS', true), insights: load('data/insights.js', 'INSIGHTS', true), local: args.indexOf('--local') >= 0, exists: p => fs.existsSync(path.join(ROOT, p)) };
+  const common = { ver, jobs: load('data/jobs.js', 'JOBS', true), insights: load('data/insights.js', 'INSIGHTS', true), layout: load('data/mise-en-page.js', 'MISE_EN_PAGE', true), local: args.indexOf('--local') >= 0, exists: p => fs.existsSync(path.join(ROOT, p)) };
   const res = buildSite(SITE, INTERVIEWS, Object.assign({}, common, { lang: 'fr', bilingue: !!EN }));
   if (EN) {
     // Version anglaise : seuls les avertissements propres à la traduction sont affichés (les autres l'ont déjà été en français)

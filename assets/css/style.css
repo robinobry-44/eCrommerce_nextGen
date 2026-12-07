@@ -781,3 +781,32 @@ main>section.band:last-child:has(.final){padding-bottom:32px}
 /* Page Talents : tri */
 .sortbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 .sort-l{font-size:14px;color:var(--mut);margin-right:2px}
+
+/* ===== Portraits : en-tête, chapitres, citations hors tuile, mots soulignés (2026-12-07) ===== */
+.tq{max-width:none}
+@media (min-width:1001px){
+  .tp .thead{padding-right:0}
+  .ph-txt{container-type:inline-size;min-width:0;width:100%}
+  .tq{white-space:nowrap;font-size:min(clamp(20px,2.4vw,28px),calc(100cqi / (var(--n,50) * .5)))}
+}
+.chap{display:flex;align-items:baseline;gap:14px;margin:clamp(34px,5vw,54px) 0 clamp(14px,2vw,20px);padding-bottom:10px;border-bottom:2px solid var(--line);scroll-margin-top:84px}
+.chap-n{font-weight:800;color:var(--pink);font-size:15px;letter-spacing:.06em}
+.chap-t{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fiche>.sec,.fiche>.career,.fiche>.mind,.fiche>.hot,.fiche>.method{scroll-margin-top:84px}
+.pull{margin:clamp(22px,3.5vw,38px) 0 clamp(26px,4vw,44px);padding-left:clamp(16px,2.4vw,26px);border-left:5px solid var(--pink)}
+.pull blockquote p{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.14;color:var(--pinkd);text-wrap:balance}
+.pull figcaption{margin-top:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.pull figcaption::before{content:"— "}
+mark.u{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec.v-hot mark.u{background:linear-gradient(transparent 58%,rgba(255,141,184,.5) 58%,rgba(255,141,184,.5) 92%,transparent 92%)}
+.sec.flat{background:none;border:0;box-shadow:none;border-radius:0;padding:4px 0 4px clamp(16px,2.4vw,24px);border-left:3px solid var(--hl)}
+/* Mot de la fin : le mot n'est jamais coupé, et le surlignage suit chaque ligne */
+.motfin .w{display:block;background:none;padding:0;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.1;text-wrap:balance}
+.motfin .w span{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tside .motfin{container-type:inline-size}
+.tside .motfin .w{font-size:min(40px,calc(100cqi / (var(--L,8) * .62)))}
+.mf-note{font-size:13.5px;line-height:1.4;color:var(--mut);margin-top:8px;max-width:28ch}
+/* Parcours : logos de formation et d'entreprise plus grands */
+.career .logo{margin-top:0}
+.career li{gap:8px;padding:12px 10px 11px}
+.career .c-steps li strong{font-size:14.5px}

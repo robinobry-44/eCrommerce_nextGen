@@ -61,6 +61,9 @@ window.SITE = {
   // Afficher les profils marqués  exemple: true  (mettre false avant la mise en production)
   afficherExemples: false,
 
+  // Recherche + filtres de la page Talents : désactivés tant qu'il y a peu de profils (Robin, 2026-12-07). Mettre true pour les réafficher.
+  filtresTalents: false,
+
   // Filtres de la page Talents (seules les expertises réellement présentes s'affichent)
   expertises: ["CRO", "E-commerce", "UX", "Product", "Data", "Experimentation"],
 

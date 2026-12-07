@@ -109,5 +109,17 @@ window.MISE_EN_PAGE = {
       "conseil": { mots: ["savoir poser les bonnes questions"] },
       "Son hack pour progresser": { mots: ["chaque résultat est une occasion d'apprendre"] }
     }
+  },
+  "enora-guillemot": {
+    blocs: {
+      "declic": { mots: ["j'aimais jongler entre plusieurs projets, et que l'agence était le bon format pour moi"] },
+      "Sa plus belle réussite": { mots: ["installer une vraie culture du CRO dans l'entreprise"] },
+      "Son projet le plus challengeant": { mots: ["structurer mes idées, garder un esprit critique et savoir raconter une histoire"] },
+      "Son plus gros challenge": { mots: ["la priorisation des expériences"] },
+      "Ses inspirations": { masquer: true, extrait: "Je recommande à 100 % la newsletter Wetalk by Welyft !" },
+      "La tendance qui l'enthousiasme": { mots: ["L'IA exécute, l'humain imagine et valide."] },
+      "Le mythe à déconstruire": { mots: ["Un test perdant nous dit ce qui ne fonctionne pas pour les utilisateurs"] },
+      "conseil": { mots: ["bien comprendre l'écosystème dans lequel on travaille"] }
+    }
   }
 };

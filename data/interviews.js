@@ -430,7 +430,7 @@ window.INTERVIEWS = [
     ],
     ressources: [
       { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
-      { titre: "Wetalk", type: "newsletter", auteur: "Clément Hornec", lien: "", image: "", raison: "", relation: "recommends" },
+      { titre: "Wetalk", type: "newsletter", auteur: "Clément Hornec", lien: "", image: "images/logos/wetalk.webp", raison: "", relation: "recommends" },
       { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "", raison: "", relation: "recommends" },
       { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "", raison: "", relation: "recommends" },
       { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "", raison: "", relation: "recommends" },
@@ -563,5 +563,61 @@ window.INTERVIEWS = [
     methode: null,
     aRetenir: { synthese: true, points: [{ titre: "Ne jamais s'arrêter à un KPI.", texte: "Creuser, croiser les sources et chercher la cause derrière le chiffre." }, { titre: "Une hypothèse, pas une intuition.", texte: "Partir d'un vrai point de friction, formuler une hypothèse, puis tester." }, { titre: "Try, fail, learn, repeat.", texte: "Un test négatif écarte une hypothèse : c'est déjà un apprentissage." }] },
     motsCles: ["Compréhension utilisateur", "Data"]
+  },
+  {
+    slug: "enora-guillemot",
+    metier: "analytics",
+    nom: "Enora Guillemot",
+    poste: "Consultante confirmée Data & Optimisation",
+    entreprise: "Welyft",
+    typeProfil: "agence",
+    secteur: "Agence data marketing",
+    date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)
+    promo: "2026",
+    numero: 9,                           // À CONFIRMER par Robin
+    featured: true,
+    photo: "",                           // PHOTO À FOURNIR (images/interviews/enora-guillemot.jpg)
+    photos: [],
+    lienLinkedin: "",                    // LINKEDIN À FOURNIR
+    expertises: ["CRO", "Data"],
+    citation: "Le CRO sans enseignements, ce n'est plus du CRO.",
+    accroche: "L'IA exécute, l'humain imagine et valide.",
+    intro: "Enora Guillemot est consultante confirmée Data & Optimisation chez Welyft, où elle est entrée en alternance avant de signer en CDI. Passée par un DUT à Quimper, une année aux Pays-Bas, l'IAE de Lille (avec une alternance SEO chez Auchan) puis Skema, elle a découvert que le format agence lui correspondait. Sa conviction : un test perdant n'est jamais du temps perdu.",
+    careerPath: [
+      { etape: "IUT de Quimper", type: "formation", detail: "DUT Techniques de Commercialisation" },
+      { etape: "Avans Hogeschool", type: "formation", detail: "DUETI, mobilité aux Pays-Bas" },
+      { etape: "IAE de Lille", type: "formation", detail: "Master Marketing Direct et Digital" },
+      { etape: "Auchan", type: "experience", detail: "Analyste SEO en alternance", phase: "Alternance" },
+      { etape: "Skema", type: "formation", detail: "Mastère spécialisé Manager Marketing Data & Commerce Électronique" },
+      { etape: "Welyft", type: "experience", detail: "Consultante confirmée Data & Optimisation", phase: "Aujourd'hui" }
+    ],
+    reponses: [
+      { section: "parcours", question: "Formation", reponse: ["DUT Techniques de Commercialisation · IUT de Quimper", "DUETI (mobilité aux Pays-Bas) · Avans Hogeschool", "Master Marketing Direct et Digital · IAE de Lille", "Mastère spécialisé Manager Marketing Data & Commerce Électronique · Skema"] },
+      { section: "parcours", question: "Expériences", reponse: ["Analyste SEO en alternance · Auchan Retail International", "Data & Optimisation Analyste en alternance puis consultante confirmée · Welyft"] },
+      { section: "Son parcours", titreSection: "Du commerce au CRO, en passant par le digital", question: "Ton parcours et ta formation ?", reponse: "Ce parcours m'a préparée à mon poste actuel car il m'a permis de me diriger petit à petit vers ce domaine. J'ai commencé très large avec le commerce/marketing, puis j'ai ciblé le marketing digital, et enfin le CRO. Pour me spécialiser, j'ai fait un bac +6 avec un mastère spécialisé, en alternance chez Welyft ! Depuis, je suis toujours chez Welyft en CDI." },
+      { section: "declic", titreSection: "Pourquoi Enora a choisi l'agence", question: "Quel a été ton déclic ?", reponse: "J'ai eu un déclic pendant mon alternance chez Auchan Retail International, où j'étais analyste SEO pour les différents pays du groupe. Chaque pays avait son propre site, avec ses problématiques et ses besoins d'accompagnement, et ça m'a beaucoup plu ! J'ai compris que j'aimais jongler entre plusieurs projets, et que l'agence était le bon format pour moi." },
+      { section: "La compétence clé", titreSection: "Être multi-casquette", question: "Quelle compétence est la plus utile ?", reponse: "C'est le fait d'être multi-casquette ! Faire du CRO c'est bien, mais avoir des compétences en UX, tracking, dev etc est un vrai plus ! Le poste ne demande pas d'être expert dans ces domaines, mais de comprendre assez pour échanger facilement sur ces sujets." },
+      { section: "Sa plus belle réussite", titreSection: "Installer une culture du CRO chez ses clients", question: "Ta plus belle réussite ?", reponse: "Ce dont je suis la plus fière, c'est d'accompagner mes clients, surtout ceux qui partent de zéro. Je les aide à construire leur roadmap d'AB tests/personnalisations, à évangéliser le sujet auprès de leurs équipes et à installer une vraie culture du CRO dans l'entreprise !" },
+      { section: "Son projet le plus challengeant", titreSection: "Son premier audit : ne pas se perdre dans la masse d'informations", question: "Le projet le plus challengeant ?", reponse: "Le projet le plus challengeant, ça a été mon premier audit d'un site internet. Pour moi, c'est l'exercice le plus complexe, parce qu'il faut croiser beaucoup de sources : la data avec l'outil de web analytics, les comportements avec l'outil d'analyse UX, les verbatims quand on peut faire des tests utilisateurs, le benchmark, les recommandations... Face à cette masse d'informations, c'est très facile de se perdre et difficile de garder seulement ce qui compte. Il faut que l'ensemble ait du sens et pointe les vrais points de friction. Ce que ça m'a appris : structurer mes idées, garder un esprit critique et savoir raconter une histoire. Sans fil conducteur clair, on peut avoir toutes les informations du monde et ne pas réussir à en tirer des enseignements ni des next steps." },
+      { section: "Son plus gros challenge", titreSection: "La priorisation des expériences", question: "Le plus gros challenge du CRO ?", reponse: "Le plus gros challenge que je rencontre dans mes accompagnements, c'est la priorisation des expériences. On a souvent une backlog avec de nombreux tests, poussés par différentes équipes, et chacun considère les siens comme prioritaires. Le risque, c'est de lancer des tests qui manquent d'insights data, sur un scope trop restreint pour obtenir des résultats significatifs, ou très coûteux en développement et en temps pour un impact très faible." },
+      { section: "Son process", titreSection: "Prioriser avec la matrice RICE", question: "Un process pour prioriser ?", reponse: "Oui, j'utilise une matrice de priorisation (RICE). Chaque test est évalué sur plusieurs critères : reach, impact, confidence et effort (dev & design). On voit tout de suite quels tests ont le plus de potentiel." },
+      { section: "Sa stack", titreSection: "Une stack complémentaire", question: "Ta stack ultime ?", reponse: "C'est compliqué de choisir, j'ai la chance de travailler avec des stacks très différents d'un client à l'autre ! Le stack idéal doit surtout être complémentaire : un outil d'A/B test, un outil de web analytics et un outil d'UX analytics. Bien utilisés ensemble, c'est un combo gagnant !" },
+      { section: "Ses inspirations", titreSection: "Wetalk, la newsletter qui donne envie d'en discuter", question: "Quel contenu recommandes-tu ?", reponse: "Je recommande à 100 % la newsletter Wetalk by Welyft ! Et je le dis sans arrière-pensée promo : je la lis assidûment chaque mois. Elle couvre des sujets CRO très variés. La dernière portait sur les best practices CRO pendant la fin d'année, entre le Black Friday et les fêtes. C'est une super source d'inspiration, qui donne envie d'en discuter !" },
+      { section: "La tendance qui l'enthousiasme", titreSection: "Conversion Intelligence : l'IA exécute, l'humain valide", question: "La tendance actuelle du e-commerce ?", reponse: "Je pense qu'on est en plein virage IA, et on le ressent très fort depuis quelques mois ! Pour moi, il faut absolument prendre ce virage pour ne pas se laisser distancer. À l'agence, c'est un sujet central : on porte une nouvelle vision, la Conversion Intelligence. L'IA exécute, l'humain imagine et valide. Et pour cela, on a déployé des agents spécialisés à chaque étape du cycle CRO : l'idéation, le développement, le tracking... L'objectif est de gagner du temps sur les tâches fastidieuses pour nous concentrer sur la stratégie." },
+      { section: "Le mythe à déconstruire", titreSection: "Un test négatif n'est pas une perte de temps", question: "Une idée reçue que tu entends souvent ?", reponse: "Un AB test négatif n'apporte rien et c'est une perte de temps. Je ne suis pas du tout d'accord, car on en tire toujours des enseignements. Un test perdant nous dit ce qui ne fonctionne pas pour les utilisateurs, et nous permet de mieux comprendre leur comportement. Il peut nourrir nos prochaines hypothèses, et nous permet d'itérer des tests qui seront potentiellement gagnants. On a aussi tendance à oublier qu'un A/B test sert à dérisquer : il évite de lancer directement en prod une feature qui aurait fait baisser les performances." },
+      { section: "conseil", titreSection: "Le conseil d'Enora pour se lancer", question: "Ton conseil à quelqu'un qui veut se lancer ?", titre: "La veille, c'est très important !", reponse: "Suivre les acteurs clés sur les réseaux, que ce soit des agences, des influenceurs ou des outils, pour ne rater aucune nouveauté. De plus en plus de personnes parlent de CRO, et bien comprendre l'écosystème dans lequel on travaille, c'est un vrai plus pour se lancer." },
+      { section: "Sa secret sauce", titreSection: "Ne pas se limiter à sa roadmap de tests", question: "Ton hack ?", reponse: "J'en parlais au début : être multi-casquette, c'est un vrai plus ! Dès ma première mission tracking, j'ai débloqué un nouveau périmètre qui m'a permis de mieux appréhender les enjeux de mes AB tests. Si tu en as l'occasion, ne te limite pas à ta roadmap de tests !" },
+      { section: "Waouh ou aïe ?", titreSection: "Le futur du digital : des sites vraiment personnalisés", question: "Face au futur du digital : waouh ou aïe ?", reponse: "Waouh : j'ai hâte de voir à quoi ressembleront les sites internet de demain ! On a encore beaucoup de chemin à faire avant d'avoir des sites vraiment personnalisés. Aïe : forcément, les évolutions avec l'IA font toujours un peu peur. Mais comme je le disais précédemment, il faut prendre le virage, au risque de prendre du retard !" }
+    ],
+    marques: ["Welyft", "Auchan"],
+    outils: [],
+    mentors: [],
+    ressources: [
+      { titre: "Wetalk", type: "newsletter", auteur: "Welyft", lien: "", image: "images/logos/wetalk.webp", raison: "Je la lis assidûment chaque mois. Elle couvre des sujets CRO très variés. La dernière portait sur les best practices CRO pendant la fin d'année, entre le Black Friday et les fêtes. C'est une super source d'inspiration, qui donne envie d'en discuter !", relation: "recommends" }
+    ],
+    sujets: ["IA", "Conversion Intelligence", "Priorisation", "Audit"],
+    methode: null,
+    aRetenir: { synthese: true, points: [{ titre: "Un test perdant n'est jamais du temps perdu.", texte: "Il dit ce qui ne fonctionne pas, nourrit les hypothèses suivantes et évite une mise en production risquée." }, { titre: "Être multi-casquette.", texte: "UX, tracking, dev : comprendre assez pour échanger, et ne pas se limiter à sa roadmap de tests." }, { titre: "Prioriser pour ne pas se perdre.", texte: "Une matrice RICE et un fil conducteur clair pour garder ce qui compte." }] },
+    motsCles: ["Enseignements"]
   }
 ];

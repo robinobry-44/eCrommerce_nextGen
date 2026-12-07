@@ -665,7 +665,7 @@ function buildSite(SITE, RAW, opts) {
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
         // Mots mis en avant (expressions reprises mot pour mot de la réponse, voir data/mise-en-page.js)
         const rich = (name, txt) => { let s = esc(txt); ((LB[name] || {}).mots || []).forEach(m => { const e = esc(m), i = s.indexOf(e); if (i >= 0) s = s.slice(0, i) + '<mark class="u">' + e + '</mark>' + s.slice(i + e.length); }); return s; };
-        const pullOf = name => { const e = (LB[name] || {}).extrait; return e ? `<figure class="pull"><blockquote><p>${OQ}${esc(e.charAt(0).toUpperCase() + e.slice(1))}${CQ}</p></blockquote><figcaption>${esc(P)}</figcaption></figure>` : ''; };
+        const pullOf = name => { const e = (LB[name] || {}).extrait; return e ? `<figure class="pull"><blockquote><p>${OQ}${esc(e.charAt(0).toUpperCase() + e.slice(1)).replace(/\s([:;!?»])/g, '\u00a0$1')}${CQ}</p></blockquote></figure>` : ''; };
         // Chapitres : parcours → apprentissages → vécu → expertise → inspirations → vision et partis pris → conseils
         const CH = [['parcours', tr('Formation et débuts', 'Education and early days')], ['appris', tr('Sur le terrain', 'On the job')], ['vecu', tr('Réussites, défis et erreurs', 'Wins, challenges and mistakes')], ['expertise', tr('Expertise et méthode', 'Expertise and method')], ['inspirations', tr('Inspirations', 'Inspirations')], ['vision', tr('Vision et partis pris', 'Vision and hot takes')], ['conseils', tr('Conseils', 'Advice')]];
         const chapOf = k => /sur le tas|^ce qu.elle a appris/.test(k) ? 'appris' : /reussite|defi\b|echec|erreur|ce que ca lui a appris|surprise|decouverte/.test(k) ? 'vecu' : /definition|challenge|framework|stack|kpi|secret sauce/.test(k) ? 'expertise' : /inspiration/.test(k) ? 'inspirations' : /conseil|hack pour|dernier mot|libre antenne/.test(k) ? 'conseils' : /parcours|profil|declic/.test(k) ? 'parcours' : 'vision';
@@ -705,14 +705,14 @@ function buildSite(SITE, RAW, opts) {
         // Mindset (tuile sombre : change le rythme)
         (S.mindset || []).filter(r => has(r.titre) || has(r.reponse)).forEach(r => {
           add('expertise', `<section class="mind" id="b-mindset"><p class="eyebrow">Mindset</p><h2 class="mind-h">${ttl([r], tr(`La phrase qui guide ${P}`, `The phrase that guides ${P}`))}</h2>` +
-            (r.titre ? `<blockquote class="mind-q"><p>${OQ}${esc(r.titre)}${CQ}</p>${r.auteur ? `<footer>— ${esc(r.auteur)}</footer>` : ''}</blockquote>` : '') +
-            (r.reponse ? `<p class="mind-p">${esc(r.reponse)}</p>` : '') + (r._extra || []).map(l => `<p class="mind-p">${esc(l)}</p>`).join('') + (r.reponse || (r._extra || []).length ? `<p class="mind-a">— ${esc(p.nom)}</p>` : '') + '</section>', { ord: 9 });
+            (r.titre ? `<blockquote class="mind-q"><p>${OQ}${esc(r.titre)}${CQ}</p>${r.auteur && norm(r.auteur) !== norm(p.nom) ? `<footer>— ${esc(r.auteur)}</footer>` : ''}</blockquote>` : '') +
+            (r.reponse ? `<p class="mind-p">${esc(r.reponse)}</p>` : '') + (r._extra || []).map(l => `<p class="mind-p">${esc(l)}</p>`).join('') + '</section>', { ord: 9 });
         });
         if (p.methode) {
           add('expertise', `<section class="method"<div class="sec-l"><p class="eyebrow pinkd">${tr('Méthode', 'Method')}</p><h2 class="sec-h">${esc(p.methode.titre || tr('La méthode ' + dP, poss(P) + ' method'))}</h2>${p.methode.synthese ? `<p class="note">${tr(`Synthèse rédigée par NextGen à partir de l'interview, et non une méthode formulée telle quelle par ${esc(P)}.`, `Summary written by NextGen from the interview, not a method stated as such by ${esc(P)}.`)}</p>` : ''}</div>` +
             `<ol class="steps">${list(p.methode.etapes).map((e, k) => `<li><span>${pad(k + 1)}</span><h3>${esc(e.titre)}</h3>${e.texte ? `<p>${esc(e.texte)}</p>` : ''}</li>`).join('')}</ol></section>`, { ord: -1 });
         }
-        const xxlHtml = p.citation ? `<figure class="xxl"><blockquote><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote><figcaption>${attribution(p)}</figcaption></figure>` : '';
+        const xxlHtml = p.citation ? `<figure class="xxl"><blockquote><p>${OQ}${esc(p.citation)}${CQ}</p></blockquote></figure>` : '';
         // Conseil
         const cons = (S.conseil || []).filter(r => has(r.titre) || has(r.reponse));
         if (cons.length) { const T = ttl(cons, tr(`Le conseil ${dP} aux juniors`, `${poss(P)} advice to juniors`)); add('conseils', sec(tr('Conseil', 'Advice'), T, cons.map(r => q(r, T) + (r.titre && norm(r.titre).replace(/[.!]$/, '') !== norm(p.citation).replace(/[.!]$/, '') ? `<p class="big">${esc(r.titre)}</p>` : '') + (r.reponse ? `<p>${rich('conseil', r.reponse)}</p>` : '')).join(''), '', cons[0].question), { tile: true }); }
@@ -765,7 +765,7 @@ function buildSite(SITE, RAW, opts) {
         CH.forEach(c => {
           const bl = blocks[c[0]].slice().sort((a, b) => a.ord - b.ord || a.seq - b.seq);
           if (!bl.length) return;
-          if (!xxlDone && ['expertise', 'inspirations', 'vision', 'conseils'].indexOf(c[0]) >= 0) { h += xxlHtml; xxlDone = true; }
+          if (!xxlDone && ['expertise', 'inspirations', 'vision', 'conseils'].indexOf(c[0]) >= 0) { const lp = h.lastIndexOf('<figure class="pull"'); if (lp >= 0 && h.indexOf('</figure>', lp) + 9 === h.length) h = h.slice(0, lp); h += xxlHtml; xxlDone = true; }
           cn++;
           h += `<p class="chap" id="ch-${c[0]}"><span class="chap-n">${pad(cn)}</span><span class="chap-t">${esc(c[1])}</span></p>`;
           const items = [];

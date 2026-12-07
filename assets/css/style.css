@@ -793,10 +793,8 @@ main>section.band:last-child:has(.final){padding-bottom:32px}
 .chap-n{font-weight:800;color:var(--pink);font-size:15px;letter-spacing:.06em}
 .chap-t{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .fiche>.sec,.fiche>.career,.fiche>.mind,.fiche>.hot,.fiche>.method{scroll-margin-top:140px}
-.pull{margin:clamp(22px,3.5vw,38px) 0 clamp(26px,4vw,44px);padding-left:clamp(16px,2.4vw,26px);border-left:5px solid var(--pink)}
-.pull blockquote p{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.14;color:var(--pinkd);text-wrap:balance}
-.pull figcaption{margin-top:10px;font-size:14px;font-weight:600;color:var(--mut)}
-.pull figcaption::before{content:"— "}
+.fiche .pull{text-align:center;border:0;padding:clamp(16px,3vw,32px) 0;margin:0 0 clamp(20px,3vw,28px)}
+.fiche .pull p{font-size:clamp(26px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.12;text-wrap:balance;color:var(--ink)}
 mark.u{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sec.v-hot mark.u{background:linear-gradient(transparent 58%,rgba(255,141,184,.5) 58%,rgba(255,141,184,.5) 92%,transparent 92%)}
 .sec.flat{background:none;border:0;box-shadow:none;border-radius:0;padding:4px 0 4px clamp(16px,2.4vw,24px);border-left:3px solid var(--hl)}

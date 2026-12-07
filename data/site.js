@@ -154,7 +154,10 @@ window.SITE = {
     "Jira": "Gestion de projet",
     "Air360": "Experience Analytics",
     "Lovable": "IA · Design",
-    "Claude Design": "IA · Design"
+    "Claude Design": "IA · Design",
+    "Power BI": "Business Intelligence",
+    "Excel": "Tableur",
+    "Similarweb": "Veille concurrentielle"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
@@ -199,6 +202,11 @@ window.SITE = {
     "Université Bordeaux Montaigne": "u-bordeaux-montaigne.fr",
     "Université Catholique de Lille": "univ-catholille.fr",
     "Lovable": "lovable.dev",
-    "Claude Design": "claude.ai"
+    "Claude Design": "claude.ai",
+    "Inditex": "inditex.com",
+    "Zara": "zara.com",
+    "Power BI": "powerbi.microsoft.com",
+    "Excel": "microsoft.com",
+    "Similarweb": "similarweb.com"
   }
 };

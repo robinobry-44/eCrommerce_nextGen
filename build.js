@@ -669,7 +669,7 @@ function buildSite(SITE, RAW, opts) {
         // Chapitres : parcours → apprentissages → vécu → expertise → inspirations → vision et partis pris → conseils
         const CH = [['parcours', tr('Formation et débuts', 'Education and early days')], ['appris', tr('Sur le terrain', 'On the job')], ['vecu', tr('Réussites, défis et erreurs', 'Wins, challenges and mistakes')], ['expertise', tr('Expertise et méthode', 'Expertise and method')], ['inspirations', tr('Inspirations', 'Inspirations')], ['vision', tr('Vision et partis pris', 'Vision and hot takes')], ['conseils', tr('Conseils', 'Advice')]];
         const chapOf = k => /sur le tas|^ce qu.elle a appris/.test(k) ? 'appris' : /reussite|defi\b|echec|erreur|ce que ca lui a appris|surprise|decouverte/.test(k) ? 'vecu' : /definition|challenge|framework|stack|kpi|secret sauce/.test(k) ? 'expertise' : /inspiration/.test(k) ? 'inspirations' : /conseil|hack pour|dernier mot|libre antenne/.test(k) ? 'conseils' : /parcours|profil|declic/.test(k) ? 'parcours' : 'vision';
-        const SHOWREL = { mentor: 1, recommends: 1 }; // seuls « Mentor » et « Recommandé » apportent une information
+        const SHOWREL = {}; // seuls « Mentor » et « Recommandé » apportent une information
         const blocks = {}; CH.forEach(c => { blocks[c[0]] = []; });
         let seq = 0;
         const add = (ch, html, o) => blocks[ch].push(Object.assign({ html, seq: seq++, ord: 0 }, o || {}));

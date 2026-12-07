@@ -40,14 +40,17 @@ window.SITE = {
 
   // Newsletter Buttondown : bloc d'inscription affiché en bas de chaque page. Mettre action: "" pour le masquer.
   newsletter: {
-    action: "https://buttondown.com/api/emails/embed-subscribe/RobinCRO",
+    // Pour l'instant (choix de Robin, 2026-12-07) : les emails de la liste d'attente arrivent via Web3Forms (même clé que « Proposer un talent »),
+    // sans connexion à Buttondown ni email de confirmation. Pour repasser sur Buttondown : via: "" et remettre l'action ci-dessous.
+    via: "web3forms",
+    action: "",   // ancien : "https://buttondown.com/api/emails/embed-subscribe/RobinCRO"
     referral: "https://buttondown.com/refer/RobinCRO",
     surtitre: "Newsletter · bientôt",
     titre: "La newsletter arrive bientôt",
     texteCourt: "Inscris-toi pour recevoir le premier numéro et les nouveaux portraits.",
     texte: "Elle n'est pas encore lancée. Inscris-toi sur la liste d'attente pour recevoir le premier numéro et les nouveaux portraits de la Next Gen.",
     bouton: "Rejoindre la liste d'attente",
-    merci: "C'est noté, tu es sur la liste d'attente ! Pense à vérifier ta boîte mail (et tes spams) pour confirmer ton inscription."
+    merci: "C'est noté, tu es sur la liste d'attente ! Tu recevras le premier numéro dès son lancement."
   },
 
   liens: {

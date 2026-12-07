@@ -710,3 +710,7 @@ h1 .hl::after,h2 .hl::after{position:absolute;right:-.48em;top:-.08em;margin:0}
 @media(max-width:900px){.kcroc{display:none}}
 /* hero : les 3 traits scintillent au bout de « e-commerce. », pas au-dessus de la ligne précédente */
 .hero h1 .hl::after{top:.22em;right:-.5em}
+/* #MotClé : tuiles de même hauteur, le mot tient sur une ligne et rétrécit s'il est long */
+.kw{container-type:inline-size}
+.kw b{white-space:nowrap;font-size:min(clamp(28px,2.6vw,36px),calc(175cqi / var(--n,8)))}
+.kw b{display:flex;align-items:center;justify-content:center;height:clamp(44px,4vw,56px);line-height:1}

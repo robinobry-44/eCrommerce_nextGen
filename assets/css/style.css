@@ -778,3 +778,6 @@ main>section.band:last-child:has(.final){padding-bottom:32px}
 .sg-card .sg-ok{color:var(--pinkd)}
 .final form.sg{max-width:640px}
 .final .sg input[type=url]{flex:1.4 1 220px}.final .sg input[type=email]{flex:1 1 170px}
+/* Page Talents : tri */
+.sortbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.sort-l{font-size:14px;color:var(--mut);margin-right:2px}

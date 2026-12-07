@@ -42,5 +42,20 @@
     var f = e.target.closest('[data-filter]');
     if (f) { state[f.getAttribute('data-filter')] = f.getAttribute('data-value'); render(); }
   });
+  // Tri : n° Next Gen (ordre du HTML) ou ordre alphabétique (prénom puis nom), dans chaque promo ; la carte « Prochain portrait » reste en dernier.
+  var sorts = $$('[data-sort]');
+  function sortBy(mode) {
+    $$('.pgrid').forEach(function (g) {
+      var cards = Array.prototype.slice.call(g.querySelectorAll('[data-item]')), tail = Array.prototype.slice.call(g.children).filter(function (c) { return cards.indexOf(c) < 0; });
+      cards.sort(function (a, b) {
+        return mode === 'az' ? (a.getAttribute('data-nom') || '').localeCompare(b.getAttribute('data-nom') || '', 'fr') : (+a.getAttribute('data-num') || 0) - (+b.getAttribute('data-num') || 0);
+      });
+      cards.concat(tail).forEach(function (c) { g.appendChild(c); });
+    });
+    sorts.forEach(function (b) { var on = b.getAttribute('data-sort') === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    try { var u = new URLSearchParams(location.search); if (mode === 'az') u.set('tri', 'az'); else u.delete('tri'); history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file:// */ }
+  }
+  sorts.forEach(function (b) { b.addEventListener('click', function () { sortBy(b.getAttribute('data-sort')); }); });
   render();
+  if (sorts.length && params.get('tri') === 'az') sortBy('az');
 })();

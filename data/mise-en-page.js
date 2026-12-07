@@ -30,6 +30,7 @@ window.MISE_EN_PAGE = {
   },
   "salome-klein": {
     blocs: {
+      "Ses inspirations": { extrait: "le mot d'ordre c'est la curiosité, surtout dans le digital où tout évolue ultra vite" },
       "declic": { mots: ["Le vrai déclic s'est fait pendant mon stage chez Orange"] },
       "La leçon apprise sur le tas": { mots: ["mon plus grand levier d'autonomie et de rapidité"] },
       "Sa plus belle réussite": { mots: ["j'ai formé les équipes pour inscrire le réflexe data dans la culture interne"] },
@@ -45,6 +46,7 @@ window.MISE_EN_PAGE = {
   },
   "lisa-kolodziejczak": {
     blocs: {
+      "Ses inspirations": { extrait: "toujours me challenger, aller chercher l'extra mile pour rester ambitieuse et toujours apprendre" },
       "Son parcours": { mots: ["Je recommande à tout le monde de passer par l'agence"], extrait: "ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes" },
       "Son plus gros challenge": { mots: ["souvent, les équipes sont très silotées"] },
       "La tendance qui l'enthousiasme": { mots: ["se dégager du temps"] },
@@ -53,6 +55,7 @@ window.MISE_EN_PAGE = {
   },
   "baptiste-bugnicourt": {
     blocs: {
+      "Ses inspirations": { extrait: "je conseillerais de suivre les responsables CRO sur LinkedIn, qui pour certains publient régulièrement sur le sujet" },
       "Son profil hybride": { mots: ["faire le pont entre les enjeux stratégiques et opérationnels"] },
       "declic": { mots: ["C'est véritablement sur le terrain, en plongeant les mains dans le e-commerce, que j'ai eu le déclic final"] },
       "La leçon apprise sur le tas": { mots: ["en toute autonomie"] },
@@ -68,6 +71,7 @@ window.MISE_EN_PAGE = {
   "chaza-shqeif": {
     fusions: { "Le CRO, un travail d'atelier": "Sa définition du CRO" },
     blocs: {
+      "Ses inspirations": { extrait: "par-dessus tout : les avis clients de votre propre site, c'est la ressource la plus précieuse" },
       "Son parcours": { mots: ["Ce métier m'a appris à mettre le public au centre"] },
       "declic": { extrait: "Je n'ai pas changé de valeurs, j'ai changé d'outils." },
       "La leçon apprise sur le tas": { mots: ["chacun avec ses mots et ses priorités"] },

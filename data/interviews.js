@@ -271,7 +271,7 @@ window.INTERVIEWS = [
     featured: true,
     photo: "images/interviews/lisa-kolodziejczak.jpg",
     photos: [],
-    lienLinkedin: "",                    // À FOURNIR
+    lienLinkedin: "https://www.linkedin.com/in/lisa-kolodziejczak-5a7361184/",
     expertises: ["UX", "CRO", "Data"],
     citation: "Le meilleur hack, c'est de toujours aller chercher l'inconfort.",
     accroche: "On ne peut pas optimiser et créer des variations impactantes sans l'UX et la user research.",
@@ -320,7 +320,7 @@ window.INTERVIEWS = [
     featured: true,
     photo: "images/interviews/baptiste-bugnicourt.jpg",
     photos: [],
-    lienLinkedin: "",                    // À FOURNIR
+    lienLinkedin: "https://www.linkedin.com/in/baptiste-bugnicourt/",
     expertises: ["CRO", "Experimentation", "Data", "UX"],
     citation: "L'IA doit rester un accélérateur opérationnel, pas un cache-misère stratégique.",
     accroche: "Il ne faut pas avoir d'a priori sur les résultats que peuvent donner des petites variations de parcours.",
@@ -497,6 +497,7 @@ window.INTERVIEWS = [
     nom: "Fahd Gueddi",
     poste: "CRO & E-commerce Data Analyst",
     entreprise: "Inditex (Zara)",        // champ « Entreprise » du formulaire ; il cite Zara dans ses réponses
+    marque: "Zara",                      // marque employeuse mise en avant dans le JSON-LD (worksFor = Zara, parentOrganization = Inditex)
     typeProfil: "annonceur",
     secteur: "Mode",
     date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)
@@ -505,7 +506,7 @@ window.INTERVIEWS = [
     featured: true,
     photo: "images/interviews/fahd-gueddi.jpg", // source 200×200 : une photo plus grande serait plus nette
     photos: [],
-    lienLinkedin: "",                    // À FOURNIR
+    lienLinkedin: "https://www.linkedin.com/in/fahd-gueddi-892023216/",
     expertises: ["CRO", "Data", "E-commerce"],
     citation: "Comprendre avant d'optimiser, tester avant de conclure.",
     accroche: "Derrière chaque chiffre, il y a un utilisateur avec un comportement et des attentes.",

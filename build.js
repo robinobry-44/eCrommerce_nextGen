@@ -170,7 +170,7 @@ function buildSite(SITE, RAW, opts) {
       accroche: it.accroche || '', intro: it.intro || '',
       careerPath: list(it.careerPath).map(c => typeof c === 'string' ? { etape: c } : c).filter(c => c && has(c.etape)),
       reponses: list(it.reponses).filter(r => r && typeof r === 'object'),
-      marques: list(it.marques).filter(has).map(canon),
+      marques: list(it.marques).filter(has).map(canon), marque: it.marque || '',
       outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '' })),
       mentors: list(it.mentors).map(m => typeof m === 'string' ? { nom: m } : m).filter(m => m && has(m.nom))
         .map(m => ({ nom: canon(m.nom), expertise: m.expertise || '', citation: m.citation || '', organisation: has(m.organisation) ? canon(m.organisation) : '', lienLinkedin: m.lienLinkedin || '', photo: checkImg(m.photo, m.nom), relation: REL[norm(m.relation)] ? norm(m.relation) : 'inspired_by' })),
@@ -413,7 +413,7 @@ function buildSite(SITE, RAW, opts) {
   const authorPhoto = checkImg(AUTHOR.photo, AUTHOR.nom || 'l\'auteur');
   if (authorPhoto) ROBIN.image = abs(authorPhoto);
   const personLD = p => {
-    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: p.entreprise && !p.entrepriseMasquee ? { '@type': 'Organization', name: p.entreprise } : undefined };
+    const o = { '@type': 'Person', '@id': abs(p.path) + '#personne', name: p.nom, url: abs(p.path), jobTitle: p.poste, worksFor: p.entreprise && !p.entrepriseMasquee ? (p.marque ? { '@type': 'Organization', name: p.marque, parentOrganization: { '@type': 'Organization', name: String(p.entreprise).replace(/\s*\([^)]*\)\s*$/, '') } } : { '@type': 'Organization', name: p.entreprise }) : undefined };
     if (p.photo) o.image = abs(p.photo);
     if (p.lienLinkedin) o.sameAs = [p.lienLinkedin];
     if (p.expertises.length) o.knowsAbout = p.expertises;
@@ -622,6 +622,7 @@ function buildSite(SITE, RAW, opts) {
     const descRest = covered.filter(c => c !== PATH_LBL).join(', ') || XP_LBL;
     const desc = clamp(ENG ? `Discover ${poss(p.nom)} career path, ${p.poste}${CHEZ(p)}: ${descRest}${p.citation ? '. “' + p.citation + '”' : '.'}` : `Découvrez le parcours ${de(p.nom)}, ${p.poste}${CHEZ(p)} : ${descRest}${p.citation ? '. « ' + p.citation + ' »' : '.'}`);
     const person = personLD(p);
+    person.description = p.intro || autoIntro;
     const art = { '@type': 'Article', '@id': U(p.path) + '#article', headline: clamp(p.nom + ', ' + p.poste + CHEZ(p), 110), description: desc, inLanguage: INLANG,
       url: U(p.path), mainEntityOfPage: U(p.path), image: p.photo ? abs(p.photo) : abs('images/og-image.png'), author: ROBIN, publisher: { '@id': ORG['@id'] }, about: { '@id': person['@id'] },
       keywords: p.expertises.concat(p.outils.map(o => o.nom), p.sujets).join(', ') };

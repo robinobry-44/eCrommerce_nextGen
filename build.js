@@ -508,8 +508,8 @@ function buildSite(SITE, RAW, opts) {
         `<h1>${tr('La nouvelle génération du <span class="hl2">CRO</span> et du <span class="hl nw">e-commerce.</span>', 'The new generation of <span class="hl2">CRO</span> and <span class="hl nw">e-commerce.</span>')}</h1>` +
         `<p class="lead">${esc(SITE.accroche || SITE.sousTitre || '')}</p><p class="vh">${esc(SITE.sousTitre || '')}</p>` +
         `<div class="ctas"><a class="btn" href="${L('talents/')}" data-umami-event="cta-talents" data-umami-event-position="hero">${tr('Découvrir les talents →', 'Discover the talents →')}</a></div>` +
-        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.map(p => miniAv(p, L, 'st')).join('')}</span><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>${latest.entreprise ? ', ' + esc(latest.entreprise) : ''}</span></a>` : '') +
-        `<img class="hcroc" src="${L.a('images/mascottes/m-micro.webp')}" alt="${tr('La mascotte crocodile tend le micro aux talents', 'The crocodile mascot holding out the mic to the talents')}" width="480" height="376" fetchpriority="low" decoding="async"></div>`;
+        (latest ? `<a class="faces" href="${L(latest.path)}"><span class="stack" aria-hidden="true">${ALL.slice(1).concat(ALL[0]).map(p => miniAv(p, L, 'st')).join('')}</span><svg class="farr" aria-hidden="true" viewBox="0 0 44 26" width="40" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 6c6 14 22 17 36 9"/><path d="M31 10l8 5-7 6"/></svg><span><em class="new">${tr('Nouveau', 'New')}</em> <b>${esc(latest.nom)}</b>${latest.entreprise ? ', ' + esc(latest.entreprise) : ''}</span></a>` : '') +
+        '</div>';
       // Entreprises actuelles + passées (parcours), sauf talents à entreprise masquée (ni actuelle ni anciennes)
       const cos = []; const seen = new Set();
       const addCo = c => { if (!has(c)) return; const k = norm(canon(c)); if ([...seen].some(x => x === k || x.startsWith(k) || k.startsWith(x))) return; seen.add(k); cos.push(c); };

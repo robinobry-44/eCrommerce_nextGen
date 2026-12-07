@@ -483,11 +483,9 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 
 /* 404 */
 .mascot{width:clamp(160px,20vw,240px);height:auto}
-/* hero : croco au micro, posé sur le filet qui ferme le bloc */
-.hero>.wrap.center{position:relative;padding-bottom:clamp(20px,3vw,32px);border-bottom:1px solid var(--line)}
-.hcroc{position:absolute;left:max(4vw,16px);bottom:0;width:clamp(170px,17vw,250px);height:auto;pointer-events:none}
-@media(max-width:1100px){.hcroc{width:150px}}
-@media(max-width:900px){.hcroc{position:static;display:block;width:150px;margin:18px auto 0}.hero>.wrap.center{padding-bottom:0}}
+/* hero : la dernière pastille (dernier portrait) reliée à « Nouveau » par une flèche dessinée */
+.farr{color:var(--pink);flex:none;margin:0 -4px 0 -10px;transform:translateY(-4px)}
+@media(max-width:600px){.faces{flex-direction:column;gap:2px}.farr{transform:translateX(96px) rotate(120deg) scaleY(-1);margin:2px 0;width:32px;height:22px}}
 
 /* ---------- Insights ---------- */
 .ins-list{display:grid;gap:12px}

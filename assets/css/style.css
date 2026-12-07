@@ -171,7 +171,7 @@ span.logo{display:inline-grid;place-items:center;background:#fff;border:1px soli
 .anc-w{position:relative}
 .anc{position:absolute;bottom:calc(100% - 1px);width:clamp(120px,12vw,170px);height:auto;pointer-events:none;z-index:0}
 .anc-l{left:clamp(0px,2vw,40px)}.anc-r{right:clamp(0px,2vw,40px)}
-.anc-w>.cards3{position:relative;z-index:1}
+.anc-w>.cards3,.anc-w>.kws{position:relative;z-index:1}
 
 /* bloc Premier job de l'accueil */
 .jobs-h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 0;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden}

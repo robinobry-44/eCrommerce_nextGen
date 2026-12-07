@@ -178,7 +178,16 @@ window.SITE = {
     "KEDGE": "kedge",
     "ISCID-CO": "iscid-co",
     "Power BI": "power-bi",
-    "Excel": "excel"
+    "Excel": "excel",
+    "EM Strasbourg": "em-strasbourg",
+    "BSB Lyon": "bsb",
+    "Orange": "orange",
+    "Croix-Rouge française": "croix-rouge",
+    "Cewe": "cewe",
+    "Decathlon Pro": "decathlon-pro",
+    "Welyft": "welyft",
+    "IAE de Lille": "iae-lille",
+    "Showroomprivé": "showroomprive"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

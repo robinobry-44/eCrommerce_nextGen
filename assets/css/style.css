@@ -893,3 +893,6 @@ mark.u{background:var(--hl);color:inherit;padding:.04em .14em;margin:0 -.04em;bo
   .ib-2{grid-template-columns:1fr}
   .ib-row .ib-b{grid-template-columns:minmax(0,1fr)}.ib-row .ib-b>.ib-l{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:6px}
 }
+/* images sans fond rose : seul le carré de substitution (sans visuel) garde le dégradé */
+.ib-img{background:none}
+.ib-img .rwl-ph{background:var(--grad)}

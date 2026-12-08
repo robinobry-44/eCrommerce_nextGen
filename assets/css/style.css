@@ -962,9 +962,10 @@ mark.u{background:var(--hl);color:inherit;padding:.04em .14em;margin:0 -.04em;bo
 
 /* Premier job : offres en liste + fiche rapide à droite, filtre en phrase */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.01em;margin:16px 0 22px;line-height:1.5}
-.pf-s{position:relative;display:inline-flex;align-items:center;gap:8px;padding:2px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--pink);color:var(--pinkd);cursor:pointer}
-.pf-s::after{content:"▾";font-size:.6em}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--mut);margin:14px 0 18px;line-height:1.4}
+.pf-s{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;transition:border-color .2s}
+.pf-s:hover{border-color:var(--pink)}
+.pf-s::after{content:"▾";font-size:11px;color:var(--pinkd)}
 .pf-s:focus-within{outline:3px solid var(--pink);outline-offset:2px}
 .pf-s select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
 .po-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}

@@ -997,3 +997,14 @@ a.po-tool:hover{border-color:var(--pink)}.po-tool small{font-size:11.5px;color:v
 .po-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 html:not(.js) .po-detail{display:none}
 @media(max-width:900px){.po-grid{grid-template-columns:minmax(0,1fr)}.po-detail{display:none}.po-list{max-height:none}}
+
+/* Pastilles outils / talents (même forme) et archives en lignes compactes */
+.po-pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.po-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--bg);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;min-height:40px}
+.po-pill:not(:has(.logo)){padding-left:14px}
+a.po-pill:hover{border-color:var(--pink)}
+.po-pill .logo{background:#fff;border:1px solid var(--line)}
+.po-arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;max-height:none;overflow:visible}
+.po-arch .po-row+.po-row{margin-top:0}
+.po-arch .job-badge-closed{background:var(--line);color:var(--mut)}
+@media(max-width:900px){.po-arch{grid-template-columns:minmax(0,1fr)}}

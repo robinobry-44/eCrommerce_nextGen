@@ -343,8 +343,9 @@ function buildSite(SITE, RAW, opts) {
   const firstStep = p => {
     const e = p.careerPath.find(c => c.type !== 'formation');
     if (!e) return null;
-    const d = norm(e.detail || ''), contrat = /altern|work-study|apprenti/.test(d) ? CONTRATS.alternance : /stage|intern/.test(d) ? CONTRATS.stage : '';
-    return { entreprise: e.etape, contrat };
+    // Ni stage ni alternance : premier emploi, affiché en CDI (choix de Robin, 2026-12-08)
+    const d = norm(e.detail || ''), k = /altern|work-study|apprenti/.test(d) ? 'alternance' : /stage|intern/.test(d) ? 'stage' : 'cdi';
+    return { entreprise: e.etape, contrat: CONTRATS[k], k, anonyme: !!e.anonyme };
   };
 
   /* ---------- liens relatifs ---------- */
@@ -907,11 +908,15 @@ function buildSite(SITE, RAW, opts) {
         `<h1>${tr('Ton premier job <span class="hl">commence ici.</span>', 'Your first job <span class="hl">starts here.</span>')}</h1>` +
         `<p class="lead wide">${tr("Chaque talent de la Next Gen a fait un premier pas : un stage, une alternance, un premier emploi. Voici les leurs, et une sélection d'offres juniors (stage, alternance, CDI) pour faire le vôtre.", 'Every Next Gen talent took a first step: an internship, a work-study contract, a first job. Here are theirs, and a selection of junior offers (internship, work-study, permanent) to take yours.')}</p></section>`;
       const steps = ALL.map(p => ({ p, f: firstStep(p) })).filter(x => x.f);
-      if (steps.length) {
-        h += `<section class="fp" aria-labelledby="fp-h"><h2 class="eyebrow rule" id="fp-h">${tr('Leur premier pas', 'Their first step')}</h2><ul class="fp-grid">` +
-          steps.map(({ p, f }) => `<li><a class="fp-i" href="${L(p.path)}">${portrait(p, L, { cls: 'sm' })}<span class="fp-txt"><strong>${esc(p.nom)}</strong>` +
-            `<span class="fp-row"><span class="fp-k">${tr('Premier pas', 'First step')}</span>${f.contrat ? esc(f.contrat) + ' · ' : ''}${esc(f.entreprise)}</span>` +
-            `<span class="fp-row"><span class="fp-k">${tr("Aujourd'hui", 'Today')}</span>${esc(PC(p))}</span></span></a></li>`).join('') + '</ul></section>';
+      // Leur premier pas : cartes qui défilent (photo + prénom, 1er pas ⟶ aujourd'hui). Étapes anonymes exclues ; employeur masqué jamais affiché.
+      const trips = steps.filter(x => !x.f.anonyme);
+      if (trips.length) {
+        const card = ({ p, f }) => `<li><a class="fp-c" href="${L(p.path)}">${portrait(p, L, { cls: 'fc', sizes: '48px' })}<span class="fp-txt"><strong>${esc(p.prenom)}</strong>` +
+          `<span class="fp-r"><span class="fp-b fp-${f.k}">${esc(f.contrat)}</span>${esc(f.entreprise)}<span class="fp-arr" aria-label="${tr("puis aujourd'hui", 'then today')}">⟶</span>` +
+          `<span class="fp-now">${esc(p.poste)}${p.entreprise && !p.entrepriseMasquee ? ` · <b>${esc(p.entreprise)}</b>` : ''}</span></span></span></a></li>`;
+        const run = trips.map(card).join('');
+        h += `<section class="fp" aria-labelledby="fp-h"><div class="fp-head"><h2 class="eyebrow" id="fp-h">${tr("Leur premier pas, et aujourd'hui", 'Their first step, and today')}</h2><a href="${L('talents/')}">${tr('Voir leurs parcours →', 'See their paths →')}</a></div>` +
+          `<div class="fp-mq"><div class="fp-t"><ul>${run}</ul><ul aria-hidden="true" inert>${run}</ul></div></div></section>`;
       }
       const fams = METIERS.filter(m => JOBS.some(j => j.metier === m.key));
       h += `<section class="jobs" aria-labelledby="jobs-h"><div class="row-between"><h2 class="h2" id="jobs-h">${tr('Les offres du moment', 'Current offers')}</h2><p class="mono small" id="result-label" data-one="${tr('offre', 'offer')}" data-many="${tr('offres', 'offers')}" aria-live="polite">${plural(JOBS.length, tr('offre', 'offer'), tr('offres', 'offers'))}</p></div>` +

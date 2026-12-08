@@ -918,24 +918,48 @@ function buildSite(SITE, RAW, opts) {
         h += `<section class="fp" aria-labelledby="fp-h"><div class="fp-head"><h2 class="eyebrow" id="fp-h">${tr("Leur premier pas, et aujourd'hui", 'Their first step, and today')}</h2><a href="${L('talents/')}">${tr('Voir leurs parcours →', 'See their paths →')}</a></div>` +
           `<div class="fp-mq"><div class="fp-t"><ul>${run}</ul><ul aria-hidden="true" inert>${run}</ul></div></div></section>`;
       }
-      const fams = METIERS.filter(m => JOBS.some(j => j.metier === m.key));
-      h += `<section class="jobs" aria-labelledby="jobs-h"><div class="row-between"><h2 class="h2" id="jobs-h">${tr('Les offres du moment', 'Current offers')}</h2><p class="mono small" id="result-label" data-one="${tr('offre', 'offer')}" data-many="${tr('offres', 'offers')}" aria-live="polite">${plural(JOBS.length, tr('offre', 'offer'), tr('offres', 'offers'))}</p></div>` +
+      /* Offres : liste à gauche, fiche rapide à droite, filtre en phrase (choix de Robin, 2026-12-08) */
+      const IDF = /^(75|77|78|91|92|93|94|95)$/;
+      const zoneOf = v => { const m = /\(([^)]+)\)\s*$/.exec(v || ''), x = m ? norm(m[1]) : ''; return PAYS[x] ? 'etranger' : IDF.test(x) ? 'idf' : /^\d{2,3}$/.test(x) ? 'region' : ''; };
+      const poLogo = (j, cls) => { const d = j.domaine || LOGOS[norm(canon(j.entreprise))]; return `<span class="po-lg ${cls || ''}" aria-hidden="true"><span class="job-ini">${esc(initials(j.entreprise))}</span>${d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&amp;sz=256" alt="" width="64" height="64" loading="lazy" onerror="this.remove()">` : ''}</span>`; };
+      const toolTile = n => { const t = toolOf(n), has_ = LOCAL_LOGOS[norm(canon(n))] || LOGOS[norm(canon(n))], inner = has_ ? logo(n, 40, true) : `<span class="po-tph">${esc(n)}</span>`;
+        return `<li>${t && t.page ? `<a class="po-tool" href="${L(t.path)}">` : '<span class="po-tool">'}${inner}${has_ ? `<small>${esc(n)}</small>` : ''}${t && t.page ? '</a>' : '</span>'}</li>`; };
+      // Talents liés à l'offre : ont travaillé dans l'entreprise ou utilisent / citent un outil de l'annonce. Jamais les talents à parcours anonyme ni un employeur masqué.
+      const tkey = n => norm(canon(n));
+      const linked = j => ALL.filter(p => !p.careerPath.some(c => c.anonyme)).map(p => {
+        const why = [], co = tkey(j.entreprise).replace(/\s*\(.*\)$/, '');
+        const past = p.careerPath.find(c => c.type === 'experience' && tkey(c.etape) === co);
+        if (past) why.push(tr('A travaillé chez ', 'Worked at ') + canon(j.entreprise).replace(/\s*\(.*\)$/, ''));
+        else if (!p.entrepriseMasquee && tkey(p.entreprise).replace(/\s*\(.*\)$/, '') === co) why.push(tr('Travaille chez ', 'Works at ') + canon(j.entreprise).replace(/\s*\(.*\)$/, ''));
+        const tl = j.outils.filter(o => p.outils.some(x => tkey(x.nom) === tkey(o)));
+        if (tl.length) why.push(tr('Utilise ', 'Uses ') + tl.join(', '));
+        return why.length ? { p, why: why.join(' · ') } : null;
+      }).filter(Boolean);
+      const nowJ = JOBS.slice();
+      const contrats = Object.keys(CONTRATS).filter(k => nowJ.some(j => j.contrat === k));
+      const metiers = METIERS.filter(m => nowJ.some(j => j.metier === m.key));
+      const zones = ['idf', 'region', 'etranger'].filter(z => nowJ.some(j => zoneOf(j.ville) === z));
+      const CT_TXT = { '': tr('une offre', 'an offer'), stage: tr('un stage', 'an internship'), alternance: tr('une alternance', 'a work-study'), cdi: tr('un premier emploi (CDI)', 'a first job (permanent)'), cdd: tr('un CDD', 'a fixed-term job') };
+      const MT_TXT = { '': tr('tous les domaines', 'any field'), cro: tr('le CRO', 'CRO'), analytics: tr('le web & data analytics', 'web & data analytics'), ecommerce: tr("l'e-commerce", 'e-commerce'), ux: tr("l'UX & la recherche utilisateur", 'UX & user research') };
+      const ZN_TXT = { '': tr('partout', 'anywhere'), idf: tr('en Île-de-France', 'in Île-de-France'), region: tr('en région', 'outside Paris'), etranger: tr("à l'étranger", 'abroad') };
+      const sel = (key, label, opts, txt) => `<label class="pf-s"><span class="pf-v" aria-hidden="true">${esc(txt[''])}</span><span class="sr">${esc(label)}</span><select data-pf="${key}">` + ['', ...opts].map(o => `<option value="${o}">${esc(txt[o])}</option>`).join('') + '</select></label>';
+      h += `<section class="jobs po" aria-labelledby="jobs-h" data-po><div class="row-between"><h2 class="h2" id="jobs-h">${tr('Les offres du moment', 'Current offers')}</h2><p class="mono small" id="po-count" aria-live="polite" data-one="${tr('offre', 'offer')}" data-many="${tr('offres', 'offers')}">${plural(JOBS.length, tr('offre', 'offer'), tr('offres', 'offers'))}</p></div>` +
         `<p class="note">${tr("Sélectionnées à la main par NextGen sur les sites d'emploi. Chaque offre a sa page, avec notre avis ; la candidature se fait sur l'annonce d'origine.", 'Hand-picked by NextGen from job boards. Each offer has its own page with our take; you apply on the original listing.')}</p>`;
       if (!JOBS.length) h += `<p class="empty">${tr('Pas d\'offre sélectionnée pour le moment : la prochaine sélection arrive bientôt.', 'No offers selected right now: the next selection is coming soon.')}</p>`;
       else {
-        if (fams.length > 1) h += `<div class="filters js-only" role="group" aria-label="${tr('Filtrer par métier', 'Filter by job family')}"><button type="button" class="filter on" data-filter="metier" data-value="" aria-pressed="true">${tr('Tous', 'All')}</button>${fams.map(m => `<button type="button" class="filter" data-filter="metier" data-value="${m.key}" aria-pressed="false">${esc(m.nom)} <small>${JOBS.filter(j => j.metier === m.key).length}</small></button>`).join('')}</div>`;
-        h += '<div data-list>' + fams.map(m => {
-          const js = JOBS.filter(j => j.metier === m.key);
-          return `<section class="job-fam" data-group aria-labelledby="jf-${m.key}"><div class="job-fam-h"><h3 class="promo-h" id="jf-${m.key}">${esc(m.nom)} <span>${js.length}</span></h3>` +
-            '</div><ul class="job-list">' +
-            js.map(j => `<li class="job c-${j.contrat}" data-item data-metier="${m.key}" data-search="">` +
-              `<div class="job-top"><p class="job-meta"><span class="job-badge">${esc(CONTRATS[j.contrat] || j.contrat)}</span>${j.ville ? `<span class="job-city">${esc(j.ville)}</span>` : ''}</p>` +
-              `<h4 class="job-t"><a href="${L(j.path)}">${esc(j.titre)}</a></h4><p class="job-co">${esc(j.entreprise)}</p></div>${jobLogo(j)}` +
-              (j.pourquoi ? `<p class="job-why"><span>${tr('Pourquoi on l\'a retenue', 'Why we picked it')}</span>${esc(j.pourquoi)}</p>` : '') +
-              `<div class="job-foot">${j.outils.length ? `<p class="job-tools">${j.outils.map(toolLink).join('')}</p>` : '<span></span>'}` +
-              `<div class="job-acts"><a class="job-ext" href="${esc(j.lien)}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${m.key}">${tr("Annonce d'origine", 'Original listing')} ↗</a>` +
-              `<a class="btn job-go" href="${L(j.path)}" data-umami-event="job-page" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${m.key}">${tr('Notre avis', 'Our take')} →</a></div></div></li>`).join('') + '</ul></section>';
-        }).join('') + '</div><p class="empty hidden" id="empty" data-tpl="' + tr('Aucune offre pour ce métier en ce moment.', 'No offer for this job family right now.') + '"></p>';
+        h += `<p class="pf js-only">${tr('Je cherche', "I'm looking for")} ${sel('contrat', tr('Type de contrat', 'Contract type'), contrats, CT_TXT)} ${tr('dans', 'in')} ${sel('metier', tr('Domaine', 'Field'), metiers.map(m => m.key), MT_TXT)} ${sel('zone', tr('Lieu', 'Location'), zones, ZN_TXT)}</p>`;
+        h += '<div class="po-grid"><ul class="po-list">' + nowJ.map((j, k) =>
+          `<li class="po-row${k ? '' : ' on'}" data-po-item data-slug="${j.slug}" data-contrat="${j.contrat}" data-metier="${j.metier}" data-zone="${zoneOf(j.ville)}"><a href="${L(j.path)}"${k ? '' : ' aria-current="true"'}>${poLogo(j)}<span class="po-m"><b>${esc(j.titre.replace(/\s*\((janvier 2027|alternance, janvier 2027|1er semestre 2027|stage curriculaire)\)/i, ''))}</b><small>${esc(j.entreprise)} · ${esc(j.ville)}</small></span><span class="job-badge c-${j.contrat}">${esc(CONTRATS[j.contrat] || j.contrat)}</span></a></li>`).join('') + '</ul>' +
+          '<div class="po-detail">' + nowJ.map((j, k) => {
+            const f = j.fiche || {}, lk = linked(j);
+            return `<article class="po-d" data-slug="${j.slug}"${k ? ' hidden' : ''}><div class="po-dh">${poLogo(j, 'big')}<div><p class="po-meta"><span class="job-badge c-${j.contrat}">${esc(CONTRATS[j.contrat] || j.contrat)}</span></p><h3>${esc(j.titre)}</h3><p class="po-co">${esc(j.entreprise)}</p></div></div>` +
+              `<dl class="po-facts"><div><dt>${tr('Démarrage', 'Start')}</dt><dd>${f.debut ? esc(f.debut.charAt(0).toUpperCase() + f.debut.slice(1)) : tr('Non précisé dans l\'annonce', 'Not stated in the listing')}</dd></div><div><dt>${tr('Lieu', 'Location')}</dt><dd>${esc(j.ville || '—')}</dd></div><div><dt>${tr('Contrat', 'Contract')}</dt><dd>${esc(CONTRATS[j.contrat] || j.contrat)}</dd></div><div><dt>${tr('Vue le', 'Seen on')}</dt><dd>${esc(fmtDate(j.vuLe) || '—')}</dd></div></dl>` +
+              (j.pourquoi ? `<p class="po-k">${tr("Pourquoi on l'a retenue", 'Why we picked it')}</p><p class="po-why">${esc(j.pourquoi)}</p>` : '') +
+              (j.outils.length ? `<p class="po-k">${tr("Les outils de l'offre", 'Tools in the listing')}</p><ul class="po-tools">${j.outils.map(toolTile).join('')}</ul>` : '') +
+              (lk.length ? `<p class="po-k">${tr('Talents à contacter pour en parler', 'Talents to ask about it')}</p><ul class="po-tal">${lk.map(({ p, why }) => `<li><a href="${L(p.path)}" title="${esc(why)}">${portrait(p, L, { cls: 'fc', sizes: '40px' })}<span><b>${esc(p.prenom)}</b><small>${esc(why)}</small></span></a></li>`).join('')}</ul>` : '') +
+              `<div class="po-acts"><a class="btn job-go" href="${L(j.path)}" data-umami-event="job-page" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr('Lire notre avis', 'Read our take')} →</a><a class="btn ghost" href="${esc(j.lien)}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr("Annonce d'origine", 'Original listing')} ↗</a></div></article>`;
+          }).join('') + '</div></div>' +
+          `<p class="empty hidden" id="po-empty">${tr('Aucune offre pour cette recherche. Essayez « une offre » ou « partout ».', 'No offer matches. Try “an offer” or “anywhere”.')}</p>`;
       }
       h += '</section>';
       if (JOBS_ARCHIVES.length) h += `<section class="jobs jobs-archive" aria-labelledby="jobs-arch-h"><div class="row-between"><h2 class="h2" id="jobs-arch-h">${tr('Offres archivées', 'Archived offers')}</h2><p class="mono small">${plural(JOBS_ARCHIVES.length, tr('offre', 'offer'), tr('offres', 'offers'))}</p></div>` +

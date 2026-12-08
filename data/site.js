@@ -193,6 +193,11 @@ window.SITE = {
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
   logos: {
+    "Google Tag Manager": "tagmanager.google.com",
+    "BigQuery": "cloud.google.com",
+    "Commanders Act": "commandersact.com",
+    "Piwik": "piwik.pro",
+    "Salesforce Commerce Cloud": "salesforce.com",
     "Sport 2000": "sport2000.fr",
     "AB Tasty": "abtasty.com",
     "Microsoft Clarity": "clarity.microsoft.com",

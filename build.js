@@ -911,6 +911,15 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   fs.rmSync(OUT, { recursive: true, force: true });
   Object.keys(res.files).forEach(f => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, res.files[f]); });
   ['assets', 'images'].forEach(d => { if (fs.existsSync(path.join(ROOT, d))) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true }); });
+  // Page d'attente « Bientôt en ligne » (servie à la place de l'accueil par functions/_middleware.js quand elle est activée).
+  // On y recopie le titre, la description, le canonical, les balises de partage et le JSON-LD de l'accueil : rien ne change pour Google ni pour les aperçus de liens.
+  if (fs.existsSync(path.join(ROOT, 'attente', 'index.html'))) {
+    fs.cpSync(path.join(ROOT, 'attente'), path.join(OUT, 'attente'), { recursive: true });
+    const head = ((res.files['index.html'] || '').match(/<head>([\s\S]*?)<\/head>/) || ['', ''])[1];
+    const seo = head.split('\n').filter(l => /^<(title>|meta name="(description|robots|twitter:)|meta property="og:|link rel="(canonical|alternate)"|script type="application\/ld\+json")/.test(l)).join('\n');
+    const p = path.join(OUT, 'attente', 'index.html');
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace('<!--SEO-ACCUEIL-->', seo));
+  }
   // favicon.ico à la racine : c'est là que Google et les navigateurs le cherchent par défaut
   if (fs.existsSync(path.join(ROOT, 'images', 'favicon.ico'))) fs.copyFileSync(path.join(ROOT, 'images', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
   console.log(`✓ ${Object.keys(res.files).length} fichiers générés dans dist/${EN ? ' (FR + EN)' : ''} · ${res.count.people} Talents, ${res.count.outils} outils (${res.count.pagesOutils} pages), ${res.count.insights} insights` + (res.warnings.length ? ` · ⚠ ${res.warnings.length} avertissement(s) ci-dessus` : ''));

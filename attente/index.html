@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--SEO-ACCUEIL-->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#FFF8FA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+/* Page d'attente « Bientôt en ligne » — habillage de la refonte (Bricolage Grotesque, rose #E3437E, encre prune).
+   Le fond est une capture de la nouvelle page d'accueil, floutée DANS le fichier image (rien de lisible, même en l'ouvrant à part). */
+:root{color-scheme:light;--bg:#FFF8FA;--ink:#1E1528;--mut:#6B5F72;--line:#F5E1E9;--pink:#E3437E;--pinkd:#C72C68;--hl:#FFD3E3}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+
+/* aperçu flouté de la future page d'accueil, adapté à l'écran */
+.teaser{position:fixed;inset:0;z-index:0;overflow:hidden}
+.teaser img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:blur(10px) saturate(1.05);transform:scale(1.08)}
+.teaser::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,248,250,.1),rgba(255,248,250,.3) 55%,rgba(255,248,250,.65))}
+
+.top{position:relative;z-index:1;display:flex;justify-content:center;padding:22px 16px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;background:rgba(255,255,255,.7);border:1px solid var(--line);padding:8px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+.brand b{color:var(--pink)}
+
+main{position:relative;z-index:1;min-height:calc(100% - 70px);display:grid;place-items:center;padding:clamp(150px,22vh,210px) max(4vw,16px) 48px}
+.card{position:relative;width:min(640px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(30px,5vw,48px) clamp(22px,5vw,52px) clamp(28px,4vw,40px);text-align:center;box-shadow:0 30px 70px -40px rgba(30,21,40,.45)}
+/* la mascotte n'est jamais flottante : la coupe de son buste repose sur le bord haut de la carte */
+.croco{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:clamp(150px,22vw,200px);height:auto;margin-bottom:-1px;pointer-events:none}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.eyebrow::before{content:"///";color:var(--pink);font-weight:800;letter-spacing:-.5px;font-style:italic}
+h1{margin-top:14px;font-size:clamp(34px,5.4vw,56px);line-height:.98;letter-spacing:-.05em;font-weight:800;text-wrap:balance}
+.hl{color:var(--pinkd);background:linear-gradient(transparent 64%,var(--hl) 64%,var(--hl) 90%,transparent 90%);padding:0 .06em}
+.hl::after{content:"";display:inline-block;vertical-align:.75em;margin-left:.06em;margin-right:-.2em;width:.42em;height:.38em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 60' fill='none' stroke='%23E3437E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M8 52L22 10'/%3E%3Cpath d='M28 54L46 18'/%3E%3Cpath d='M48 56L64 34'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-8deg);animation:scintille 2.4s ease-in-out infinite}
+@keyframes scintille{0%,100%{opacity:1}50%{opacity:.35}}
+.lead{margin:18px auto 0;max-width:30em;font-size:18px;color:var(--mut);text-wrap:pretty}
+.ctas{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;background:var(--ink);color:#fff}
+.btn:hover{background:var(--pinkd);color:#fff}
+.nw{white-space:nowrap}
+.small{margin-top:18px;font-size:13.5px;color:var(--mut)}
+.dots{display:inline-flex;gap:5px;margin-left:4px;vertical-align:middle}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:dot 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="teaser" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/attente/apercu-mobile.webp">
+    <img src="/attente/apercu-desktop.webp" alt="" width="360" height="400" decoding="async" fetchpriority="high">
+  </picture>
+</div>
+
+<header class="top">
+  <span class="brand">#eCROmmerce <b>NextGen</b></span>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="titre">
+    <img class="croco" src="/attente/croco-laptop.webp" alt="" width="360" height="336">
+    <p class="eyebrow">Bientôt en ligne</p>
+    <h1 id="titre">Le micro s'allume <span class="hl nw">bientôt.</span></h1>
+    <p class="lead">Les talents du CRO et du <span class="nw">e-commerce</span> vont prendre la parole ici.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.linkedin.com/in/robinaubry" rel="noopener">Suivre la série sur LinkedIn →</a>
+    </div>
+    <p class="small">Ça arrive très vite<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+  </section>
+</main>
+</body>
+</html>

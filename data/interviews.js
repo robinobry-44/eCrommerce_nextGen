@@ -574,11 +574,11 @@ window.INTERVIEWS = [
     secteur: "Agence data marketing",
     date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 9,                           // À CONFIRMER par Robin
+    numero: 9,
     featured: true,
     photo: "images/interviews/enora-guillemot.jpg",
     photos: [],
-    lienLinkedin: "",                    // LINKEDIN À FOURNIR
+    lienLinkedin: "https://www.linkedin.com/in/enora-guillemot-4b208517b/",
     expertises: ["CRO", "Data"],
     citation: "Le CRO sans enseignements, ce n'est plus du CRO.",
     accroche: "L'IA exécute, l'humain imagine et valide.",

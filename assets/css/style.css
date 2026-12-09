@@ -320,6 +320,11 @@ span.logo{display:inline-grid;place-items:center;background:#fff;border:1px soli
 .radar ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .radar li{font-size:13.5px;border-radius:999px;padding:5px 12px;background:var(--hl);font-weight:500}
 .radar li:nth-child(even){background:var(--lil)}
+/* Mascotte radar (croco au laptop) à droite de la tuile « Sur le radar de » */
+.radar{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.radar-t{flex:1;min-width:0}
+.radar-croc{flex:none;width:clamp(120px,16vw,190px);height:auto;margin:-8px -6px -14px 0}
+@media(max-width:560px){.radar-croc{width:104px}}
 .remember ol{display:grid;gap:12px;margin-top:16px}
 .remember li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding-top:12px;border-top:1px solid var(--line)}
 .r-n{grid-row:span 2;font-weight:800;color:var(--pink)}

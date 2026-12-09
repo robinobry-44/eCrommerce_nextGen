@@ -278,11 +278,11 @@ window.INTERVIEWS = [
     intro: "Lisa Kolodziejczak est UX Product Designer dans une Maison de Haute Joaillerie. Passée par la web analyse et le CRO chez Decathlon Pro, puis par l'agence chez Welyft, elle garde un réflexe data driven et l'utilisateur au centre. Elle teste aujourd'hui les générateurs de design IA pour se consacrer à la recherche utilisateur. Sa conviction : pas de CRO sans UX.",
     careerPath: [
       { etape: "Decathlon Pro", type: "experience", detail: "Web analyste & chargée de CRO", phase: "Premier emploi" },
-      { etape: "Welyft", type: "experience", detail: "Agence data marketing", phase: "Agence" },
-      { etape: "Maison de Haute Joaillerie", type: "experience", detail: "UX Product Designer", phase: "Aujourd'hui" }
+      { etape: "Welyft", type: "experience", detail: "Agence data marketing · CDI", phase: "Agence" },
+      { etape: "Maison de Haute Joaillerie", type: "experience", detail: "UX Product Designer · CDI", phase: "Aujourd'hui" }
     ],
     reponses: [
-      { section: "parcours", question: "Expériences", reponse: ["Web analyste / chargée de CRO · Decathlon Pro", "Agence data marketing · Welyft", "UX Product Designer · Maison de Haute Joaillerie"] },
+      { section: "parcours", question: "Expériences", reponse: ["Web analyste / chargée de CRO · Decathlon Pro", "Agence data marketing · Welyft (CDI)", "UX Product Designer · Maison de Haute Joaillerie (CDI)"] },
       { section: "Son parcours", titreSection: "Du CRO à l'UX : le parcours de Lisa", question: "Ton parcours ?", reponse: "J'ai commencé en tant que web analyste / chargée de CRO chez Decathlon Pro (filiale BtoB de Decathlon). Cette première expérience m'a permis d'acquérir directement un mindset data driven et de toujours placer l'utilisateur au centre de mes réflexions. Quelles sont ses frictions, ses besoins, ses motivations : mon objectif est de toujours me mettre à la place de l'utilisateur. J'ai ensuite rejoint Welyft, une agence spécialisée en data marketing, experte de l'expérience digitale, de la data à l'expérimentation. Travailler pour des clients différents, avec des organisations et des enjeux différents, a été super formateur. Je recommande à tout le monde de passer par l'agence : ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes. Aujourd'hui, j'ai l'opportunité de développer une nouvelle expertise en tant qu'UX Product Designer au sein d'une Maison de Haute Joaillerie." },
       { section: "Ce qu'elle a appris", titreSection: "Pourquoi Lisa se remet toujours en question", question: "Tes succès et apprentissages ?", reponse: "Toujours se remettre en question et être ouvert d'esprit : chacun a un point de vue, une expérience différente, et c'est super enrichissant de confronter son avis et ses connaissances avec d'autres personnes pour toujours apprendre et se challenger." },
       { section: "Son plus gros challenge", titreSection: "Le défi des équipes en silos", question: "Le plus gros challenge que tu observes ?", reponse: "Le plus gros challenge que j'observe, c'est le maillage des différentes expertises pour créer des expériences digitales ambitieuses : souvent, les équipes sont très silotées entre les experts data, CRO, UX, les équipes business ou encore les équipes tech. Créer une organisation résolument tournée vers l'expérience digitale, data driven, tout en alliant la vision business, est souvent compliqué." },
@@ -299,7 +299,7 @@ window.INTERVIEWS = [
     mentors: [],
     ressources: [
       { titre: "Le podcast de Pauline Laigneau", type: "podcast", auteur: "Pauline Laigneau", lien: "https://soundcloud.com/pauline-laigneau", image: "images/logos/pauline.webp", raison: "Je consomme beaucoup de contenus secteur : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large.", relation: "follows" },
-      { titre: "Journal du Luxe", type: "media", auteur: "", lien: "", image: "images/logos/journal-du-luxe.webp", raison: "Prendre de la hauteur permet de nourrir ses réflexions et de mieux comprendre les enjeux business de son entreprise.", relation: "follows" }
+      { titre: "Journal du Luxe", type: "media", auteur: "", lien: "https://www.journalduluxe.fr/fr/", image: "images/logos/journal-du-luxe.webp", raison: "Prendre de la hauteur permet de nourrir ses réflexions et de mieux comprendre les enjeux business de son entreprise.", relation: "follows" }
     ],
     sujets: ["IA", "Recherche utilisateur", "Organisation", "Luxe"],
     methode: null,

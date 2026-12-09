@@ -216,7 +216,7 @@ function buildSite(SITE, RAW, opts) {
       const rs = p.reponses.filter(r => norm(r.section) === norm(name)), txt = rs.map(r => list(r.reponse).join(' ') + ' ' + (r.titre || '')).join(' ') + ' ' + rs.map(r => (r._extra || []).join(' ')).join(' ');
       if (!rs.length) { warn('Mise en page « ' + p.slug + ' » : section « ' + name + ' » introuvable.'); return; }
       const b = LAYP.blocs[name];
-      [b.extrait].concat(b.mots || []).filter(Boolean).forEach(f => { if (txt.toLowerCase().indexOf(String(f).toLowerCase()) < 0) warn('Mise en page « ' + p.slug + ' / ' + name + ' » : passage introuvable mot pour mot : « ' + f.slice(0, 60) + '… »'); });
+      [b.reformule ? '' : b.extrait].concat(b.mots || []).filter(Boolean).forEach(f => { if (txt.toLowerCase().indexOf(String(f).toLowerCase()) < 0) warn('Mise en page « ' + p.slug + ' / ' + name + ' » : passage introuvable mot pour mot : « ' + f.slice(0, 60) + '… »'); });
     });
     bySlug[p.slug] = p; byName[norm(p.nom)] = p;
   });

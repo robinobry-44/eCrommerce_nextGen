@@ -38,7 +38,7 @@
     expertises: ["CRO", "Data"],     // 1 à 4. Servent aux filtres (voir SITE.expertises)
     citation: "La phrase la plus forte, mot pour mot.", // citation principale (hero, Featured, citation XXL)
     accroche: "Autre phrase réelle de l'interview.",    // facultatif · description / survol
-    intro: "50 à 60 mots : qui est la personne, son parcours en une phrase, sa conviction.",
+    intro: "50 à 60 mots : qui est la personne, son parcours en une phrase, puis une dernière phrase « Sa conviction : … » (mise à la ligne et soulignée automatiquement).",
 
     careerPath: [                    // facultatif · timeline visuelle
       { etape: "École", type: "formation" },
@@ -95,7 +95,7 @@ window.INTERVIEWS = [
     expertises: ["CRO", "E-commerce", "Experimentation", "Data"],
     citation: "Le CRO est un métier de couture plus qu'un métier d'outil.",
     accroche: "Un simple test A/B ou la suppression d'une friction peut générer plus d'impact qu'une campagne marketing.",
-    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Après STAPS et KEDGE, il a fait tout son parcours dans le retail sportif, de GO Sport à Intersport. Il est venu au CRO en voyant le poids du parcours digital sur la performance, en ligne comme en magasin. Pour lui, l'outil ne fait pas la méthode.",
+    intro: "Antoine Vera est E-Commerce & CRO Project Manager chez Sport 2000. Après STAPS et KEDGE, il a fait tout son parcours dans le retail sportif, de GO Sport à Intersport. Il est venu au CRO en voyant le poids du parcours digital sur la performance, en ligne comme en magasin. Sa conviction : l'outil ne fait pas la méthode.",
     careerPath: [
       { etape: "STAPS", type: "formation" },
       { etape: "KEDGE", type: "formation" },

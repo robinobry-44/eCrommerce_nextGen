@@ -561,6 +561,8 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 /* Fiche talent : blocs « En bref » et « Son parcours » (maquette Brandye) */
 .brief .sec-h,.career .sec-h{margin-bottom:12px}
 .brief .b-intro{font-size:clamp(16.5px,1.5vw,18px);line-height:1.6}
+.brief .b-conv{display:block;margin-top:.55em}
+.brief .b-conv-t{text-decoration:underline;text-decoration-color:var(--pinkd);text-decoration-thickness:2px;text-underline-offset:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .brief .chips{margin-top:14px}
 .brief dl{margin-top:16px}
 .career ol{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:stretch;list-style:none;padding:0;margin:0}

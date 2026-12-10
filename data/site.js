@@ -16,7 +16,7 @@ window.SITE = {
   // Outils et contenus cités dans des interviews pas encore en ligne : affichés « en avance de phase ».
   ressourcesAccueil: {
     outils: [["Figma", "figma"], ["Air360", "air360"], ["Contentsquare", "contentsquare"], ["Wingify (VWO)", "vwo"], ["Piano Analytics", "piano"]],
-    contenus: [["Génération IA, la newsletter de Flint", "generationia"], ["Le podcast de Pauline Laigneau", "pauline"]]
+    contenus: [["Génération IA, la newsletter de Flint", "generationia"]]
   },
   baseline: "La nouvelle génération du CRO & e-commerce.",
   sousTitre: "Découvrez les parcours, méthodes et convictions des talents qui font bouger le digital commerce.",

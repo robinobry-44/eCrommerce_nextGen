@@ -21,7 +21,7 @@
     nom: "Prénom Nom",               // OBLIGATOIRE
     poste: "CRO Analyst",            // OBLIGATOIRE
     entreprise: "Entreprise",        // OBLIGATOIRE, sauf si entrepriseMasquee: true
-    entrepriseMasquee: false,        // true = le talent ne nomme pas son employeur actuel : entreprise = libellé générique (ex. "Maison de Haute Joaillerie") ou "", jamais dans le défilé ni en donnée structurée
+    entrepriseMasquee: false,        // true = le talent ne nomme pas son employeur actuel : entreprise = libellé générique (ex. "grande maison de luxe") ou "", jamais dans le défilé ni en donnée structurée
     typeProfil: "annonceur",         // "annonceur" ou "agence"
     metier: "cro",                   // facultatif · page Premier job : "cro" · "analytics" · "ux" · "ecommerce"
     secteur: "Retail sport",         // facultatif
@@ -254,57 +254,6 @@ window.INTERVIEWS = [
     methode: { titre: "Le protocole de Salomé avant chaque test", synthese: true, etapes: [{ titre: "Croiser les sources", texte: "Data quantitative et qualitative (session replays, appels clients, équipes support) avant toute hypothèse." }, { titre: "Poser une vraie hypothèse", texte: "Jamais de test basé uniquement sur du ressenti ou une seule métrique." }, { titre: "Prioriser", texte: "Passer chaque idée dans une grille de priorisation type ICE pour éviter les choix à l'affect." }, { titre: "Apprendre de chaque résultat", texte: "Un test négatif n'est jamais un échec : c'est une donnée qui évite une mauvaise décision à grande échelle." }] },
     aRetenir: { synthese: true, points: [{ titre: "La qualité avant le volume.", texte: "Moins de tests pour tester, plus d'hypothèses solides et priorisées." }, { titre: "Le quanti dit quoi, le quali dit pourquoi.", texte: "Croiser les deux est le seul moyen d'isoler les vraies frictions." }, { titre: "Le CRO est un sport d'équipe.", texte: "Sans designers, développeurs et équipes produit embarqués, les insights restent au placard." }] },
     motsCles: ["Apprentissage"]
-  },
-  {
-    slug: "lisa-kolodziejczak",
-    metier: "ux",
-    nom: "Lisa Kolodziejczak",
-    poste: "UX Product Designer",
-    entreprise: "Maison de Haute Joaillerie",
-    chez: "dans une",                    // « UX Product Designer dans une Maison de Haute Joaillerie »
-    entrepriseMasquee: true,             // Lisa ne nomme pas sa Maison actuelle (validé par Robin le 2026-12-04) : libellé générique affiché, absent du défilé de l'accueil, sans logo ni donnée structurée
-    typeProfil: "annonceur",
-    secteur: "Luxe",
-    date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
-    promo: "2026",
-    numero: 4,
-    featured: true,
-    photo: "images/interviews/lisa-kolodziejczak.jpg",
-    photos: [],
-    lienLinkedin: "https://www.linkedin.com/in/lisa-kolodziejczak-5a7361184/",
-    expertises: ["UX", "CRO", "Data"],
-    citation: "Le meilleur hack, c'est de toujours aller chercher l'inconfort.",
-    accroche: "On ne peut pas optimiser et créer des variations impactantes sans l'UX et la user research.",
-    intro: "Lisa Kolodziejczak est UX Product Designer dans une Maison de Haute Joaillerie. Passée par la web analyse et le CRO chez Decathlon Pro, puis par l'agence chez Welyft, elle garde un réflexe data driven et l'utilisateur au centre. Elle teste aujourd'hui les générateurs de design IA pour se consacrer à la recherche utilisateur. Sa conviction : pas de CRO sans UX.",
-    careerPath: [
-      { etape: "Decathlon Pro", type: "experience", detail: "Web analyste & chargée de CRO", phase: "Premier emploi" },
-      { etape: "Welyft", type: "experience", detail: "Agence data marketing · CDI", phase: "Agence" },
-      { etape: "Maison de Haute Joaillerie", type: "experience", detail: "UX Product Designer · CDI", phase: "Aujourd'hui" }
-    ],
-    reponses: [
-      { section: "parcours", question: "Expériences", reponse: ["Web analyste / chargée de CRO · Decathlon Pro", "Agence data marketing · Welyft (CDI)", "UX Product Designer · Maison de Haute Joaillerie (CDI)"] },
-      { section: "Son parcours", titreSection: "Du CRO à l'UX : le parcours de Lisa", question: "Ton parcours ?", reponse: "J'ai commencé en tant que web analyste / chargée de CRO chez Decathlon Pro (filiale BtoB de Decathlon). Cette première expérience m'a permis d'acquérir directement un mindset data driven et de toujours placer l'utilisateur au centre de mes réflexions. Quelles sont ses frictions, ses besoins, ses motivations : mon objectif est de toujours me mettre à la place de l'utilisateur. J'ai ensuite rejoint Welyft, une agence spécialisée en data marketing, experte de l'expérience digitale, de la data à l'expérimentation. Travailler pour des clients différents, avec des organisations et des enjeux différents, a été super formateur. Je recommande à tout le monde de passer par l'agence : ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes. Aujourd'hui, j'ai l'opportunité de développer une nouvelle expertise en tant qu'UX Product Designer au sein d'une Maison de Haute Joaillerie." },
-      { section: "Ce qu'elle a appris", titreSection: "Pourquoi Lisa se remet toujours en question", question: "Tes succès et apprentissages ?", reponse: "Toujours se remettre en question et être ouvert d'esprit : chacun a un point de vue, une expérience différente, et c'est super enrichissant de confronter son avis et ses connaissances avec d'autres personnes pour toujours apprendre et se challenger." },
-      { section: "Son plus gros challenge", titreSection: "Le défi des équipes en silos", question: "Le plus gros challenge que tu observes ?", reponse: "Le plus gros challenge que j'observe, c'est le maillage des différentes expertises pour créer des expériences digitales ambitieuses : souvent, les équipes sont très silotées entre les experts data, CRO, UX, les équipes business ou encore les équipes tech. Créer une organisation résolument tournée vers l'expérience digitale, data driven, tout en alliant la vision business, est souvent compliqué." },
-      { section: "Ses inspirations", titreSection: "Pourquoi Lisa se nourrit de contenus sur son secteur", question: "Qu'est-ce qui t'inspire ?", reponse: "Ma philosophie de travail, c'est vraiment de toujours me challenger, aller chercher l'extra mile pour rester ambitieuse et toujours apprendre. Pour les contenus, je consomme beaucoup de contenus secteur (le Journal du Luxe, le podcast de Pauline Laigneau & co pour ma part) : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large. Souvent, quand on travaille dans le digital, on pense plus hard skills, et c'est important, mais prendre de la hauteur permet aussi de nourrir ses réflexions, de penser différemment son métier et de mieux comprendre les enjeux business de son entreprise." },
-      { section: "La tendance qui l'enthousiasme", titreSection: "Les générateurs de design IA pour libérer du temps", question: "Ce qui t'intéresse en ce moment ?", reponse: "Ce que je trouve super intéressant en ce moment, c'est de tester les AI design generators. Je suis passée côté UX depuis quelques mois et, pour être honnête, être une pro de Figma et faire de la prod pure de wireframes et de prototypes, ce n'est pas vraiment ce qui m'intéresse dans mon métier. Ce qui m'anime, c'est plutôt de concevoir et d'imaginer des UX intéressantes : se dégager du temps en passant par Lovable ou Claude Design est donc super intéressant pour approfondir la user research, comprendre la stratégie avec les équipes business, réfléchir à l'ensemble des enjeux, etc." },
-      { section: "conseil", titreSection: "Le conseil de Lisa pour progresser vite", question: "Ton meilleur hack ?", titre: "Va chercher l'inconfort.", reponse: "Le meilleur hack, c'est de toujours aller chercher l'inconfort : si on est à l'aise, c'est qu'on maîtrise. Allez chercher des projets, des missions sur lesquels vous savez que vous serez challengés et que vous allez découvrir de nouvelles choses. Ça permet d'apprendre super vite ! Deuxième hack bonus : ce qui est assez important dans le monde pro au global, c'est le relationnel. C'est super important de s'intéresser aux gens, de poser des questions à des personnes d'autres équipes (vos interlocuteurs ou non) : ça nourrit votre réflexion, ça vous permet de sortir de votre prisme et de votre réalité, et de comprendre aussi les enjeux des autres métiers." },
-      { section: "Libre antenne", titreSection: "Pourquoi le CRO ne va pas sans l'UX", question: "Le CRO sans quoi, ce n'est plus du CRO ?", reponse: "Le CRO sans l'UX, ce n'est plus du CRO : on ne peut pas optimiser et créer des variations impactantes sans l'UX et la user research." }
-    ],
-    marques: ["Decathlon Pro", "Welyft"],
-    outils: [
-      { nom: "Lovable", usage: "Tester les AI design generators pour se dégager du temps et approfondir la user research" },
-      { nom: "Claude Design", usage: "Tester les AI design generators pour se dégager du temps et approfondir la user research" }
-    ],
-    mentors: [],
-    ressources: [
-      { titre: "Le podcast de Pauline Laigneau", type: "podcast", auteur: "Pauline Laigneau", lien: "https://soundcloud.com/pauline-laigneau", image: "images/logos/pauline.webp", raison: "Je consomme beaucoup de contenus secteur : je trouve ça important de se nourrir aussi concernant son secteur d'activité at large.", relation: "follows" },
-      { titre: "Journal du Luxe", type: "media", auteur: "", lien: "https://www.journalduluxe.fr/fr/", image: "images/logos/journal-du-luxe.webp", raison: "Prendre de la hauteur permet de nourrir ses réflexions et de mieux comprendre les enjeux business de son entreprise.", relation: "follows" }
-    ],
-    sujets: ["IA", "Recherche utilisateur", "Organisation", "Luxe"],
-    methode: null,
-    aRetenir: { synthese: true, points: [{ titre: "Aller chercher l'inconfort.", texte: "Les missions où l'on sait qu'on sera challengé sont celles qui font apprendre le plus vite." }, { titre: "Casser les silos.", texte: "Le vrai défi : faire travailler ensemble data, CRO, UX, business et tech." }, { titre: "Pas de CRO sans UX.", texte: "Sans UX ni user research, pas de variations vraiment impactantes." }] },
-    motsCles: ["UX"]
   },
   {
     slug: "baptiste-bugnicourt",

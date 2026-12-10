@@ -43,15 +43,6 @@ window.MISE_EN_PAGE = {
       "Libre antenne": { extrait: "Le CRO est un sport d'équipe." }
     }
   },
-  "lisa-kolodziejczak": {
-    blocs: {
-      "Ses inspirations": { masquer: true, extrait: "toujours me challenger, aller chercher l'extra mile pour rester ambitieuse et toujours apprendre" },
-      "Son parcours": { mots: ["Je recommande à tout le monde de passer par l'agence"], extrait: "Je recommande l'agence, ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes", reformule: true },
-      "Son plus gros challenge": { mots: ["souvent, les équipes sont très silotées"] },
-      "La tendance qui l'enthousiasme": { mots: ["se dégager du temps"] },
-      "conseil": { mots: ["toujours aller chercher l'inconfort"] }
-    }
-  },
   "baptiste-bugnicourt": {
     blocs: {
       "Son profil hybride": { mots: ["faire le pont entre les enjeux stratégiques et opérationnels"] },

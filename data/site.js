@@ -188,7 +188,10 @@ window.SITE = {
     "Welyft": "welyft",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
-    "Sisley": "sisley"
+    "Sisley": "sisley",
+    "IUT de Quimper": "iut-quimper",
+    "Avans Hogeschool": "avans",
+    "Auchan": "auchan"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

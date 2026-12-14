@@ -169,7 +169,8 @@ window.SITE = {
     "Power BI": "Business Intelligence",
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
-    "Simulateur de téléphone (extension Chrome)": "Extension Chrome"
+    "Simulateur de téléphone (extension Chrome)": "Extension Chrome",
+    "RICE": "Matrice de priorisation"
   },
 
   // LOGOS LOCAUX : nom officiel (outil, école ou entreprise) → fichier images/logos/<fichier>.webp. Prioritaires sur les logos récupérés par domaine.

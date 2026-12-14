@@ -559,7 +559,7 @@ window.INTERVIEWS = [
       { section: "Waouh ou aïe ?", titreSection: "Le futur du digital : des sites vraiment personnalisés", question: "Face au futur du digital : waouh ou aïe ?", reponse: "Waouh : j'ai hâte de voir à quoi ressembleront les sites internet de demain ! On a encore beaucoup de chemin à faire avant d'avoir des sites vraiment personnalisés. Aïe : forcément, les évolutions avec l'IA font toujours un peu peur. Mais comme je le disais précédemment, il faut prendre le virage, au risque de prendre du retard !" }
     ],
     marques: ["Welyft", "Auchan"],
-    outils: [],
+    outils: [{ nom: "RICE", usage: "Chaque test est évalué sur plusieurs critères : reach, impact, confidence et effort (dev & design). On voit tout de suite quels tests ont le plus de potentiel." }],
     mentors: [],
     ressources: [
       { titre: "Wetalk", type: "newsletter", auteur: "Welyft", lien: "", image: "images/logos/wetalk.webp", raison: "Je la lis assidûment chaque mois. Elle couvre des sujets CRO très variés. La dernière portait sur les best practices CRO pendant la fin d'année, entre le Black Friday et les fêtes. C'est une super source d'inspiration, qui donne envie d'en discuter !", relation: "recommends" }

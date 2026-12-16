@@ -1027,3 +1027,6 @@ a.po-pill:hover{border-color:var(--pink)}
 @media (max-width:600px){.fp-talk{grid-template-columns:minmax(0,1fr)}.fp-talk .btn{justify-self:start}}
 .li-btn{display:inline-flex;align-items:center;gap:8px}
 .li-btn .li-ico{width:16px;height:16px;flex:none}
+/* En-têtes de page : le texte gris va jusqu'à la gouttière de droite (Robin, 2026-12-16) */
+.phead:not(.tp) .ph-in{padding-right:0}
+.phead:not(.tp) .ph-t,.phead:not(.tp) .ph-t .lead{max-width:none;width:100%}

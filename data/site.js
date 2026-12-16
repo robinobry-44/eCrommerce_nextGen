@@ -116,9 +116,9 @@ window.SITE = {
       tags: ["CRO", "UX", "E-commerce", "Partenariats"],
       parcours: [
         { titre: "Air360 · UX Analytics for CRO", detail: "EMEA Partnerships Manager" },
-        { titre: "Lidl", detail: "Head of Media & Digital" },
         { titre: "Elevate", detail: "Manager CRO" },
         { titre: "Santéclair", detail: "Responsable Growth & Web analyse" },
+        { titre: "Lidl", detail: "Head of Media & Digital" },
         { titre: "Time for the Planet", detail: "" },
         { titre: "Rouen Business School", detail: "Master en Management" }
       ]

@@ -1025,3 +1025,5 @@ a.po-pill:hover{border-color:var(--pink)}
 .fp-talk .fp-who{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);min-width:0}
 .fp-talk .fp-who:hover strong{color:var(--pink)}
 @media (max-width:600px){.fp-talk{grid-template-columns:minmax(0,1fr)}.fp-talk .btn{justify-self:start}}
+.li-btn{display:inline-flex;align-items:center;gap:8px}
+.li-btn .li-ico{width:16px;height:16px;flex:none}

@@ -103,7 +103,7 @@ window.SITE = {
     quiEst: [
       "Des talents du CRO et de l'e-commerce, côté annonceur comme côté agence.",
       "Le critère n'est pas l'âge : c'est ce qu'ils ont à raconter, à apprendre et à apporter.",
-      "Ils sont proposés par la communauté, en commentaire sur LinkedIn, puis interviewés sur les cinq angles du format."
+      "Ils partagent sans filtre leur parcours, leurs réussites, leurs échecs et leur vision de l'e-commerce de demain."
     ],
     auteur: {
       nom: "Robin Aubry",
@@ -116,7 +116,11 @@ window.SITE = {
       tags: ["CRO", "UX", "E-commerce", "Partenariats"],
       parcours: [
         { titre: "Air360 · UX Analytics for CRO", detail: "EMEA Partnerships Manager" },
-        { titre: "Partnershift · Time for the Planet · Elevate · Santéclair", detail: "Expériences passées" },
+        // À COMPLÉTER par Robin : poste chez Lidl, Elevate et Santéclair (detail vide = rien d'affiché)
+        { titre: "Lidl", detail: "" },
+        { titre: "Elevate", detail: "" },
+        { titre: "Santéclair", detail: "" },
+        { titre: "Time for the Planet", detail: "" },
         { titre: "Rouen Business School", detail: "Master en Management" }
       ]
     }

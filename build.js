@@ -129,9 +129,9 @@ function buildSite(SITE, RAW, opts) {
     mentions: { tag: 'Cité', by: 'Cité par' },
     uses: { tag: 'Utilisé', by: 'Utilisé par' }
   };
-  const TYPES = { book: 'Book', podcast: 'Podcast', newsletter: 'Newsletter', video: 'Video', website: 'Website', media: 'Media' };
-  const TYPES_FR = ENG ? { book: 'books', podcast: 'podcasts', newsletter: 'newsletters', video: 'videos', website: 'websites', media: 'media' } : { book: 'livres', podcast: 'podcasts', newsletter: 'newsletters', video: 'vidéos', website: 'sites', media: 'médias' };
-  const SCHEMA = { book: 'Book', podcast: 'PodcastSeries', newsletter: 'CreativeWork', video: 'VideoObject', website: 'WebSite', media: 'CreativeWork' };
+  const TYPES = { book: 'Book', podcast: 'Podcast', newsletter: 'Newsletter', video: 'Video', website: 'Website', media: 'Media', event: 'Event' };
+  const TYPES_FR = ENG ? { book: 'books', podcast: 'podcasts', newsletter: 'newsletters', video: 'videos', website: 'websites', media: 'media', event: 'events' } : { book: 'livres', podcast: 'podcasts', newsletter: 'newsletters', video: 'vidéos', website: 'sites', event: 'événements', media: 'médias' };
+  const SCHEMA = { book: 'Book', podcast: 'PodcastSeries', newsletter: 'CreativeWork', video: 'VideoObject', website: 'WebSite', media: 'CreativeWork', event: 'Event' };
   const liSearch = n => 'https://www.linkedin.com/search/results/all/?keywords=' + encodeURIComponent(n);
   const abs = p => BASE + '/' + (p || '');
   const U = p => abs(loc(LANG, p)); // URL absolue d'une page dans la langue en cours
@@ -172,7 +172,7 @@ function buildSite(SITE, RAW, opts) {
       careerPath: list(it.careerPath).map(c => typeof c === 'string' ? { etape: c } : c).filter(c => c && has(c.etape)),
       reponses: list(it.reponses).filter(r => r && typeof r === 'object'),
       marques: list(it.marques).filter(has).map(canon), marque: it.marque || '',
-      outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '' })),
+      outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '', horsPage: !!o.horsPage })),
       mentors: list(it.mentors).map(m => typeof m === 'string' ? { nom: m } : m).filter(m => m && has(m.nom))
         .map(m => ({ nom: canon(m.nom), expertise: m.expertise || '', citation: m.citation || '', organisation: has(m.organisation) ? canon(m.organisation) : '', lienLinkedin: m.lienLinkedin || '', liens: list(m.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), photo: checkImg(m.photo, m.nom), relation: REL[norm(m.relation)] ? norm(m.relation) : 'inspired_by' })),
       ressources: list(it.ressources).filter(r => r && has(r.titre)).map(r => ({ titre: String(r.titre).trim(), type: TYPES[norm(r.type)] ? norm(r.type) : 'website', auteur: r.auteur || '', lien: r.lien || '', liens: list(r.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), image: checkImg(r.image, r.titre), raison: r.raison || '', relation: REL[norm(r.relation)] ? norm(r.relation) : 'mentions' })),
@@ -226,7 +226,7 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- agrégats ---------- */
   const TOOLS = (() => {
     const m = {}, slugs = {};
-    ALL.forEach(p => p.outils.forEach(o => {
+    ALL.forEach(p => p.outils.filter(o => !o.horsPage).forEach(o => {
       const k = norm(o.nom);
       if (!m[k]) { let s = slugify(o.nom), s2 = s, c = 2; while (slugs[s2]) s2 = s + '-' + (c++); slugs[s2] = 1; m[k] = { name: o.nom, slug: s2, cat: TOOLCAT[k] || '', by: [] }; }
       if (!m[k].by.some(b => b.p === p)) m[k].by.push({ p, usage: o.usage });
@@ -747,7 +747,7 @@ function buildSite(SITE, RAW, opts) {
         }
         // Inspirations
         // Inspirations et contenus : 1-2 éléments = « affiches » (image en grand) ; 3 ou plus = une vedette + une liste. Liens multiples = puces (la première est la principale).
-        const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), media: tr('Lire', 'Read') };
+        const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), event: tr('Découvrir', 'Discover'), media: tr('Lire', 'Read') };
         const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
         const ibGrid = items => { const n = items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? ' ib-row' : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
         if (p.mentors.length) {

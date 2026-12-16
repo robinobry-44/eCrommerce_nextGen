@@ -1030,3 +1030,7 @@ a.po-pill:hover{border-color:var(--pink)}
 /* En-têtes de page : le texte gris va jusqu'à la gouttière de droite (Robin, 2026-12-16) */
 .phead:not(.tp) .ph-in{padding-right:0}
 .phead:not(.tp) .ph-t,.phead:not(.tp) .ph-t .lead{max-width:none;width:100%}
+/* Parcours : logos larges plus grands dans le médaillon, Bonduelle rogné en rond */
+.career .c-steps .logo img[src$="lycee-ozanam.webp"],.career .c-steps .logo img[src$="cofidis.webp"],.career .c-steps .logo img[src$="cepreco.webp"]{padding:2%!important;transform:scale(1.18)}
+.career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
+.career .c-steps .logo img[src$="/ucl.webp"]{padding:12%!important;object-fit:contain!important}

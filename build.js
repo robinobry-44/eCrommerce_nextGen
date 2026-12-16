@@ -635,6 +635,12 @@ function buildSite(SITE, RAW, opts) {
     if ((p.sections.conseil || []).length) covered.push(tr('ses conseils', 'their advice'));
     if ((p.sections.hottake || []).length) covered.push(tr('sa vision du e-commerce', 'their take on e-commerce'));
     const andJoin = a => a.length > 1 ? a.slice(0, -1).join(', ') + tr(' et ', ' and ') + a[a.length - 1] : (a[0] || XP_LBL);
+    // « En bref » : la phrase « Sa conviction : … » part toujours à la ligne, la conviction est soulignée
+    const briefIntro = (t) => {
+      const m = /(^|\s)((?:Sa|Son|His|Her|Their) conviction\s*:\s*)(.+?)(\s*)$/i.exec(t);
+      if (!m) return esc(t);
+      return `${esc(t.slice(0, m.index).trim())}<span class="b-conv">${esc(m[2].trim())} <span class="b-conv-t">${esc(m[3])}</span></span>`;
+    };
     const autoIntro = ENG ? `Meet ${p.nom}, ${p.poste}${CHEZ(p)}, who shares ${andJoin(covered)}.` : `Rencontre avec ${p.nom}, ${p.poste}${CHEZ(p)}, qui partage ${andJoin(covered)}.`;
     const descRest = covered.filter(c => c !== PATH_LBL).join(', ') || XP_LBL;
     const desc = clamp(ENG ? `Discover ${poss(p.nom)} career path, ${p.poste}${CHEZ(p)}: ${descRest}${p.citation ? '. “' + p.citation + '”' : '.'}` : `Découvrez le parcours ${de(p.nom)}, ${p.poste}${CHEZ(p)} : ${descRest}${p.citation ? '. « ' + p.citation + ' »' : '.'}`);
@@ -684,7 +690,7 @@ function buildSite(SITE, RAW, opts) {
         h += '<div class="wrap pbody">%%TOC%%<div class="tgrid"><article class="fiche">';
         let side = '';
         // En bref (bloc court : l'intro seule)
-        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${esc(p.intro || autoIntro)}</p></section>`;
+        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${briefIntro(p.intro || autoIntro)}</p></section>`;
         // À retenir
         if (p.aRetenir) {
           const pts = list(p.aRetenir.points);

@@ -1053,12 +1053,12 @@ a.po-pill:hover{border-color:var(--pink)}
 .ab-now-t{display:grid;gap:14px;justify-items:start;font-size:17.5px}
 .ab-now-t .ab-h{margin-bottom:4px}
 .ab-now-t strong{color:var(--pinkd)}
-.ab-cite{position:relative;margin:0;background:var(--grad);border-radius:28px;padding:clamp(32px,4vw,52px) clamp(28px,4vw,48px) clamp(120px,12vw,160px);overflow:hidden}
+.ab-cite{position:relative;margin:0;background:var(--grad);border-radius:28px;padding:clamp(32px,4vw,52px) clamp(28px,4vw,48px) clamp(190px,18vw,230px);overflow:hidden}
 .ab-cite::before{content:"“";position:absolute;top:-.18em;left:.12em;font-size:clamp(160px,18vw,240px);line-height:1;font-weight:800;color:var(--pink);opacity:.18}
 .ab-cite blockquote{position:relative}
 .ab-cite p{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
 .ab-cite figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
-.ab-radar{position:absolute;right:clamp(10px,2vw,28px);bottom:0;width:clamp(170px,17vw,230px);height:auto;display:block}
+.ab-corn{position:absolute;right:clamp(10px,2vw,28px);bottom:0;width:clamp(180px,17vw,230px);height:auto;display:block}
 /* 03 format */
 .ab-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,44px);counter-reset:s;position:relative}
 .ab-steps::before{content:"";position:absolute;left:24px;right:24px;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 16px);opacity:.45}
@@ -1105,7 +1105,7 @@ a.po-pill:hover{border-color:var(--pink)}
   .ab-steps{grid-template-columns:minmax(0,1fr)}
   .ab-steps li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.ab-steps li .ab-num{grid-row:span 2;margin:0}
   .ab-who{padding:24px 20px;border-radius:22px}
-  .ab-cite{padding-bottom:130px}.ab-radar{width:170px}
+  .ab-cite{padding-bottom:190px}.ab-corn{width:180px}
 }
 .ab-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
 .ab-duo>div{display:grid;gap:14px;align-content:start;border-radius:26px;padding:clamp(24px,3.4vw,44px)}

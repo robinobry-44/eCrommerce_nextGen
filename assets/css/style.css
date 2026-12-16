@@ -1015,3 +1015,8 @@ a.po-pill:hover{border-color:var(--pink)}
 .po-arch .po-row+.po-row{margin-top:0}
 .po-arch .job-badge-closed{background:var(--line);color:var(--mut)}
 @media(max-width:900px){.po-arch{grid-template-columns:minmax(0,1fr)}}
+/* Jobs : niveaux Premier job / Prochain cap (2026-12-16) */
+.po-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.po-tabs .filter span{font-weight:400;opacity:.7;margin-left:2px}
+.job-badge.c-niv{background:var(--ink);color:#fff;margin-left:6px}
+.po-meta .job-badge.c-niv{margin-left:0}

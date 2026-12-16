@@ -6,7 +6,7 @@
 window.SITE = {
   nom: "#eCROmmerce NextGen",
   nomCourt: "eCROmmerce NextGen", // utilisé dans les <title> et les données structurées
-  description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de jeunes talents.",
+  description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de ses talents.",
 
   // Accueil
   accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
@@ -82,11 +82,11 @@ window.SITE = {
     citationAuteur: "K. Mbappé",
     pourquoi: [
       "<strong>Parce que dans le CRO comme dans l'e-commerce, l'important, ce n'est pas l'âge. C'est ce qu'on a à raconter, à apprendre et à apporter.</strong>",
-      "C'est l'état d'esprit de ce format. Avec une ambition simple : mettre en lumière les jeunes pousses du CRO et de l'e-commerce.",
+      "C'est l'état d'esprit de ce format. Avec une ambition simple : mettre en lumière les talents du CRO et de l'e-commerce.",
       "Une idée qui a germé depuis longtemps et qui voit enfin le jour grâce à une génération de P'tits CRO(co) prête à se jeter à l'eau pour partager leur expérience, leur vision et leurs partis pris autour de l'e-commerce, du digital, de la data et de l'IA."
     ],
     maintenant: [
-      "Ils sont jeunes, en pleine <strong>CRO</strong>issance. Ils arrivent dans un e-commerce en pleine transformation.",
+      "Ils sont en pleine <strong>CRO</strong>issance. Ils arrivent dans un e-commerce en pleine transformation.",
       "À l'heure où l'IA redéfinit nos façons de travailler, nos outils et nos process, ils sont peut-être les mieux placés pour repenser les pratiques et imaginer celles de demain.",
       "Il faudra donc compter avec eux. Et c'est précisément pour cela que j'ai envie de leur donner la parole dès aujourd'hui."
     ],
@@ -94,14 +94,14 @@ window.SITE = {
     maintenantAuteur: "P. Corneille, Le Cid",
     format: [
       { titre: "Leur parcours", texte: "Formation, premières expériences, bifurcations." },
-      { titre: "Premiers pas en CRO / e-com", texte: "Ce qui les a fait basculer dans le métier." },
+      { titre: "Le déclic CRO / e-com", texte: "Ce qui les a fait basculer dans le métier." },
       { titre: "Succès… et échecs", texte: "Les tests gagnants, et ceux qui ont le plus appris." },
       { titre: "Inspirations & toolbox", texte: "Leurs mentors, leurs outils du quotidien." },
       { titre: "L'e-commerce de demain", texte: "Leur vision, leurs partis pris, leur hot take." }
     ],
     // À VALIDER : critères de sélection
     quiEst: [
-      "Des talents en début de carrière dans le CRO et l'e-commerce, côté annonceur comme côté agence.",
+      "Des talents du CRO et de l'e-commerce, côté annonceur comme côté agence.",
       "Le critère n'est pas l'âge : c'est ce qu'ils ont à raconter, à apprendre et à apporter.",
       "Ils sont proposés par la communauté, en commentaire sur LinkedIn, puis interviewés sur les cinq angles du format."
     ],

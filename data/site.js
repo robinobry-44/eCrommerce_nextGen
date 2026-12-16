@@ -197,7 +197,8 @@ window.SITE = {
     "Cofidis": "cofidis",
     "IA": "ia",
     "Université Catholique de Lille": "ucl",
-    "Son téléphone": "mobile"
+    "Son téléphone": "mobile",
+    "Simulateur de téléphone": "simulateur-telephone"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

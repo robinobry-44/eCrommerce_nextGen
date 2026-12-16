@@ -169,6 +169,8 @@ window.SITE = {
     "Power BI": "Business Intelligence",
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
+    "IA": "IA",
+    "Son téléphone": "Mobile",
     "Simulateur de téléphone (extension Chrome)": "Extension Chrome"
   },
 
@@ -188,7 +190,12 @@ window.SITE = {
     "Welyft": "welyft",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
-    "Sisley": "sisley"
+    "Sisley": "sisley",
+    "Lycée Ozanam Lille": "lycee-ozanam",
+    "CEPRECO": "cepreco",
+    "Bonduelle": "bonduelle",
+    "Cofidis": "cofidis",
+    "IA": "ia"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

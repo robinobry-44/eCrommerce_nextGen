@@ -116,10 +116,9 @@ window.SITE = {
       tags: ["CRO", "UX", "E-commerce", "Partenariats"],
       parcours: [
         { titre: "Air360 · UX Analytics for CRO", detail: "EMEA Partnerships Manager" },
-        // À COMPLÉTER par Robin : poste chez Lidl, Elevate et Santéclair (detail vide = rien d'affiché)
-        { titre: "Lidl", detail: "" },
-        { titre: "Elevate", detail: "" },
-        { titre: "Santéclair", detail: "" },
+        { titre: "Lidl", detail: "Head of Media & Digital" },
+        { titre: "Elevate", detail: "Manager CRO" },
+        { titre: "Santéclair", detail: "Responsable Growth & Web analyse" },
         { titre: "Time for the Planet", detail: "" },
         { titre: "Rouen Business School", detail: "Master en Management" }
       ]

@@ -171,7 +171,7 @@ function buildSite(SITE, RAW, opts) {
       careerPath: list(it.careerPath).map(c => typeof c === 'string' ? { etape: c } : c).filter(c => c && has(c.etape)),
       reponses: list(it.reponses).filter(r => r && typeof r === 'object'),
       marques: list(it.marques).filter(has).map(canon), marque: it.marque || '',
-      outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '' })),
+      outils: list(it.outils).map(o => typeof o === 'string' ? { nom: o } : o).filter(o => o && has(o.nom)).map(o => ({ nom: canon(o.nom), usage: o.usage || '', horsPage: !!o.horsPage })),
       mentors: list(it.mentors).map(m => typeof m === 'string' ? { nom: m } : m).filter(m => m && has(m.nom))
         .map(m => ({ nom: canon(m.nom), expertise: m.expertise || '', citation: m.citation || '', organisation: has(m.organisation) ? canon(m.organisation) : '', lienLinkedin: m.lienLinkedin || '', liens: list(m.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), photo: checkImg(m.photo, m.nom), relation: REL[norm(m.relation)] ? norm(m.relation) : 'inspired_by' })),
       ressources: list(it.ressources).filter(r => r && has(r.titre)).map(r => ({ titre: String(r.titre).trim(), type: TYPES[norm(r.type)] ? norm(r.type) : 'website', auteur: r.auteur || '', lien: r.lien || '', liens: list(r.liens).filter(l => l && has(l.url)).map(l => ({ label: String(l.label || '').trim(), url: l.url })), image: checkImg(r.image, r.titre), raison: r.raison || '', relation: REL[norm(r.relation)] ? norm(r.relation) : 'mentions' })),
@@ -225,7 +225,7 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- agrégats ---------- */
   const TOOLS = (() => {
     const m = {}, slugs = {};
-    ALL.forEach(p => p.outils.forEach(o => {
+    ALL.forEach(p => p.outils.filter(o => !o.horsPage).forEach(o => {
       const k = norm(o.nom);
       if (!m[k]) { let s = slugify(o.nom), s2 = s, c = 2; while (slugs[s2]) s2 = s + '-' + (c++); slugs[s2] = 1; m[k] = { name: o.nom, slug: s2, cat: TOOLCAT[k] || '', by: [] }; }
       if (!m[k].by.some(b => b.p === p)) m[k].by.push({ p, usage: o.usage });

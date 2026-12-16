@@ -1013,3 +1013,7 @@ a.po-pill:hover{border-color:var(--pink)}
 .po-arch .po-row+.po-row{margin-top:0}
 .po-arch .job-badge-closed{background:var(--line);color:var(--mut)}
 @media(max-width:900px){.po-arch{grid-template-columns:minmax(0,1fr)}}
+/* Parcours : logos larges plus grands dans le médaillon, Bonduelle rogné en rond */
+.career .c-steps .logo img[src$="lycee-ozanam.webp"],.career .c-steps .logo img[src$="cofidis.webp"],.career .c-steps .logo img[src$="cepreco.webp"]{padding:2%!important;transform:scale(1.18)}
+.career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
+.career .c-steps .logo img[src$="/ucl.webp"]{padding:12%!important;object-fit:contain!important}

@@ -169,9 +169,9 @@ window.SITE = {
     "Power BI": "Business Intelligence",
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
-    "IA": "IA",
+    "IA": "Intelligence artificielle",
     "Son téléphone": "Mobile",
-    "Simulateur de téléphone (extension Chrome)": "Extension Chrome"
+    "Simulateur de téléphone": "Extension Chrome"
   },
 
   // LOGOS LOCAUX : nom officiel (outil, école ou entreprise) → fichier images/logos/<fichier>.webp. Prioritaires sur les logos récupérés par domaine.
@@ -195,7 +195,9 @@ window.SITE = {
     "CEPRECO": "cepreco",
     "Bonduelle": "bonduelle",
     "Cofidis": "cofidis",
-    "IA": "ia"
+    "IA": "ia",
+    "Université Catholique de Lille": "ucl",
+    "Son téléphone": "mobile"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

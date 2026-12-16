@@ -1034,3 +1034,76 @@ a.po-pill:hover{border-color:var(--pink)}
 .career .c-steps .logo img[src$="lycee-ozanam.webp"],.career .c-steps .logo img[src$="cofidis.webp"],.career .c-steps .logo img[src$="cepreco.webp"]{padding:2%!important;transform:scale(1.18)}
 .career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
 .career .c-steps .logo img[src$="/ucl.webp"]{padding:12%!important;object-fit:contain!important}
+
+/* ---------- À propos, version aérée (2026-12-16) ---------- */
+.ab-head h1{font-size:clamp(36px,5.4vw,66px)}
+.ab-by{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:5px 16px 5px 5px;border-radius:999px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--ink)}
+.ab-by img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.ab-n{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:var(--hl);color:var(--pinkd);font-size:11.5px;letter-spacing:0;margin-right:2px}
+.pbody>.ab-man,.pbody>.ab-now,.pbody>.ab-fmt,.pbody>.ab-who,.pbody>.ab-me{margin-bottom:clamp(64px,9vw,120px)}
+.ab-h{font-size:clamp(28px,3.6vw,44px);margin-top:14px}
+.ab-sub{font-size:18px;color:var(--mut);margin-top:10px}
+/* 01 manifeste */
+.ab-man{padding-top:clamp(24px,4vw,56px)}
+.ab-big{font-size:clamp(28px,4.2vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:800;max-width:21em;margin-top:18px}
+.ab-big strong{font-weight:800}
+.ab-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--line);font-size:17.5px;color:var(--mut);max-width:1040px}
+/* 02 pourquoi maintenant */
+.ab-now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ab-now-t{display:grid;gap:14px;justify-items:start;font-size:17.5px}
+.ab-now-t .ab-h{margin-bottom:4px}
+.ab-now-t strong{color:var(--pinkd)}
+.ab-cite{position:relative;margin:0;background:var(--grad);border-radius:28px;padding:clamp(32px,4vw,52px) clamp(28px,4vw,48px) clamp(120px,12vw,160px);overflow:hidden}
+.ab-cite::before{content:"“";position:absolute;top:-.18em;left:.12em;font-size:clamp(160px,18vw,240px);line-height:1;font-weight:800;color:var(--pink);opacity:.18}
+.ab-cite blockquote{position:relative}
+.ab-cite p{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.ab-cite figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
+.ab-radar{position:absolute;right:clamp(10px,2vw,28px);bottom:0;width:clamp(170px,17vw,230px);height:auto;display:block}
+/* 03 format */
+.ab-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,44px);counter-reset:s;position:relative}
+.ab-steps::before{content:"";position:absolute;left:24px;right:24px;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 16px);opacity:.45}
+.ab-steps li{position:relative;display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;box-shadow:var(--sh);transition:transform .2s}
+.ab-steps li:hover{transform:translateY(-4px)}
+.ab-num{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pink);color:#fff;font-weight:800;font-size:17px;margin-bottom:8px}
+.ab-steps h3{font-size:19px}
+.ab-steps p{font-size:15px;color:var(--mut)}
+/* 04 qui est Next Gen */
+.ab-who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,64px);box-shadow:var(--sh)}
+.ab-who-t{display:grid;justify-items:start}
+.ab-faces{display:flex;flex-wrap:wrap;align-items:center;margin-top:24px;padding-left:12px;text-decoration:none;row-gap:10px}
+.ab-faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--card);margin-left:-12px;background:var(--hl);transition:transform .2s}
+.ab-faces:hover img{transform:translateY(-3px)}
+.ab-faces span{margin-left:14px;font-weight:700}
+.ab-crit{display:grid;gap:12px}
+.ab-crit li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);font-size:16.5px}
+.ab-crit li>span{font-weight:800;color:var(--pink);font-size:14px;padding-top:2px}
+/* 05 derrière le projet */
+.ab-me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;scroll-margin-top:120px}
+.ab-me-ph{position:relative;background:var(--grad);border-radius:32px;padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;display:flex;justify-content:flex-end;align-items:flex-end;min-height:100%;overflow:hidden}
+.ab-me-img{width:86%;aspect-ratio:1;object-fit:cover;border-radius:999px 999px 24px 24px;display:block;filter:grayscale(1) contrast(1.02);box-shadow:0 30px 60px -40px #1E1528}
+.ab-mic{position:absolute;left:-6px;bottom:0;width:46%;height:auto;display:block}
+.ab-me-in{display:grid;gap:12px;justify-items:start;font-size:17px}
+.ab-name{font-size:clamp(36px,4.6vw,58px);margin-top:6px}
+.ab-role{font-weight:700;color:var(--pinkd);font-size:18px;margin-top:-4px}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ab-tags li{padding:6px 13px;border-radius:999px;background:var(--hl);color:var(--pinkd);font-weight:700;font-size:13.5px}
+.ab-tags li.loc{background:var(--lil);color:var(--ink)}
+.ab-tags li.loc::before{content:"📍 "}
+.ab-path{display:grid;gap:0;margin:10px 0 8px;width:100%}
+.ab-path li{position:relative;display:grid;gap:2px;padding:0 0 16px 26px}
+.ab-path li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--pink)}
+.ab-path li:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:2px;width:2px;background:var(--hl)}
+.ab-path li:first-child::before{background:var(--pink)}
+.ab-path span{font-size:14.5px;color:var(--mut)}
+@media(max-width:1000px){
+  .ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-steps::before{display:none}
+  .ab-now,.ab-who,.ab-me{grid-template-columns:minmax(0,1fr)}
+  .ab-me-ph{max-width:520px}
+}
+@media(max-width:600px){
+  .ab-cols{grid-template-columns:minmax(0,1fr)}
+  .ab-steps{grid-template-columns:minmax(0,1fr)}
+  .ab-steps li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.ab-steps li .ab-num{grid-row:span 2;margin:0}
+  .ab-who{padding:24px 20px;border-radius:22px}
+  .ab-cite{padding-bottom:130px}.ab-radar{width:170px}
+}

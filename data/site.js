@@ -112,7 +112,7 @@ window.SITE = {
       entreprise: "Air360",
       bio: "Il aide les marques à optimiser leur expérience digitale et à augmenter leurs conversions. Auteur de #eCROmmerce NextGen.",
       lieu: "Nantes, France",
-      photo: "", // ex. "images/robin-aubry.jpg" une fois la photo déposée (sinon : initiales)
+      photo: "images/robin-aubry.jpg",
       tags: ["CRO", "UX", "E-commerce", "Partenariats"],
       parcours: [
         { titre: "Air360 · UX Analytics for CRO", detail: "EMEA Partnerships Manager" },

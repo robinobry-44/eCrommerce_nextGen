@@ -1064,18 +1064,36 @@ function buildSite(SITE, RAW, opts) {
       { '@type': 'AboutPage', name: tr('À propos', 'About'), url: U('a-propos/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, mainEntity: { '@id': ROBIN['@id'] } }],
     main: L => {
       const au = AUTHOR; let k = 0;
-      const s = (lbl, body, cls) => { k++; return `<section class="sec${cls ? ' ' + cls : ''}"><div class="sec-l"><p class="eyebrow pinkd">${pad(k)}</p><h2 class="sec-h">${lbl}</h2></div><div class="sec-b">${body}</div></section>`; };
-      let h = `<section class="page-head ab-head"><p class="eyebrow">${tr('À propos', 'About')}</p><h1>${tr('À propos ' + esc(de(BRAND)), 'About ' + esc(BRAND))}</h1>${A.citation ? `<blockquote class="ab-q"><p>${A.citation}</p>${A.citationAuteur ? `<footer>— ${esc(A.citationAuteur)}</footer>` : ''}</blockquote>` : ''}</section>`;
-      h += s(tr('Pourquoi NextGen existe', 'Why NextGen exists'), list(A.pourquoi).map((t, i) => `<p${i ? '' : ' class="big"'}>${t}</p>`).join(''));
-      h += s(tr('Pourquoi maintenant', 'Why now'), list(A.maintenant).map(t => `<p>${t}</p>`).join('') + (A.maintenantCitation ? `<blockquote class="pull"><p>${esc(A.maintenantCitation)}</p><footer>— ${esc(A.maintenantAuteur || '')}</footer></blockquote>` : ''));
-      h += s(tr('Le format', 'The format'), `<p>${tr('Chaque interview explore cinq angles. Simple et sans filtre.', 'Every interview explores five angles. Simple and unfiltered.')}</p><ol class="fmt">${list(A.format).map((f, i) => `<li><span>${pad(i + 1)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.texte)}</p></li>`).join('')}</ol>`);
-      h += s(tr('Qui est Next Gen ?', 'Who is Next Gen?'), list(A.quiEst).map(t => `<p>${t}</p>`).join('') + `<p><a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`);
+      const eb = lbl => { k++; return `<p class="eyebrow"><span class="ab-n">${pad(k)}</span>${lbl}</p>`; };
+      const sm = p => p.photo ? L.a(variants(p.photo).length ? variants(p.photo)[0][0] : p.photo) : '';
+      const pq = list(A.pourquoi), mt = list(A.maintenant);
+      // En-tête : titre, citation, signature de l'auteur avec sa photo
+      let h = `<section class="page-head ab-head"><p class="eyebrow">${tr('À propos', 'About')}</p><h1>${tr('À propos ' + esc(de(BRAND)), 'About ' + esc(BRAND))}</h1>${A.citation ? `<blockquote class="ab-q"><p>${A.citation}</p>${A.citationAuteur ? `<footer>— ${esc(A.citationAuteur)}</footer>` : ''}</blockquote>` : ''}` +
+        (has(au.nom) ? `<a class="ab-by" href="#auteur">${authorPhoto ? `<img src="${esc(L.a(authorPhoto))}" alt="" width="40" height="40">` : ''}<span>${tr('Une série imaginée par', 'A series by')} <b>${esc(au.nom)}</b></span></a>` : '') + `</section>`;
+      // 01 · Manifeste : la 1re phrase en très grand, le reste en deux colonnes
+      h += `<section class="ab-man" aria-labelledby="ab-pq">${eb(tr('Pourquoi NextGen existe', 'Why NextGen exists'))}` +
+        (pq[0] ? `<h2 id="ab-pq" class="ab-big">${pq[0]}</h2>` : '') + (pq.length > 1 ? `<div class="ab-cols">${pq.slice(1).map(t => `<p>${t}</p>`).join('')}</div>` : '') + `</section>`;
+      // 02 · Pourquoi maintenant : texte + grande citation, croco radar posé sur la carte
+      h += `<section class="ab-now" aria-labelledby="ab-mt"><div class="ab-now-t">${eb(tr('Pourquoi maintenant', 'Why now'))}<h2 id="ab-mt" class="ab-h">${mt[0] || ''}</h2>${mt.slice(1).map(t => `<p>${t}</p>`).join('')}</div>` +
+        (A.maintenantCitation ? `<figure class="ab-cite"><blockquote><p>${esc(A.maintenantCitation)}</p></blockquote><figcaption>— ${esc(A.maintenantAuteur || '')}</figcaption><img class="ab-radar" src="${L.a('images/mascottes/m-radar.webp')}" alt="" width="480" height="310" loading="lazy" decoding="async"></figure>` : '') + `</section>`;
+      // 03 · Le format : 5 étapes numérotées
+      h += `<section class="ab-fmt" aria-labelledby="ab-fm">${eb(tr('Le format', 'The format'))}<h2 id="ab-fm" class="ab-h">${tr('Chaque interview explore <span class="hl">cinq angles.</span>', 'Every interview explores <span class="hl">five angles.</span>')}</h2><p class="ab-sub">${tr('Simple et sans filtre.', 'Simple and unfiltered.')}</p>` +
+        `<ol class="ab-steps">${list(A.format).map((f, i) => `<li><span class="ab-num" aria-hidden="true">${pad(i + 1)}</span><h3>${esc(f.titre)}</h3><p>${esc(f.texte)}</p></li>`).join('')}</ol></section>`;
+      // 04 · Qui est Next Gen : visages des talents + 3 critères
+      const faces = ALL.filter(p => p.photo);
+      h += `<section class="ab-who" aria-labelledby="ab-qe"><div class="ab-who-t">${eb(tr('Les talents', 'The talents'))}<h2 id="ab-qe" class="ab-h">${tr('Qui est <span class="hl">Next Gen ?</span>', 'Who is <span class="hl">Next Gen?</span>')}</h2>` +
+        (faces.length ? `<a class="ab-faces" href="${L('talents/')}" aria-label="${tr('Voir tous les talents', 'See all talents')}">${faces.map(p => `<img src="${esc(sm(p))}" alt="${esc(p.prenom)}" title="${esc(p.prenom)}" width="56" height="56" loading="lazy" decoding="async">`).join('')}<span>Meet the Next Gen →</span></a>` : `<p><a class="link-arrow" href="${L('talents/')}">Meet the Next Gen →</a></p>`) + `</div>` +
+        `<ul class="ab-crit">${list(A.quiEst).map((t, i) => `<li><span aria-hidden="true">${pad(i + 1)}</span><p>${t}</p></li>`).join('')}</ul></section>`;
+      // 05 · Qui est derrière le projet : grande photo, croco micro, parcours en frise
       if (has(au.nom)) {
-        h += s(tr('Qui est derrière le projet ?', "Who's behind the project?"), `<div class="author" id="auteur">${avatar(au.nom, authorPhoto, 112, L)}<div class="author-in"><h3 class="nm">${esc(au.nom)}</h3>` +
-          (au.titre ? `<p class="author-t">${esc(au.titre)}</p>` : '') + (au.bio ? `<p>${esc(au.bio)}</p>` : '') + (au.lieu ? `<p class="mono small">${esc(au.lieu)}</p>` : '') +
-          (list(au.tags).length ? xps(list(au.tags)) : '') +
-          (list(au.parcours).length ? `<ul class="timeline">${list(au.parcours).map(x => `<li><strong>${esc(x.titre)}</strong>${x.detail ? `<span>${esc(x.detail)}</span>` : ''}</li>`).join('')}</ul>` : '') +
-          (has(LINKS.linkedin) ? `<a class="btn-li" href="${esc(LINKS.linkedin)}" target="_blank" rel="noopener">${tr('Suivre ' + esc(first(au.nom)) + ' sur LinkedIn', 'Follow ' + esc(first(au.nom)) + ' on LinkedIn')} ↗</a>` : '') + '</div></div>');
+        h += `<section class="ab-me" id="auteur" aria-labelledby="ab-au"><div class="ab-me-ph">` +
+          (authorPhoto ? `<img class="ab-me-img" src="${esc(L.a(authorPhoto))}" alt="${tr('Portrait de', 'Portrait of')} ${esc(au.nom)}" width="700" height="700" loading="lazy" decoding="async">` : avatar(au.nom, '', 220, L)) +
+          `<img class="ab-mic" src="${L.a('images/mascottes/m-micro.webp')}" alt="" width="480" height="376" loading="lazy" decoding="async"></div>` +
+          `<div class="ab-me-in">${eb(tr('Qui est derrière le projet ?', "Who's behind the project?"))}<h2 id="ab-au" class="ab-name">${esc(au.nom)}</h2>` +
+          (au.titre ? `<p class="ab-role">${esc(au.titre)}</p>` : '') + (au.bio ? `<p>${esc(au.bio)}</p>` : '') +
+          ((au.lieu || list(au.tags).length) ? `<ul class="ab-tags">${au.lieu ? `<li class="loc">${esc(au.lieu)}</li>` : ''}${list(au.tags).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
+          (list(au.parcours).length ? `<ol class="ab-path">${list(au.parcours).map(x => `<li><strong>${esc(x.titre)}</strong>${x.detail ? `<span>${esc(x.detail)}</span>` : ''}</li>`).join('')}</ol>` : '') +
+          (has(LINKS.linkedin) ? `<a class="btn-li" href="${esc(LINKS.linkedin)}" target="_blank" rel="noopener">${tr('Suivre ' + esc(first(au.nom)) + ' sur LinkedIn', 'Follow ' + esc(first(au.nom)) + ' on LinkedIn')} ↗</a>` : '') + '</div></section>';
       }
       h += joinBlock(L, tr('Proposer quelqu\'un', 'Suggest someone'));
       return h;

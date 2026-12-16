@@ -1107,3 +1107,14 @@ a.po-pill:hover{border-color:var(--pink)}
   .ab-who{padding:24px 20px;border-radius:22px}
   .ab-cite{padding-bottom:130px}.ab-radar{width:170px}
 }
+.ab-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.ab-duo>div{display:grid;gap:14px;align-content:start;border-radius:26px;padding:clamp(24px,3.4vw,44px)}
+.ab-duo-a{background:var(--grad)}
+.ab-duo-a p:not(.eyebrow){font-size:clamp(21px,2.2vw,28px);line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.ab-duo-b{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.ab-duo-b p:not(.eyebrow){font-size:17.5px;line-height:1.6}
+.ab-duo-b strong{color:var(--pinkd)}
+.ab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ab-chips li{padding:7px 14px;border-radius:999px;background:var(--btn);color:var(--btnt);font-weight:700;font-size:13.5px}
+.ab-chips li:nth-child(even){background:var(--pink);color:#fff}
+@media(max-width:760px){.ab-duo{grid-template-columns:minmax(0,1fr)}}

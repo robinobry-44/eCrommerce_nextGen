@@ -1072,7 +1072,8 @@ function buildSite(SITE, RAW, opts) {
         (has(au.nom) ? `<a class="ab-by" href="#auteur">${authorPhoto ? `<img src="${esc(L.a(authorPhoto))}" alt="" width="40" height="40">` : ''}<span>${tr('Une série imaginée par', 'A series by')} <b>${esc(au.nom)}</b></span></a>` : '') + `</section>`;
       // 01 · Manifeste : la 1re phrase en très grand, le reste en deux colonnes
       h += `<section class="ab-man" aria-labelledby="ab-pq">${eb(tr('Pourquoi NextGen existe', 'Why NextGen exists'))}` +
-        (pq[0] ? `<h2 id="ab-pq" class="ab-big">${pq[0]}</h2>` : '') + (pq.length > 1 ? `<div class="ab-cols">${pq.slice(1).map(t => `<p>${t}</p>`).join('')}</div>` : '') + `</section>`;
+        (pq[0] ? `<h2 id="ab-pq" class="ab-big">${pq[0]}</h2>` : '') + (pq.length > 1 ? `<div class="ab-duo">${pq[1] ? `<div class="ab-duo-a"><p class="eyebrow">${tr('L\'ambition', 'The ambition')}</p><p>${pq[1]}</p></div>` : ''}` +
+          (pq[2] ? `<div class="ab-duo-b"><p class="eyebrow">${tr('L\'origine', 'The origin')}</p><p>${pq[2]}</p>${list(A.pourquoiSujets).length ? `<ul class="ab-chips">${list(A.pourquoiSujets).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>` : '') + `</div>` : '') + `</section>`;
       // 02 · Pourquoi maintenant : texte + grande citation, croco radar posé sur la carte
       h += `<section class="ab-now" aria-labelledby="ab-mt"><div class="ab-now-t">${eb(tr('Pourquoi maintenant', 'Why now'))}<h2 id="ab-mt" class="ab-h">${mt[0] || ''}</h2>${mt.slice(1).map(t => `<p>${t}</p>`).join('')}</div>` +
         (A.maintenantCitation ? `<figure class="ab-cite"><blockquote><p>${esc(A.maintenantCitation)}</p></blockquote><figcaption>— ${esc(A.maintenantAuteur || '')}</figcaption><img class="ab-radar" src="${L.a('images/mascottes/m-radar.webp')}" alt="" width="480" height="310" loading="lazy" decoding="async"></figure>` : '') + `</section>`;

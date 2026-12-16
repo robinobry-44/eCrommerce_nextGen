@@ -82,9 +82,10 @@ window.SITE = {
     citationAuteur: "K. Mbappé",
     pourquoi: [
       "<strong>Parce que dans le CRO comme dans l'e-commerce, l'important, ce n'est pas l'âge. C'est ce qu'on a à raconter, à apprendre et à apporter.</strong>",
-      "C'est l'état d'esprit de ce format. Avec une ambition simple : mettre en lumière les talents du CRO et de l'e-commerce.",
-      "Une idée qui a germé depuis longtemps et qui voit enfin le jour grâce à une génération de P'tits CRO(co) prête à se jeter à l'eau pour partager leur expérience, leur vision et leurs partis pris autour de l'e-commerce, du digital, de la data et de l'IA."
+      "C'est l'état d'esprit de ce format. Avec une ambition simple : <span class=\"hl\">mettre en lumière les talents du CRO et de l'e-commerce.</span>",
+      "Une idée qui a germé depuis longtemps et qui voit enfin le jour grâce à une génération de <strong>P'tits CRO(co)</strong> prête à se jeter à l'eau pour partager leur expérience, leur vision et leurs partis pris autour de l'e-commerce, du digital, de la data et de l'IA."
     ],
+    pourquoiSujets: ["E-commerce", "Digital", "Data", "IA"], // pastilles sous « L'origine » (À propos)
     maintenant: [
       "Ils sont en pleine <strong>CRO</strong>issance. Ils arrivent dans un e-commerce en pleine transformation.",
       "À l'heure où l'IA redéfinit nos façons de travailler, nos outils et nos process, ils sont peut-être les mieux placés pour repenser les pratiques et imaginer celles de demain.",

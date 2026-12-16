@@ -12,6 +12,7 @@
      - contrat : "stage" · "alternance" · "cdi" · "cdd"
      - niveau (facultatif) : "premier-job" (stage, alternance, CDI 0-2 ans) · "prochain-cap" (CDI/CDD 2-5 ans). Déduit si absent :
          stage/alternance → premier-job ; sinon prochain-cap si xp commence par 2 ou plus. Responsable, Head, Lead, Senior, management d'équipe = exclus.
+     - salaire (facultatif) : salaire, fourchette ou gratification indiqués dans l'annonce, tels quels. Affiché dans le bloc de droite (Robin, 2026-12-16).
      - xp (facultatif) : expérience demandée, telle qu'écrite dans l'annonce (« 2 à 5 ans »). Affichée sur la fiche, et en JSON-LD (experienceRequirements).
      - outils : noms des outils cités dans l'annonce (liés aux pages Outils du site s'ils existent)
      - majLe : date de la dernière mise à jour de la sélection (affichée sur la page)
@@ -236,7 +237,7 @@ window.JOBS = {
     },
     {
       titre: "Stage Business Analyst E-Commerce (janvier 2027)",
-      entreprise: "Galeries Lafayette", domaine: "galerieslafayette.com", metier: "ecommerce", contrat: "stage", ville: "Siège Galeries Lafayette",
+      entreprise: "Galeries Lafayette", domaine: "galerieslafayette.com", metier: "ecommerce", contrat: "stage", salaire: "1 300 € brut par mois (Bac+4), 1 500 € (Bac+5)", ville: "Siège Galeries Lafayette",
       lien: "https://carrieres.groupegalerieslafayette.com/jobs/8295690-stage-business-analyst-e-commerce-f-h", vuLe: "2026-11-02", expire: "2026-12-14",
       outils: ["Google Analytics", "Power BI"],
       pourquoi: "Suivi quotidien de la performance du site, analyse des écarts aux objectifs et propositions d'amélioration : un stage où l'analyse débouche sur des actions.",
@@ -252,7 +253,7 @@ window.JOBS = {
     },
     {
       titre: "Data Analyst Intern (janvier 2027)",
-      entreprise: "Back Market", domaine: "backmarket.com", metier: "analytics", contrat: "stage", ville: "Barcelone (Espagne)",
+      entreprise: "Back Market", domaine: "backmarket.com", metier: "analytics", contrat: "stage", salaire: "900 à 1 000 € par mois", ville: "Barcelone (Espagne)",
       lien: "https://www.welcometothejungle.com/fr/companies/back-market/jobs/data-analyst-intern_barcelona", vuLe: "2026-11-05", expire: "2026-12-17",
       outils: ["SQL", "Google Analytics", "Amplitude"],
       pourquoi: "Dans l'équipe data Care & Shipping d'une marketplace, des analyses pour améliorer les processus et la satisfaction client, avec des recommandations présentées aux équipes métiers.",
@@ -351,7 +352,7 @@ window.JOBS = {
       entreprise: "Pernod Ricard",
       domaine: "pernod-ricard.com",
       metier: "analytics",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 410 à 1 550 € brut par mois selon le niveau d'études",
       ville: "Paris (75)",
       lien: "https://www.welcometothejungle.com/fr/companies/pernod-ricard/jobs/stage-web-analytics-content-insights-intern-paris-janvier-2027_paris",
       vuLe: "2026-11-16",
@@ -374,7 +375,7 @@ window.JOBS = {
       entreprise: "Crédit Agricole Assurances",
       domaine: "ca-assurances.com",
       metier: "analytics",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 100 à 1 900 € par mois",
       ville: "Paris (75)",
       lien: "https://www.hellowork.com/fr-fr/emplois/76237191.html",
       vuLe: "2026-11-16",
@@ -396,7 +397,7 @@ window.JOBS = {
       entreprise: "Arkema",
       domaine: "arkema.com",
       metier: "analytics",
-      contrat: "alternance",
+      contrat: "alternance", salaire: "Grille légale de l'alternance (27 à 100 % du SMIC)",
       ville: "Puteaux (92)",
       lien: "https://www.hellowork.com/fr-fr/emplois/85337883.html",
       vuLe: "2026-11-16",
@@ -485,7 +486,7 @@ window.JOBS = {
       entreprise: "BNP Paribas",
       domaine: "bnpparibas.com",
       metier: "ux",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 250 à 2 100 € brut par mois (Bac+5)",
       ville: "Paris (75)",
       lien: "https://bwelcome.hr.bnpparibas/fr_FR/externalcareers/JobDetail/Paris-le-de-France-France-Stage-UX-Researcher-H-F-6-mois/104159",
       vuLe: "2026-11-30",
@@ -660,7 +661,7 @@ window.JOBS = {
       entreprise: "Yellow Korner",
       domaine: "yellowkorner.com",
       metier: "ecommerce",
-      contrat: "cdi",
+      contrat: "cdi", salaire: "2 600 € brut par mois",
       xp: "1 à 2 ans",
       ville: "Paris (75)",
       lien: "https://www.hellowork.com/fr-fr/emplois/86487669.html",
@@ -682,7 +683,7 @@ window.JOBS = {
       titre: "Chargé de projets techniques & CRO",
       entreprise: "Normandise Petfood",
       metier: "cro",
-      contrat: "cdi",
+      contrat: "cdi", salaire: "35,3 à 38,5 k€ brut par an, sur 13 mois",
       niveau: "prochain-cap",
       xp: "2 ans minimum en e-commerce",
       ville: "Vire Normandie (14)",

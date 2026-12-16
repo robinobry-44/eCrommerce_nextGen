@@ -192,7 +192,8 @@ window.SITE = {
     "Sisley": "sisley",
     "IUT de Quimper": "iut-quimper",
     "Avans Hogeschool": "avans",
-    "Auchan": "auchan"
+    "Auchan": "auchan",
+    "Normandise Petfood": "normandise-petfood"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

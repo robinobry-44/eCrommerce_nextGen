@@ -5,7 +5,7 @@
 /* ---------- jetons ---------- */
 :root{color-scheme:light dark;
 --bg:light-dark(#FFF8FA,#16111B);--card:light-dark(#fff,#211A27);--ink:light-dark(#1E1528,#F5EEF6);--mut:light-dark(#6B5F72,#B9AEBF);--line:light-dark(#F5E1E9,#332A3A);
---pink:#E3437E;--pinkd:light-dark(#C72C68,#FF86B3);--hl:light-dark(#FFD3E3,#5A2340);--lil:light-dark(#E9DEFF,#3B2F5C);--btn:light-dark(#1E1528,#F5EEF6);--btnt:light-dark(#fff,#1E1528);
+--pink:#E3437E;--pinkd:light-dark(#C72C68,#FF86B3);--hl:light-dark(#FFD3E3,#5A2340);--lil:light-dark(#E9DEFF,#3B2F5C);--btn:light-dark(#F6BFD3,#6A2A49);--btnt:light-dark(#2A1230,#FFE6F0);
 --grad:linear-gradient(135deg,light-dark(#FFE1EC,#2b1622),light-dark(#EFE6FF,#1f1a33));--sh:0 18px 40px -34px #1E1528;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -1018,3 +1018,7 @@ a.po-pill:hover{border-color:var(--pink)}
 .career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
 .career .c-steps .logo img[src$="/ucl.webp"]{padding:12%!important;object-fit:contain!important}
 .career .c-steps .logo img[src$="bordeaux-montaigne.webp"]{padding:9%!important}
+
+.btn{box-shadow:inset 0 0 0 1px light-dark(#EFA9C4,#8A3D62)}
+.btn:hover{opacity:1;background:light-dark(#F2AAC6,#7D3459)}
+.btn.ghost{box-shadow:none}

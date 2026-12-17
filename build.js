@@ -93,7 +93,7 @@ function buildSite(SITE, RAW, opts) {
   /* ---------- utilitaires ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Liens sortants (hors LinkedIn) : utm_source=ecommerce-nextgen, pour que NextGen apparaisse dans les analytics des sites cités
-  const UTM_SOURCE = 'ecommerce-nextgen';
+  const UTM_SOURCE = 'ecrommerce-nextgen';
   const utm = u => { u = String(u == null ? '' : u).trim(); if (!/^https?:\/\//i.test(u) || /^https?:\/\/([a-z0-9-]+\.)*(linkedin\.com|wa\.me|whatsapp\.com|tally\.so)(\/|$|\?)/i.test(u) || /[?&]utm_source=/i.test(u)) return u; const h = u.indexOf('#'), base = h >= 0 ? u.slice(0, h) : u, hash = h >= 0 ? u.slice(h) : ''; return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'utm_source=' + UTM_SOURCE + hash; };
   const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const has = v => Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== '';

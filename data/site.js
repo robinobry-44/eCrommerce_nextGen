@@ -199,6 +199,7 @@ window.SITE = {
     "Université Catholique de Lille": "ucl",
     "Son téléphone": "mobile",
     "E-commerce de cosmétique naturelle": "cosmetique-naturelle",
+    "Secteur culturel": "secteur-culturel",
     "Université Bordeaux Montaigne": "bordeaux-montaigne",
     "Simulateur de téléphone": "simulateur-telephone"
   },

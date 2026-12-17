@@ -1022,3 +1022,6 @@ a.po-pill:hover{border-color:var(--pink)}
 .btn{box-shadow:inset 0 0 0 1px light-dark(#EFA9C4,#8A3D62)}
 .btn:hover{opacity:1;background:light-dark(#F2AAC6,#7D3459)}
 .btn.ghost{box-shadow:none}
+
+.steps.steps-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.steps.steps-4{grid-template-columns:1fr}}

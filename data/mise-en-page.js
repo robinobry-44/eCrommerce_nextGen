@@ -69,7 +69,7 @@ window.MISE_EN_PAGE = {
   "chaza-shqeif": {
     fusions: { "Le CRO, un travail d'atelier": "Sa définition du CRO" },
     blocs: {
-      "Ses inspirations": { masquer: true, extrait: "les réseaux sociaux (c'est important de savoir ce qui se dit sur votre secteur), et par-dessus tout : les avis clients de votre propre site, c'est la ressource la plus précieuse" },
+      "Ses inspirations": { masquer: true, reformule: true, extrait: "Parmi mes ressources, les réseaux sociaux : c'est important de savoir ce qui se dit sur votre secteur. Et par-dessus tout, les avis clients de votre propre site : c'est la ressource la plus précieuse" },
       "Son parcours": { mots: ["Ce métier m'a appris à mettre le public au centre"] },
       "declic": { extrait: "Je n'ai pas changé de valeurs, j'ai changé d'outils." },
       "La leçon apprise sur le tas": { mots: ["chacun avec ses mots et ses priorités"] },

@@ -433,10 +433,10 @@ window.INTERVIEWS = [
       { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation, une communauté de femmes dans l'expérimentation, et fondé The Initial. Elle enseigne aussi chez CXL, où j'ai suivi ma formation en expérimentation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
     ],
     ressources: [
-      { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
+      { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "images/logos/cxl.webp", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
       { titre: "Wetalk", type: "newsletter", auteur: "Clément Hornec", lien: "", image: "images/logos/wetalk.webp", raison: "", relation: "recommends" },
-      { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "", raison: "", relation: "recommends" },
-      { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "", raison: "", relation: "recommends" },
+      { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "images/logos/nngroup.webp", raison: "", relation: "recommends" },
+      { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "images/logos/baymard.webp", raison: "", relation: "recommends" },
       { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "", raison: "", relation: "recommends" },
       { titre: "The Rundown AI", type: "newsletter", auteur: "", lien: "https://www.therundown.ai/", image: "", raison: "", relation: "recommends" }
     ],

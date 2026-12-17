@@ -198,6 +198,8 @@ window.SITE = {
     "IA": "ia",
     "Université Catholique de Lille": "ucl",
     "Son téléphone": "mobile",
+    "E-commerce de cosmétique naturelle": "cosmetique-naturelle",
+    "Université Bordeaux Montaigne": "bordeaux-montaigne",
     "Simulateur de téléphone": "simulateur-telephone"
   },
 

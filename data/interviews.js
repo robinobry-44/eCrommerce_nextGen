@@ -437,8 +437,8 @@ window.INTERVIEWS = [
       { titre: "Wetalk", type: "newsletter", auteur: "", lien: "https://welyft.substack.com/", image: "images/logos/wetalk.webp", raison: "", relation: "recommends" },
       { titre: "Nielsen Norman Group", type: "website", auteur: "", lien: "https://www.nngroup.com/", image: "images/logos/nngroup.webp", raison: "", relation: "recommends" },
       { titre: "Baymard Institute", type: "website", auteur: "", lien: "https://baymard.com/", image: "images/logos/baymard.webp", raison: "", relation: "recommends" },
-      { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "", raison: "", relation: "recommends" },
-      { titre: "The Rundown AI", type: "newsletter", auteur: "", lien: "https://www.therundown.ai/", image: "", raison: "", relation: "recommends" }
+      { titre: "Reforge", type: "website", auteur: "", lien: "https://www.reforge.com/", image: "images/logos/reforge.webp", raison: "", relation: "recommends" },
+      { titre: "The Rundown AI", type: "newsletter", auteur: "", lien: "https://www.therundown.ai/", image: "images/logos/rundown-ai.webp", raison: "", relation: "recommends" }
     ],
     sujets: ["Priorisation", "Segmentation", "Voix du client", "IA", "Reconversion"],
     methode: { titre: "Diagnostic-First", synthese: false, etapes: [

@@ -1017,3 +1017,4 @@ a.po-pill:hover{border-color:var(--pink)}
 .career .c-steps .logo img[src$="lycee-ozanam.webp"],.career .c-steps .logo img[src$="cofidis.webp"],.career .c-steps .logo img[src$="cepreco.webp"]{padding:2%!important;transform:scale(1.18)}
 .career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
 .career .c-steps .logo img[src$="/ucl.webp"]{padding:12%!important;object-fit:contain!important}
+.career .c-steps .logo img[src$="bordeaux-montaigne.webp"]{padding:9%!important}

@@ -6,7 +6,7 @@
 window.SITE = {
   nom: "#eCROmmerce NextGen",
   nomCourt: "eCROmmerce NextGen", // utilisé dans les <title> et les données structurées
-  description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de jeunes talents.",
+  description: "eCROmmerce NextGen met en lumière la nouvelle génération du CRO et du e-commerce : parcours, méthodes, outils et convictions de ses talents.",
 
   // Accueil
   accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
@@ -16,7 +16,7 @@ window.SITE = {
   // Outils et contenus cités dans des interviews pas encore en ligne : affichés « en avance de phase ».
   ressourcesAccueil: {
     outils: [["Figma", "figma"], ["Air360", "air360"], ["Contentsquare", "contentsquare"], ["Wingify (VWO)", "vwo"], ["Piano Analytics", "piano"]],
-    contenus: [["Génération IA, la newsletter de Flint", "generationia"], ["Le podcast de Pauline Laigneau", "pauline"]]
+    contenus: [["Génération IA, la newsletter de Flint", "generationia"]]
   },
   baseline: "La nouvelle génération du CRO & e-commerce.",
   sousTitre: "Découvrez les parcours, méthodes et convictions des talents qui font bouger le digital commerce.",
@@ -82,11 +82,12 @@ window.SITE = {
     citationAuteur: "K. Mbappé",
     pourquoi: [
       "<strong>Parce que dans le CRO comme dans l'e-commerce, l'important, ce n'est pas l'âge. C'est ce qu'on a à raconter, à apprendre et à apporter.</strong>",
-      "C'est l'état d'esprit de ce format. Avec une ambition simple : mettre en lumière les jeunes pousses du CRO et de l'e-commerce.",
-      "Une idée qui a germé depuis longtemps et qui voit enfin le jour grâce à une génération de P'tits CRO(co) prête à se jeter à l'eau pour partager leur expérience, leur vision et leurs partis pris autour de l'e-commerce, du digital, de la data et de l'IA."
+      "C'est l'état d'esprit de ce format. Avec une ambition simple : <span class=\"hl\">mettre en lumière les talents du CRO et de l'e-commerce.</span>",
+      "Une idée qui a germé depuis longtemps et qui voit enfin le jour grâce à une génération de <strong>P'tits CRO(co)</strong> prête à se jeter à l'eau pour partager leur expérience, leur vision et leurs partis pris autour de l'e-commerce, du digital, de la data et de l'IA."
     ],
+    pourquoiSujets: ["E-commerce", "Digital", "Data", "IA"], // pastilles sous « L'origine » (À propos)
     maintenant: [
-      "Ils sont jeunes, en pleine <strong>CRO</strong>issance. Ils arrivent dans un e-commerce en pleine transformation.",
+      "Ils sont en pleine <strong>CRO</strong>issance. Ils arrivent dans un e-commerce en pleine transformation.",
       "À l'heure où l'IA redéfinit nos façons de travailler, nos outils et nos process, ils sont peut-être les mieux placés pour repenser les pratiques et imaginer celles de demain.",
       "Il faudra donc compter avec eux. Et c'est précisément pour cela que j'ai envie de leur donner la parole dès aujourd'hui."
     ],
@@ -94,16 +95,16 @@ window.SITE = {
     maintenantAuteur: "P. Corneille, Le Cid",
     format: [
       { titre: "Leur parcours", texte: "Formation, premières expériences, bifurcations." },
-      { titre: "Premiers pas en CRO / e-com", texte: "Ce qui les a fait basculer dans le métier." },
+      { titre: "Le déclic CRO / e-com", texte: "Ce qui les a fait basculer dans le métier." },
       { titre: "Succès… et échecs", texte: "Les tests gagnants, et ceux qui ont le plus appris." },
       { titre: "Inspirations & toolbox", texte: "Leurs mentors, leurs outils du quotidien." },
       { titre: "L'e-commerce de demain", texte: "Leur vision, leurs partis pris, leur hot take." }
     ],
     // À VALIDER : critères de sélection
     quiEst: [
-      "Des talents en début de carrière dans le CRO et l'e-commerce, côté annonceur comme côté agence.",
+      "Des talents du CRO et de l'e-commerce, côté annonceur comme côté agence.",
       "Le critère n'est pas l'âge : c'est ce qu'ils ont à raconter, à apprendre et à apporter.",
-      "Ils sont proposés par la communauté, en commentaire sur LinkedIn, puis interviewés sur les cinq angles du format."
+      "Ils partagent sans filtre leur parcours, leurs réussites, leurs échecs et leur vision de l'e-commerce de demain."
     ],
     auteur: {
       nom: "Robin Aubry",
@@ -112,11 +113,14 @@ window.SITE = {
       entreprise: "Air360",
       bio: "Il aide les marques à optimiser leur expérience digitale et à augmenter leurs conversions. Auteur de #eCROmmerce NextGen.",
       lieu: "Nantes, France",
-      photo: "", // ex. "images/robin-aubry.jpg" une fois la photo déposée (sinon : initiales)
+      photo: "images/robin-aubry.jpg",
       tags: ["CRO", "UX", "E-commerce", "Partenariats"],
       parcours: [
         { titre: "Air360 · UX Analytics for CRO", detail: "EMEA Partnerships Manager" },
-        { titre: "Partnershift · Time for the Planet · Elevate · Santéclair", detail: "Expériences passées" },
+        { titre: "Elevate", detail: "Manager CRO" },
+        { titre: "Santéclair", detail: "Responsable Growth & Web analyse" },
+        { titre: "Lidl", detail: "Head of Media & Digital" },
+        { titre: "Time for the Planet", detail: "" },
         { titre: "Rouen Business School", detail: "Master en Management" }
       ]
     }
@@ -169,6 +173,7 @@ window.SITE = {
     "Power BI": "Business Intelligence",
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
+    "RICE": "Matrice de priorisation",
     "IA": "Intelligence artificielle",
     "Son téléphone": "Mobile",
     "Simulateur de téléphone": "Extension Chrome"
@@ -191,6 +196,10 @@ window.SITE = {
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
     "Sisley": "sisley",
+    "IUT de Quimper": "iut-quimper",
+    "Avans Hogeschool": "avans",
+    "Auchan": "auchan",
+    "Normandise Petfood": "normandise-petfood",
     "Lycée Ozanam Lille": "lycee-ozanam",
     "CEPRECO": "cepreco",
     "Bonduelle": "bonduelle",

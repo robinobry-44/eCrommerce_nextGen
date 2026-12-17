@@ -9,6 +9,8 @@
         extrait : phrase (ou morceau de phrase) reprise mot pour mot de la réponse,
                   affichée en grand, hors tuile, juste après le bloc (respiration).
         mots    : liste d'expressions reprises mot pour mot, soulignées dans le texte.
+        masquer : (« Ses inspirations ») masque la réponse ; seul l'extrait reste, s'il y en a un.
+        garder  : (« Sa stack ») garde la réponse même quand la Toolbox du talent est remplie.
    Le build avertit si une phrase n'est pas retrouvée dans la réponse.
    ========================================================================== */
 window.MISE_EN_PAGE = {
@@ -41,15 +43,6 @@ window.MISE_EN_PAGE = {
       "Sa secret sauce": { mots: ["analyser les échecs des autres et les siens"] },
       "Sa hot take": { extrait: "Mieux vaut invalider une mauvaise idée en A/B test en deux semaines que d'impacter le chiffre d'affaires pendant six mois après un déploiement aveugle." },
       "Libre antenne": { extrait: "Le CRO est un sport d'équipe." }
-    }
-  },
-  "lisa-kolodziejczak": {
-    blocs: {
-      "Ses inspirations": { masquer: true, extrait: "toujours me challenger, aller chercher l'extra mile pour rester ambitieuse et toujours apprendre" },
-      "Son parcours": { mots: ["Je recommande à tout le monde de passer par l'agence"], extrait: "Je recommande l'agence, ça permet vraiment de monter en compétence rapidement et de développer une curiosité, une exigence et une adaptabilité très fortes", reformule: true },
-      "Son plus gros challenge": { mots: ["souvent, les équipes sont très silotées"] },
-      "La tendance qui l'enthousiasme": { mots: ["se dégager du temps"] },
-      "conseil": { mots: ["toujours aller chercher l'inconfort"] }
     }
   },
   "baptiste-bugnicourt": {
@@ -114,9 +107,10 @@ window.MISE_EN_PAGE = {
     blocs: {
       "declic": { mots: ["j'aimais jongler entre plusieurs projets, et que l'agence était le bon format pour moi"] },
       "Sa plus belle réussite": { mots: ["installer une vraie culture du CRO dans l'entreprise"] },
-      "Son projet le plus challengeant": { mots: ["structurer mes idées, garder un esprit critique et savoir raconter une histoire"] },
+      "Son projet le plus challengeant": { mots: ["structurer mes idées, garder un esprit critique et savoir raconter une histoire"], extrait: "Sans fil conducteur clair, on peut avoir toutes les informations du monde et ne pas réussir à en tirer des enseignements ni des next steps." },
       "Son plus gros challenge": { mots: ["la priorisation des expériences"] },
-      "Ses inspirations": { masquer: true, extrait: "Je recommande à 100 % la newsletter Wetalk by Welyft !" },
+      "Ses inspirations": { masquer: true },
+      "Sa stack": { garder: true },
       "La tendance qui l'enthousiasme": { mots: ["L'IA exécute, l'humain imagine et valide."] },
       "Le mythe à déconstruire": { mots: ["Un test perdant nous dit ce qui ne fonctionne pas pour les utilisateurs"] },
       "conseil": { mots: ["bien comprendre l'écosystème dans lequel on travaille"] }

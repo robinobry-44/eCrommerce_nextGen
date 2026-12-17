@@ -561,6 +561,8 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 /* Fiche talent : blocs « En bref » et « Son parcours » (maquette Brandye) */
 .brief .sec-h,.career .sec-h{margin-bottom:12px}
 .brief .b-intro{font-size:clamp(16.5px,1.5vw,18px);line-height:1.6}
+.brief .b-conv{display:block;margin-top:.55em}
+.brief .b-conv-t{background:var(--hl);color:inherit;padding:.04em .14em;margin:0 -.04em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .brief .chips{margin-top:14px}
 .brief dl{margin-top:16px}
 .career ol{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:stretch;list-style:none;padding:0;margin:0}
@@ -1013,6 +1015,21 @@ a.po-pill:hover{border-color:var(--pink)}
 .po-arch .po-row+.po-row{margin-top:0}
 .po-arch .job-badge-closed{background:var(--line);color:var(--mut)}
 @media(max-width:900px){.po-arch{grid-template-columns:minmax(0,1fr)}}
+/* Jobs : niveaux Premier job / Prochain cap (2026-12-16) */
+.po-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.po-tabs .filter span{font-weight:400;opacity:.7;margin-left:2px}
+.job-badge.c-niv{background:var(--ink);color:#fff;margin-left:6px}
+.po-meta .job-badge.c-niv{margin-left:0}
+/* Page d'offre : talent du même métier + bouton LinkedIn (2026-12-16) */
+.fp-talk{grid-template-columns:minmax(0,1fr) auto}
+.fp-talk .fp-who{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);min-width:0}
+.fp-talk .fp-who:hover strong{color:var(--pink)}
+@media (max-width:600px){.fp-talk{grid-template-columns:minmax(0,1fr)}.fp-talk .btn{justify-self:start}}
+.li-btn{display:inline-flex;align-items:center;gap:8px}
+.li-btn .li-ico{width:16px;height:16px;flex:none}
+/* En-têtes de page : le texte gris va jusqu'à la gouttière de droite (Robin, 2026-12-16) */
+.phead:not(.tp) .ph-in{padding-right:0}
+.phead:not(.tp) .ph-t,.phead:not(.tp) .ph-t .lead{max-width:none;width:100%}
 /* Parcours : logos larges plus grands dans le médaillon, Bonduelle rogné en rond */
 .career .c-steps .logo img[src$="lycee-ozanam.webp"],.career .c-steps .logo img[src$="cofidis.webp"],.career .c-steps .logo img[src$="cepreco.webp"]{padding:2%!important;transform:scale(1.18)}
 .career .c-steps .logo img[src$="bonduelle.webp"],.career .c-steps .logo img[src$="/ucl.webp"]{padding:0!important;object-fit:cover!important}
@@ -1025,3 +1042,89 @@ a.po-pill:hover{border-color:var(--pink)}
 
 .steps.steps-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:560px){.steps.steps-4{grid-template-columns:1fr}}
+
+/* ---------- À propos, version aérée (2026-12-16) ---------- */
+.ab-head h1{font-size:clamp(36px,5.4vw,66px)}
+.ab-by{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:5px 16px 5px 5px;border-radius:999px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--ink)}
+.ab-by img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.ab-n{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 6px;border-radius:999px;background:var(--hl);color:var(--pinkd);font-size:11.5px;letter-spacing:0;margin-right:2px}
+.pbody>.ab-man,.pbody>.ab-now,.pbody>.ab-fmt,.pbody>.ab-who,.pbody>.ab-me{margin-bottom:clamp(64px,9vw,120px)}
+.ab-h{font-size:clamp(28px,3.6vw,44px);margin-top:14px}
+.ab-sub{font-size:18px;color:var(--mut);margin-top:10px}
+/* 01 manifeste */
+.ab-man{padding-top:clamp(24px,4vw,56px)}
+.ab-big{font-size:clamp(28px,4.2vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:800;max-width:21em;margin-top:18px}
+.ab-big strong{font-weight:800}
+.ab-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--line);font-size:17.5px;color:var(--mut);max-width:1040px}
+/* 02 pourquoi maintenant */
+.ab-now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ab-now-t{display:grid;gap:14px;justify-items:start;font-size:17.5px}
+.ab-now-t .ab-h{margin-bottom:4px}
+.ab-now-t strong{color:var(--pinkd)}
+.ab-cite{position:relative;margin:0;background:var(--grad);border-radius:28px;padding:clamp(32px,4vw,52px) clamp(28px,4vw,48px) clamp(190px,18vw,230px);overflow:hidden}
+.ab-cite::before{content:"“";position:absolute;top:-.18em;left:.12em;font-size:clamp(160px,18vw,240px);line-height:1;font-weight:800;color:var(--pink);opacity:.18}
+.ab-cite blockquote{position:relative}
+.ab-cite p{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.ab-cite figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
+.ab-corn{position:absolute;right:clamp(10px,2vw,28px);bottom:0;width:clamp(180px,17vw,230px);height:auto;display:block}
+/* 03 format */
+.ab-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,44px);counter-reset:s;position:relative}
+.ab-steps::before{content:"";position:absolute;left:24px;right:24px;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 16px);opacity:.45}
+.ab-steps li{position:relative;display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;box-shadow:var(--sh);transition:transform .2s}
+.ab-steps li:hover{transform:translateY(-4px)}
+.ab-num{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pink);color:#fff;font-weight:800;font-size:17px;margin-bottom:8px}
+.ab-steps h3{font-size:19px}
+.ab-steps p{font-size:15px;color:var(--mut)}
+/* 04 qui est Next Gen */
+.ab-who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,64px);box-shadow:var(--sh)}
+.ab-who-t{display:grid;justify-items:start}
+.ab-faces{display:flex;flex-wrap:wrap;align-items:center;margin-top:24px;padding-left:12px;text-decoration:none;row-gap:10px}
+.ab-faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--card);margin-left:-12px;background:var(--hl);transition:transform .2s}
+.ab-faces:hover img{transform:translateY(-3px)}
+.ab-faces span{margin-left:14px;font-weight:700}
+.ab-crit{display:grid;gap:12px}
+.ab-crit li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);font-size:16.5px}
+.ab-crit li>span{font-weight:800;color:var(--pink);font-size:14px;padding-top:2px}
+/* 05 derrière le projet */
+.ab-me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;scroll-margin-top:120px}
+.ab-me-ph{position:relative;display:flex;justify-content:flex-end;align-items:center;padding-bottom:0}
+.ab-me-img{width:88%;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;filter:grayscale(1) contrast(1.02);box-shadow:0 0 0 8px var(--hl),0 30px 60px -40px #1E1528}
+.ab-mic{position:absolute;left:-2%;bottom:-2%;width:44%;height:auto;display:block}
+.ab-me-in{display:grid;gap:12px;justify-items:start;font-size:17px}
+.ab-name{font-size:clamp(36px,4.6vw,58px);margin-top:6px}
+.ab-role{font-weight:700;color:var(--pinkd);font-size:18px;margin-top:-4px}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ab-tags li{padding:6px 13px;border-radius:999px;background:var(--hl);color:var(--pinkd);font-weight:700;font-size:13.5px}
+.ab-tags li.loc{background:var(--lil);color:var(--ink)}
+.ab-tags li.loc::before{content:"📍 "}
+.ab-path{display:grid;gap:0;margin:10px 0 8px;width:100%}
+.ab-path li{position:relative;display:grid;gap:2px;padding:0 0 16px 26px}
+.ab-path li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--pink)}
+.ab-path li:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:2px;width:2px;background:var(--hl)}
+.ab-path li:first-child::before{background:var(--pink)}
+.ab-path span{font-size:14.5px;color:var(--mut)}
+@media(max-width:1000px){
+  .ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-steps::before{display:none}
+  .ab-now,.ab-who,.ab-me{grid-template-columns:minmax(0,1fr)}
+  .ab-me-ph{max-width:520px}
+}
+@media(max-width:600px){
+  .ab-cols{grid-template-columns:minmax(0,1fr)}
+  .ab-steps{grid-template-columns:minmax(0,1fr)}
+  .ab-steps li{grid-template-columns:auto minmax(0,1fr);column-gap:14px}.ab-steps li .ab-num{grid-row:span 2;margin:0}
+  .ab-who{padding:24px 20px;border-radius:22px}
+  .ab-cite{padding-bottom:190px}.ab-corn{width:180px}
+}
+.ab-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.ab-duo>div{display:grid;gap:14px;align-content:start;border-radius:26px;padding:clamp(24px,3.4vw,44px)}
+.ab-duo-a{background:var(--grad)}
+.ab-duo-a p:not(.eyebrow){font-size:clamp(21px,2.2vw,28px);line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.ab-duo-b{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.ab-duo-b p:not(.eyebrow){font-size:17.5px;line-height:1.6}
+.ab-duo-b strong{color:var(--pinkd)}
+.ab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ab-chips li{padding:7px 14px;border-radius:999px;background:var(--btn);color:var(--btnt);font-weight:700;font-size:13.5px}
+.ab-chips li:nth-child(even){background:var(--pink);color:#fff}
+@media(max-width:760px){.ab-duo{grid-template-columns:minmax(0,1fr)}}
+.ab-chips li{background:light-dark(#1E1528,#F5EEF6);color:light-dark(#fff,#1E1528)}
+.ab-chips li:nth-child(even){background:var(--pink);color:#fff}

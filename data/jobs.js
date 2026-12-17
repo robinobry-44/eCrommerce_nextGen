@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PREMIER JOB — sélection d'offres juniors (stage, alternance, premier poste).
+   JOBS — sélection d'offres en 2 niveaux : Premier job (stage, alternance, premier poste) et Prochain cap (2-5 ans).
    Page : /premier-job/ (et /en/first-job/).
 
    ► RÈGLES
@@ -9,7 +9,11 @@
      - expire (AAAA-MM-JJ) : date indicative (~6 semaines après vuLe) pour revérifier l'offre. Elle n'archive rien : une offre dont la date est passée reste active.
      - archivee: true : uniquement si l'annonce est indiquée comme pourvue ou a disparu des sites. Jamais pour une autre raison (ni date passée, ni manque de place, ni page illisible). On ne supprime jamais une offre (SEO/GEO) : elle reste sur la page avec un badge.
      - metier : "cro" · "analytics" · "ux" · "ecommerce"
-     - contrat : "stage" · "alternance" · "cdi" (premier poste) · "cdd"
+     - contrat : "stage" · "alternance" · "cdi" · "cdd"
+     - niveau (facultatif) : "premier-job" (stage, alternance, CDI 0-2 ans) · "prochain-cap" (CDI/CDD 2-5 ans). Déduit si absent :
+         stage/alternance → premier-job ; sinon prochain-cap si xp commence par 2 ou plus. Responsable, Head, Lead, Senior, management d'équipe = exclus.
+     - salaire (facultatif) : salaire, fourchette ou gratification indiqués dans l'annonce, tels quels. Affiché dans le bloc de droite (Robin, 2026-12-16).
+     - xp (facultatif) : expérience demandée, telle qu'écrite dans l'annonce (« 2 à 5 ans »). Affichée sur la fiche, et en JSON-LD (experienceRequirements).
      - outils : noms des outils cités dans l'annonce (liés aux pages Outils du site s'ils existent)
      - majLe : date de la dernière mise à jour de la sélection (affichée sur la page)
      - PAGE PAR OFFRE (/premier-job/<slug>/) : chaque offre a sa page, générée depuis ces champs. Le texte est rédigé par NextGen, JAMAIS copié de l'annonce.
@@ -26,7 +30,7 @@
    ========================================================================== */
 
 window.JOBS = {
-  majLe: "2026-12-15",
+  majLe: "2026-12-16",
   offres: [
     {
       titre: "CRO Analyst Junior",
@@ -233,7 +237,7 @@ window.JOBS = {
     },
     {
       titre: "Stage Business Analyst E-Commerce (janvier 2027)",
-      entreprise: "Galeries Lafayette", domaine: "galerieslafayette.com", metier: "ecommerce", contrat: "stage", ville: "Siège Galeries Lafayette",
+      entreprise: "Galeries Lafayette", domaine: "galerieslafayette.com", metier: "ecommerce", contrat: "stage", salaire: "1 300 € brut par mois (Bac+4), 1 500 € (Bac+5)", ville: "Siège Galeries Lafayette",
       lien: "https://carrieres.groupegalerieslafayette.com/jobs/8295690-stage-business-analyst-e-commerce-f-h", vuLe: "2026-11-02", expire: "2026-12-14",
       outils: ["Google Analytics", "Power BI"],
       pourquoi: "Suivi quotidien de la performance du site, analyse des écarts aux objectifs et propositions d'amélioration : un stage où l'analyse débouche sur des actions.",
@@ -249,7 +253,7 @@ window.JOBS = {
     },
     {
       titre: "Data Analyst Intern (janvier 2027)",
-      entreprise: "Back Market", domaine: "backmarket.com", metier: "analytics", contrat: "stage", ville: "Barcelone (Espagne)",
+      entreprise: "Back Market", domaine: "backmarket.com", metier: "analytics", contrat: "stage", salaire: "900 à 1 000 € par mois", ville: "Barcelone (Espagne)",
       lien: "https://www.welcometothejungle.com/fr/companies/back-market/jobs/data-analyst-intern_barcelona", vuLe: "2026-11-05", expire: "2026-12-17",
       outils: ["SQL", "Google Analytics", "Amplitude"],
       pourquoi: "Dans l'équipe data Care & Shipping d'une marketplace, des analyses pour améliorer les processus et la satisfaction client, avec des recommandations présentées aux équipes métiers.",
@@ -348,7 +352,7 @@ window.JOBS = {
       entreprise: "Pernod Ricard",
       domaine: "pernod-ricard.com",
       metier: "analytics",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 410 à 1 550 € brut par mois selon le niveau d'études",
       ville: "Paris (75)",
       lien: "https://www.welcometothejungle.com/fr/companies/pernod-ricard/jobs/stage-web-analytics-content-insights-intern-paris-janvier-2027_paris",
       vuLe: "2026-11-16",
@@ -371,7 +375,7 @@ window.JOBS = {
       entreprise: "Crédit Agricole Assurances",
       domaine: "ca-assurances.com",
       metier: "analytics",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 100 à 1 900 € par mois",
       ville: "Paris (75)",
       lien: "https://www.hellowork.com/fr-fr/emplois/76237191.html",
       vuLe: "2026-11-16",
@@ -393,7 +397,7 @@ window.JOBS = {
       entreprise: "Arkema",
       domaine: "arkema.com",
       metier: "analytics",
-      contrat: "alternance",
+      contrat: "alternance", salaire: "Grille légale de l'alternance (27 à 100 % du SMIC)",
       ville: "Puteaux (92)",
       lien: "https://www.hellowork.com/fr-fr/emplois/85337883.html",
       vuLe: "2026-11-16",
@@ -482,7 +486,7 @@ window.JOBS = {
       entreprise: "BNP Paribas",
       domaine: "bnpparibas.com",
       metier: "ux",
-      contrat: "stage",
+      contrat: "stage", salaire: "1 250 à 2 100 € brut par mois (Bac+5)",
       ville: "Paris (75)",
       lien: "https://bwelcome.hr.bnpparibas/fr_FR/externalcareers/JobDetail/Paris-le-de-France-France-Stage-UX-Researcher-H-F-6-mois/104159",
       vuLe: "2026-11-30",
@@ -657,7 +661,8 @@ window.JOBS = {
       entreprise: "Yellow Korner",
       domaine: "yellowkorner.com",
       metier: "ecommerce",
-      contrat: "cdi",
+      contrat: "cdi", salaire: "2 600 € brut par mois",
+      xp: "1 à 2 ans",
       ville: "Paris (75)",
       lien: "https://www.hellowork.com/fr-fr/emplois/86487669.html",
       vuLe: "2026-12-15",
@@ -673,6 +678,27 @@ window.JOBS = {
       relais: [{"slug": "antoine-vera", "fr": "Antoine est venu au CRO en comprenant qu'un simple test A/B ou la suppression d'une friction peut générer plus d'impact qu'une campagne marketing. Les projets d'optimisation de ce poste vont dans ce sens.", "en": "Antoine came to CRO when he realised that a simple A/B test or removing one friction can have more impact than a marketing campaign. This role's optimisation projects point that way."}],
       fiche: {"luLe": "2026-12-15", "missions": ["Créer et mettre en ligne les contenus et opérations commerciales selon le planning éditorial, avec le marketing.", "Mener avec l'IT des projets d'optimisation de la conversion et de la performance du site.", "Gérer le merchandising, la recherche interne et les catégories, mettre en ligne visuels et produits et suivre leurs performances.", "Superviser le service client, optimiser les processus sur Zendesk et suivre les KPI de satisfaction et les avis clients.", "Assurer la cohérence entre le site et l'atelier de production (délais, stock) et gérer les retours avec les transporteurs."], "equipe": "Équipe e-commerce de Yellow Korner.", "profil": ["Bac+3 à Bac+5 en école de commerce, marketing ou digital, ou équivalent universitaire.", "1 à 2 ans d'expérience.", "Rigueur, sens du détail, capacité à mener plusieurs sujets de front.", "Bon niveau d'anglais et aisance rédactionnelle en français et en anglais.", "Atouts : notions d'HTML/CSS, de Photoshop, Figma ou Illustrator, intérêt pour l'art et la photographie."], "conditions": ["CDI à Paris", "2 600 € brut par mois (indiqué par l'employeur)", "Télétravail occasionnel"]},
       ficheEn: {"luLe": "2026-12-15", "missions": ["Create and publish content and commercial operations according to the editorial calendar, with marketing.", "Run conversion and site performance optimisation projects with IT.", "Manage merchandising, on-site search and categories, upload visuals and products and track their performance.", "Oversee customer service, improve processes on Zendesk and track satisfaction KPIs and customer reviews.", "Keep the site consistent with the production workshop (lead times, stock) and handle returns with carriers."], "equipe": "Yellow Korner's e-commerce team.", "profil": ["Bachelor's to Master's level in business, marketing or digital, or university equivalent.", "1 to 2 years of experience.", "Rigour, attention to detail, able to handle several topics at once.", "Good English and strong writing in French and English.", "Pluses: basic HTML/CSS, Photoshop, Figma or Illustrator, interest in art and photography."], "conditions": ["Permanent contract in Paris", "€2,600 gross a month (stated by the employer)", "Occasional remote work"]}
+    },
+    {
+      titre: "Chargé de projets techniques & CRO",
+      entreprise: "Normandise Petfood",
+      metier: "cro",
+      contrat: "cdi", salaire: "35,3 à 38,5 k€ brut par an, sur 13 mois",
+      niveau: "prochain-cap",
+      xp: "2 ans minimum en e-commerce",
+      ville: "Vire Normandie (14)",
+      lien: "https://www.hellowork.com/fr-fr/emplois/86075966.html",
+      vuLe: "2026-12-16",
+      expire: "2027-01-27",
+      outils: ["Google Analytics", "Microsoft Clarity", "Hotjar", "Excel"],
+      pourquoi: "Un poste où le CRO est dans l'intitulé : piloter les évolutions techniques des sites e-commerce d'une marque d'alimentation pour animaux et analyser les parcours pour améliorer la conversion.",
+      pourquoiEn: "A role with CRO in the title: running the technical roadmap of a pet food brand's e-commerce sites and analysing user journeys to improve conversion.",
+      slug: "normandise-petfood-charge-projets-techniques-cro",
+      avis: ["Un bon prochain cap pour qui a déjà deux ans d'e-commerce : on prend en main les évolutions techniques des sites, l'administration au quotidien et les landing pages, et on analyse les parcours pour proposer des améliorations. Les outils cités, Google Analytics, Clarity et Hotjar, sont ceux d'un CRO qui observe avant de tester.", "Le poste est rattaché au service digital de la direction marketing, et touche aussi à la conformité RGPD et à la veille e-commerce et CRO. Éléments clés : CDI à Vire Normandie (14), statut agent de maîtrise, télétravail partiel, au moins 2 ans d'expérience en e-commerce, rémunération fixe annoncée entre 35,3 et 38,5 k€ brut sur 13 mois. Date de démarrage à confirmer dans l'annonce."],
+      avisEn: ["A good next step for someone with two years of e-commerce behind them: you take over the technical evolution of the sites, day-to-day administration and landing pages, and analyse user journeys to suggest improvements. The tools named, Google Analytics, Clarity and Hotjar, are those of a CRO who observes before testing.", "The role sits in the digital team of the marketing department and also covers GDPR compliance and e-commerce and CRO watch. Key facts: permanent contract in Vire Normandie (14), supervisor status, partial remote work, at least 2 years of e-commerce experience, fixed pay announced at €35.3k to €38.5k gross over 13 months. Start date to be confirmed in the listing."],
+      conseil: "Arrivez avec une analyse d'un parcours de leur site (une friction repérée dans Clarity ou Hotjar, la piste d'amélioration et la façon de la mesurer) : c'est exactement le cœur du poste.",
+      conseilEn: "Come with an analysis of one journey on their site (a friction spotted with Clarity or Hotjar, the improvement and how you would measure it): that is the heart of the role.",
+      fiche: {"luLe": "2026-12-16", "equipe": "Service digital de la direction marketing.", "missions": ["Piloter les projets et les évolutions techniques des sites e-commerce.", "Administrer, mettre à jour et optimiser les sites au quotidien, notamment avec des landing pages.", "Analyser les parcours utilisateurs et repérer les pistes d'amélioration.", "Veiller à la conformité RGPD de l'activité e-commerce.", "Proposer des actions pour améliorer la performance commerciale, avec une veille e-commerce et CRO."], "profil": ["Bac+3 à Bac+5 en e-commerce ou digital.", "Au moins 2 ans d'expérience en environnement e-commerce.", "À l'aise avec l'analyse de données et les outils digitaux.", "Organisé, rigoureux, capable de mener plusieurs projets en parallèle."], "conditions": ["CDI à Vire Normandie (14), statut agent de maîtrise", "35,3 à 38,5 k€ brut sur 13 mois (indiqué dans l'annonce)", "Télétravail partiel"]}
     }
   ]
 };

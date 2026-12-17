@@ -30,3 +30,11 @@ Les notes de Robin précisent ou corrigent ces décisions.
 4. Commit, push de la branche, fusion dans main, push (« applique mes choix » vaut validation de la publication).
 5. Mettre à jour la page : `appliqueLe` = date du relevé sur chaque offre traitée, statut à jour (offre ajoutée → `ok`, offre archivée → `archivee`, offre retirée → `ecartee`), et sur le relevé `applique: true`, `publie: true`.
 6. Résumer à Robin ce qui a changé sur le site.
+
+## Deux niveaux d'offres (Robin, 2026-12-16)
+La page /premier-job/ (menu « Jobs ») classe les offres en deux niveaux, champ `niveau` de data/jobs.js :
+- **Premier job** : stage, alternance, CDI ou CDD qui demande 0 à 2 ans d'expérience.
+- **Prochain cap** : CDI ou CDD qui demande 2 à 5 ans d'expérience (chargé·e, chef·fe de projet, consultant·e, analyst, specialist).
+- Toujours exclus : Responsable, Head of, Lead, Senior, management d'équipe, postes de vente, CRM pur, paid et social.
+- Renseigner `xp` avec l'expérience écrite dans l'annonce (« 2 à 5 ans »). La sélection du lundi cherche aussi les offres Prochain cap.
+- Dans les textes du site, parler de « talents », sans « jeunes » ni limite d'années.

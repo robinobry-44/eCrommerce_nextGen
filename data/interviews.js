@@ -259,7 +259,7 @@ window.INTERVIEWS = [
     slug: "baptiste-bugnicourt",
     metier: "cro",
     nom: "Baptiste Bugnicourt",
-    poste: "Responsable CRO",            // validé par Robin le 2026-12-04
+    poste: "Responsable de parcours digitaux",  // 2026-12-17 : intitulé repris du post LinkedIn retouché par Robin (remplace « Responsable CRO »)
     entreprise: "Cofidis",
     typeProfil: "annonceur",
     secteur: "Crédit & assurance",

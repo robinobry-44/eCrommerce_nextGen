@@ -92,6 +92,9 @@ function buildSite(SITE, RAW, opts) {
 
   /* ---------- utilitaires ---------- */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Liens sortants (hors LinkedIn) : utm_source=ecommerce-nextgen, pour que NextGen apparaisse dans les analytics des sites cités
+  const UTM_SOURCE = 'ecommerce-nextgen';
+  const utm = u => { u = String(u == null ? '' : u).trim(); if (!/^https?:\/\//i.test(u) || /^https?:\/\/([a-z0-9-]+\.)*(linkedin\.com|wa\.me|whatsapp\.com|tally\.so)(\/|$|\?)/i.test(u) || /[?&]utm_source=/i.test(u)) return u; const h = u.indexOf('#'), base = h >= 0 ? u.slice(0, h) : u, hash = h >= 0 ? u.slice(h) : ''; return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'utm_source=' + UTM_SOURCE + hash; };
   const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const has = v => Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== '';
   const list = v => Array.isArray(v) ? v : (has(v) ? [v] : []);
@@ -728,7 +731,7 @@ function buildSite(SITE, RAW, opts) {
         // Inspirations
         // Inspirations et contenus : 1-2 éléments = « affiches » (image en grand) ; 3 ou plus = une vedette + une liste. Liens multiples = puces (la première est la principale).
         const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), event: tr('Découvrir', 'Discover'), media: tr('Lire', 'Read') };
-        const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
+        const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(utm(l.url))}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
         const ibGrid = items => { const n = items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? ' ib-row' : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
         if (p.mentors.length) {
           const items = p.mentors.map(m => {
@@ -830,14 +833,14 @@ function buildSite(SITE, RAW, opts) {
         k++;
         h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow">People to Follow</p><h2 id="people-h">${tr('Les personnes <span class="hl2">qui les inspirent.</span>', 'The people <span class="hl2">who inspire them.</span>')}</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
           MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
-            `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}${(m.expertise || m.organisation) ? '<br>' : ''}<a class="li-ico-l" href="${esc(m.lien || liSearch(m.nom))}" target="_blank" rel="noopener" aria-label="${tr('LinkedIn de ' + esc(m.nom), esc(m.nom) + ' on LinkedIn')}" title="LinkedIn" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${LI_ICON}</a></p>` +
+            `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}${(m.expertise || m.organisation) ? '<br>' : ''}<a class="li-ico-l" href="${esc(utm(m.lien || liSearch(m.nom)))}" target="_blank" rel="noopener" aria-label="${tr('LinkedIn de ' + esc(m.nom), esc(m.nom) + ' on LinkedIn')}" title="LinkedIn" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${LI_ICON}</a></p>` +
             m.by.filter(x => x.citation).map(x => `<p class="ip-q">${OQ}${esc(x.citation)}${CQ}</p>`).join('') + `</div></article>`).join('') + '</div></section>';
       }
       if (RESS.length) {
         k++;
         h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow">Read · Watch · Listen</p><h2 id="rwl-h">${tr('Les contenus <span class="hl2">qui nourrissent leur pratique.</span>', 'The content <span class="hl2">that feeds their practice.</span>')}</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div><div class="rwl-grid">` +
           RESS.map((r, i) => `<article class="rwl-i" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
-            `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(r.lien)}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
+            `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(utm(r.lien))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
             faces(r.by, L) + '</article>').join('') + '</div></section>';
       }
       if (TOOLS.length) {
@@ -957,7 +960,7 @@ function buildSite(SITE, RAW, opts) {
               (j.pourquoi ? `<p class="po-k">${tr("Pourquoi on l'a retenue", 'Why we picked it')}</p><p class="po-why">${esc(j.pourquoi)}</p>` : '') +
               (j.outils.length ? `<p class="po-k">${tr("Les outils de l'offre", 'Tools in the listing')}</p><ul class="po-pills">${j.outils.map(toolTile).join('')}</ul>` : '') +
               (lk.length ? `<p class="po-k">${lk.length > 1 ? tr('Des talents qui peuvent vous être utiles', 'Talents who can help') : tr('Un talent qui peut vous être utile', 'A talent who can help')}</p><ul class="po-pills po-tal">${lk.map(({ p, why }) => `<li><a href="${L(p.path)}" title="${esc(why)}">${portrait(p, L, { cls: 'fc', sizes: '40px' })}<span><b>${esc(p.prenom)}</b><small>${esc(why)}</small></span></a></li>`).join('')}</ul>` : '') +
-              `<div class="po-acts"><a class="btn job-go" href="${L(j.path)}" data-umami-event="job-page" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr('Lire notre avis', 'Read our take')} →</a><a class="btn ghost" href="${esc(j.lien)}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr("Annonce d'origine", 'Original listing')} ↗</a></div></article>`;
+              `<div class="po-acts"><a class="btn job-go" href="${L(j.path)}" data-umami-event="job-page" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr('Lire notre avis', 'Read our take')} →</a><a class="btn ghost" href="${esc(utm(j.lien))}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}">${tr("Annonce d'origine", 'Original listing')} ↗</a></div></article>`;
           }).join('') + '</div></div>' +
           `<p class="empty hidden" id="po-empty">${tr('Aucune offre pour cette recherche. Essayez « une offre » ou « partout ».', 'No offer matches. Try “an offer” or “anywhere”.')}</p>`;
       }
@@ -1006,7 +1009,7 @@ function buildSite(SITE, RAW, opts) {
           (j.ville ? `<div><dt>${tr('Lieu', 'Location')}</dt><dd>${esc(j.ville)}</dd></div>` : '') + (metier ? `<div><dt>${tr('Métier', 'Field')}</dt><dd>${esc(metier.nom)}</dd></div>` : '') +
           (j.vuLe ? `<div><dt>${tr('Annonce repérée le', 'Listing spotted on')}</dt><dd><time datetime="${j.vuLe}">${esc(fmtDate(j.vuLe))}</time></dd></div>` : '') + '</dl>' +
           (j.outils.length ? `<p class="eyebrow">${tr('Outils cités', 'Tools named')}</p><p class="job-tools">${j.outils.map(tool).join('')}</p>` : '') +
-          (j.archivee ? '' : `<a class="btn offer-go" href="${esc(j.lien)}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}" data-umami-event-position="page-offre">${tr("Voir l'annonce d'origine", 'View the original listing')} ↗</a>`) +
+          (j.archivee ? '' : `<a class="btn offer-go" href="${esc(utm(j.lien))}" target="_blank" rel="noopener nofollow" data-umami-event="job-click" data-umami-event-entreprise="${esc(j.entreprise)}" data-umami-event-metier="${j.metier}" data-umami-event-position="page-offre">${tr("Voir l'annonce d'origine", 'View the original listing')} ↗</a>`) +
           '</aside></div>';
         if (others.length) h += `<section class="offer-more" aria-labelledby="om-h"><h2 class="eyebrow rule" id="om-h">${tr("D'autres offres juniors", 'More junior offers')}</h2><ul class="offer-more-l">` +
           others.map(x => `<li><a href="${L(x.path)}"><span class="job-badge">${esc(CONTRATS[x.contrat] || x.contrat)}</span><strong>${esc(x.titre)}</strong><span>${esc(x.entreprise)}${x.ville ? ' · ' + esc(x.ville) : ''}</span></a></li>`).join('') + '</ul>' +

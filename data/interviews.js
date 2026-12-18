@@ -313,13 +313,13 @@ window.INTERVIEWS = [
     ],
     mentors: [],
     ressources: [
-      { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" },
+      { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "https://generationia.flint.media/", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" },
       { titre: "Filter", type: "newsletter", auteur: "Converteo", lien: "https://converteo.com/newsletters-filter-converteo/", image: "images/logos/converteo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
       { titre: "Experimentation Matters", type: "newsletter", auteur: "Kameleoon", lien: "https://www.kameleoon.com/fr/newsletter", image: "images/logos/kameleoon.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
       { titre: "AB Tasty Newsletter", type: "newsletter", auteur: "Wingify", lien: "https://www.abtasty.com/fr/", image: "images/logos/wingify.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
       { titre: "La lettre de l'expérience digitale", type: "newsletter", auteur: "Geoffrey Vion · Contentsquare", lien: "https://www.linkedin.com/newsletters/la-lettre-de-l%E2%80%99exp%C3%A9-digitale-6937342926662324224/", image: "images/logos/geoffrey-vion.webp", raison: "", relation: "recommends" },
-      { titre: "Unite", type: "event", auteur: "Kameleoon", lien: "", image: "images/logos/unite.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" },
-      { titre: "CX Circle", type: "event", auteur: "Contentsquare", lien: "", image: "images/logos/cx-circle.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" }
+      { titre: "Unite", type: "event", auteur: "Kameleoon", lien: "https://www.kameleoon.com/fr/event/unite-paris-2026", image: "images/logos/unite.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" },
+      { titre: "CX Circle", type: "event", auteur: "Contentsquare", lien: "https://go.contentsquare.com/fr/cxcircle-paris", image: "images/logos/cx-circle.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" }
     ],
     sujets: ["IA", "Vibe Experimentation", "Agents IA", "Web analyse", "Priorisation"],
     methode: null,

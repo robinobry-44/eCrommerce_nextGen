@@ -48,7 +48,7 @@ window.MISE_EN_PAGE = {
   "baptiste-bugnicourt": {
     blocs: {
       "Son profil hybride": { mots: ["faire le pont entre les enjeux stratégiques et opérationnels"] },
-      "declic": { mots: ["C'est véritablement sur le terrain, en plongeant les mains dans le e-commerce, que j'ai eu le déclic final"] },
+      "declic": { mots: ["C'est véritablement sur le terrain, en plongeant les mains dans le web, que j'ai eu le déclic final"] },
       "La leçon apprise sur le tas": { mots: ["en toute autonomie"] },
       "Sa plus belle réussite": { mots: ["la liberté d'imaginer et de concevoir les différents parcours client"] },
       "Sa plus grande surprise": { extrait: "il ne faut pas avoir d'a priori sur les résultats que peuvent donner des petites variations de parcours, car ce sont souvent elles qui provoquent les plus gros gains" },
@@ -56,7 +56,7 @@ window.MISE_EN_PAGE = {
       "Son plus gros challenge": { mots: ["il y a toujours une part d'instinct personnel"] },
       "La tendance qui l'enthousiasme": { mots: ["savoir si ça marche vraiment ou si c'est juste beau sur le papier"] },
       "L'e-commerce dans 3 ans": { extrait: "Est-ce que demain on devra tout imaginer pour une lecture par les machines ?" },
-      "Sa secret sauce": { mots: ["il faut être un caméléon"] }
+      "Sa secret sauce": { mots: ["double casquette, à la fois technique et stratégique marketing", "il faut être un caméléon"] }
     }
   },
   "chaza-shqeif": {

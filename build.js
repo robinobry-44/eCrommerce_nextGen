@@ -162,7 +162,7 @@ function buildSite(SITE, RAW, opts) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : '';
     const mots = list(it.motsCles).map(w => String(w).trim()).filter(Boolean);
     const p = {
-      slug, entrepriseMasquee: !!it.entrepriseMasquee, chez: it.chez || '', nom: it.nom || slug, poste: it.poste || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
+      slug, entrepriseMasquee: !!it.entrepriseMasquee, chez: it.chez || '', nom: it.nom || slug, poste: it.poste || '', posteDetail: it.posteDetail || '', entreprise: it.entreprise || '', secteur: it.secteur || '',
       typeProfil: norm(it.typeProfil), date, maj: /^\d{4}-\d{2}-\d{2}$/.test(it.dateMiseAJour || '') ? it.dateMiseAJour : '',
       promo: String(it.promo || (date ? date.slice(0, 4) : SITE.promoActuelle || '')),
       numeroFixe: +it.numero || 0, featured: !!it.featured, exemple: !!it.exemple,
@@ -700,7 +700,7 @@ function buildSite(SITE, RAW, opts) {
 
         h += `<section class="phead tp"><div class="wrap"><nav class="crumbs" aria-label="${tr("Fil d'Ariane", 'Breadcrumb')}"><a href="${L('')}">${tr('Accueil', 'Home')}</a> / <a href="${L('talents/')}">Talents</a> / <span aria-current="page">${esc(p.nom)}</span></nav>` +
           `<div class="thead">${portrait(p, L, { eager: true, cls: 'tpic', sizes: '200px' })}<div class="ph-txt"><p class="eyebrow">NextGen #${p.num} · ${PROMO}${esc(p.promo)}${XPT(p) ? ' · ' + esc(XPT(p)) : ''}</p>` +
-          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.entreprise ? `<span class="vh">${CHEZW(p)}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
+          `<h1><span class="ph-name">${esc(p.nom)}</span><span class="vh"> — </span><span class="ph-role">${esc(p.poste)}${p.posteDetail ? esc(' (' + p.posteDetail + ')') : ''}${p.entreprise ? `<span class="vh">${CHEZW(p)}</span><span aria-hidden="true"> · </span><b>${esc(p.entreprise)}</b>` : ''}</span></h1>` +
           (p.citation ? `<blockquote class="tq" style="--n:${[...String(p.citation)].length + 2}"><p><span class="hl">${OQ}${esc(p.citation)}${CQ}</span></p></blockquote>` : '') + sample(p) +
           `<p class="ph-meta">${tr('Interview par', 'Interview by')} <a href="${L('a-propos/')}">${esc(AUTHOR.nom || '')}</a></p></div></div></div>` +
           `<img class="pcroc" src="${L.a('images/mascottes/croc-wave.webp')}" alt="" width="200" height="105" aria-hidden="true"></section>`;

@@ -314,6 +314,10 @@ window.INTERVIEWS = [
     mentors: [],
     ressources: [
       { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" },
+      { titre: "Converteo", type: "newsletter", auteur: "", lien: "https://converteo.com/newsletters-filter-converteo/", image: "images/logos/converteo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
+      { titre: "Kameleoon", type: "newsletter", auteur: "", lien: "https://www.kameleoon.com/fr/newsletter", image: "images/logos/kameleoon.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
+      { titre: "AB Tasty", type: "newsletter", auteur: "", lien: "https://www.abtasty.com/fr/", image: "images/logos/abtasty-logo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
+      { titre: "La lettre de l'expérience digitale", type: "newsletter", auteur: "Geoffrey Vion", lien: "https://www.linkedin.com/newsletters/la-lettre-de-l%E2%80%99exp%C3%A9-digitale-6937342926662324224/", image: "images/logos/geoffrey-vion.webp", raison: "", relation: "recommends" },
       { titre: "Unite", type: "event", auteur: "Kameleoon", lien: "", image: "images/logos/unite.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" },
       { titre: "CX Circle", type: "event", auteur: "Contentsquare", lien: "", image: "images/logos/cx-circle.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" }
     ],

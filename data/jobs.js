@@ -25,7 +25,7 @@
 
    ► MODÈLE
     { titre: "Stage CRO", entreprise: "Marque", metier: "cro", contrat: "stage", ville: "Paris",
-      lien: "https://…", vuLe: "2026-10-16", expire: "2026-11-30", outils: ["AB Tasty"],
+      lien: "https://…", vuLe: "2026-10-16", expire: "2026-11-30", outils: ["Wingify (ex AB Tasty)"],
       pourquoi: "Une phrase.", pourquoiEn: "One sentence." },
    ========================================================================== */
 
@@ -65,13 +65,13 @@ window.JOBS = {
       titre: "Stage Conversion Rate Optimization Specialist",
       entreprise: "Kering", domaine: "kering.com", metier: "cro", contrat: "stage", ville: "Paris (75)",
       lien: "https://www.glassdoor.fr/job-listing/kering-stage-conversion-rate-optimization-specialist-kering-JV_IC2881970_KO0,52_KE53,59.htm?jl=1010285961810", vuLe: "2026-10-26", expire: "2026-12-07",
-      outils: ["Google Analytics 4", "AB Tasty", "Quantum Metric", "Tableau"],
+      outils: ["Google Analytics 4", "Wingify (ex AB Tasty)", "Quantum Metric", "Tableau"],
       pourquoi: "Un stage 100 % CRO dans l'équipe e-commerce d'un groupe de luxe : repérer les frictions des parcours, lancer et analyser des A/B tests pour plusieurs maisons.",
       pourquoiEn: "A 100% CRO internship in the e-commerce team of a luxury group: spotting journey frictions, running and analysing A/B tests for several fashion houses.",
       slug: "kering-stage-cro-specialist",
       archivee: true,
-      avis: ["C'est le stage CRO le plus complet de la sélection : repérage des frictions de parcours, lancement et analyse d'A/B tests, pour plusieurs maisons du groupe. Les outils cités (Google Analytics 4, AB Tasty, Quantum Metric, Tableau) couvrent à peu près tout le cycle : mesurer, observer, tester, restituer.","Le luxe est un terrain exigeant pour le CRO. L'image de marque limite ce qu'on peut changer sur une page et il faut défendre chaque hypothèse. Apprendre à tester sans abîmer une marque est une compétence qu'on retrouve ensuite partout."],
-      avisEn: ["This is the most complete CRO internship in the selection: spotting journey frictions, launching and analysing A/B tests, for several houses of the group. The tools named (Google Analytics 4, AB Tasty, Quantum Metric, Tableau) cover nearly the whole cycle: measure, observe, test, report.","Luxury is a demanding ground for CRO. Brand image limits what you can change on a page and every hypothesis has to be defended. Learning to test without damaging a brand is a skill you will use everywhere afterwards."],
+      avis: ["C'est le stage CRO le plus complet de la sélection : repérage des frictions de parcours, lancement et analyse d'A/B tests, pour plusieurs maisons du groupe. Les outils cités (Google Analytics 4, Wingify (ex AB Tasty), Quantum Metric, Tableau) couvrent à peu près tout le cycle : mesurer, observer, tester, restituer.","Le luxe est un terrain exigeant pour le CRO. L'image de marque limite ce qu'on peut changer sur une page et il faut défendre chaque hypothèse. Apprendre à tester sans abîmer une marque est une compétence qu'on retrouve ensuite partout."],
+      avisEn: ["This is the most complete CRO internship in the selection: spotting journey frictions, launching and analysing A/B tests, for several houses of the group. The tools named (Google Analytics 4, Wingify (ex AB Tasty), Quantum Metric, Tableau) cover nearly the whole cycle: measure, observe, test, report.","Luxury is a demanding ground for CRO. Brand image limits what you can change on a page and every hypothesis has to be defended. Learning to test without damaging a brand is a skill you will use everywhere afterwards."],
       conseil: "Citez des outils que vous avez réellement manipulés, même en projet d'école ou en version gratuite. Et préparez une hypothèse de test sur un site de mode ou de luxe : elle vaut mieux qu'une liste de compétences.", conseilEn: "Name tools you have actually used, even in a school project or on a free plan. And prepare a test hypothesis for a fashion or luxury site: it is worth more than a skills list.",
       relais: [{"slug":"caroline-hoang","fr":"Caroline se voit CRO Manager et dit que le luxe l'attire, parce que chaque détail de l'expérience utilisateur y compte. Un stage dans un groupe comme Kering va dans ce sens.","en":"Caroline sees herself as a CRO Manager and says luxury appeals to her, because every detail of the user experience counts. An internship in a group like Kering goes that way."}]
     },

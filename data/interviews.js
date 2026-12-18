@@ -59,7 +59,7 @@
     ],
 
     marques: ["Entreprise A"],       // entreprises citées (l'entreprise actuelle est comptée d'office)
-    outils: [{ nom: "AB Tasty", usage: "Ce que la personne en fait, selon l'interview" }], // → Inspirations « Toolbox » (relation : utilise)
+    outils: [{ nom: "Wingify (ex AB Tasty)", usage: "Ce que la personne en fait, selon l'interview" }], // → Inspirations « Toolbox » (relation : utilise)
     // Personnes citées → page Inspirations « People to Follow ».
     // relation : "inspired_by" (défaut) · "follows" · "recommends" · "mentor" · "mentions"
     // Respectez la nuance de l'interview : ne mettez "mentor" que si la personne le dit.
@@ -114,7 +114,7 @@ window.INTERVIEWS = [
     ],
     marques: ["Sport 2000", "GO Sport", "Fitness Park", "Intersport"],
     outils: [
-      { nom: "AB Tasty", usage: "Conception, déploiement et pilotage des tests A/B" },
+      { nom: "Wingify (ex AB Tasty)", usage: "Conception, déploiement et pilotage des tests A/B" },
       { nom: "Welyft A/B Tests Identifier", usage: "Veille et inspiration : repérage des tests chez d'autres sites" },
       { nom: "Microsoft Clarity", usage: "Heatmaps et session replays pour valider les frictions" },
       { nom: "Piano Analytics", usage: "Analyses data business plus poussées" },
@@ -174,7 +174,7 @@ window.INTERVIEWS = [
     ],
     marques: ["Showroomprivé"],
     outils: [
-      { nom: "AB Tasty", usage: "Conception et pilotage des tests A/B" },
+      { nom: "Wingify (ex AB Tasty)", usage: "Conception et pilotage des tests A/B" },
       { nom: "Confluence", usage: "Documenter et partager la connaissance" },
       { nom: "Jira", usage: "Suivi des tests et des projets" }
     ],
@@ -307,7 +307,7 @@ window.INTERVIEWS = [
     outils: [
       { nom: "Son téléphone", usage: "Une vision mobile / app first", horsPage: true },
       { nom: "Piano Analytics", usage: "Avec les web analysts, une source inépuisable d'apprentissages ; l'extension Chrome donne les données d'une page en un clic" },
-      { nom: "AB Tasty", usage: "Des petits tests nécessitant peu de développement" },
+      { nom: "Wingify (ex AB Tasty)", usage: "Des petits tests nécessitant peu de développement" },
       { nom: "Figma", usage: "Cartographier les parcours et les nombreuses pages qui les composent" },
       { nom: "IA", usage: "Elle l'assiste de plus en plus au quotidien" }
     ],
@@ -316,7 +316,7 @@ window.INTERVIEWS = [
       { titre: "Génération IA", type: "newsletter", auteur: "Benoît Raphaël", lien: "", image: "images/logos/generationia.webp", raison: "Newsletter pour progresser en culture IA.", relation: "recommends" },
       { titre: "Converteo", type: "newsletter", auteur: "", lien: "https://converteo.com/newsletters-filter-converteo/", image: "images/logos/converteo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
       { titre: "Kameleoon", type: "newsletter", auteur: "", lien: "https://www.kameleoon.com/fr/newsletter", image: "images/logos/kameleoon.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
-      { titre: "AB Tasty", type: "newsletter", auteur: "", lien: "https://www.abtasty.com/fr/", image: "images/logos/abtasty-logo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
+      { titre: "Wingify (ex AB Tasty)", type: "newsletter", auteur: "", lien: "https://www.abtasty.com/fr/", image: "images/logos/abtasty-logo.webp", raison: "Pour s'inspirer des use cases de leurs clients.", relation: "recommends" },
       { titre: "La lettre de l'expérience digitale", type: "newsletter", auteur: "Geoffrey Vion · Contentsquare", lien: "https://www.linkedin.com/newsletters/la-lettre-de-l%E2%80%99exp%C3%A9-digitale-6937342926662324224/", image: "images/logos/geoffrey-vion.webp", raison: "", relation: "recommends" },
       { titre: "Unite", type: "event", auteur: "Kameleoon", lien: "", image: "images/logos/unite.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" },
       { titre: "CX Circle", type: "event", auteur: "Contentsquare", lien: "", image: "images/logos/cx-circle.webp", raison: "Un événement majeur de l'expérimentation, pour compléter sa veille.", relation: "recommends" }

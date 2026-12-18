@@ -133,8 +133,9 @@ window.SITE = {
   // ALIAS : regroupe les variantes d'un même nom (casse ignorée). Variante → nom officiel.
   alias: {
     "inditex (zara)": "Inditex",
-    "ab tasty": "AB Tasty",
-    "abtasty": "AB Tasty",
+    "ab tasty": "Wingify (ex AB Tasty)",
+    "abtasty": "Wingify (ex AB Tasty)",
+    "wingify (ab tasty)": "Wingify (ex AB Tasty)",
     "GA4": "Google Analytics",
     "google analytics 4": "Google Analytics",
     "clarity": "Microsoft Clarity",
@@ -151,7 +152,7 @@ window.SITE = {
 
   // Catégorie affichée sous chaque outil dans les toolbox (nom officiel → catégorie)
   categoriesOutils: {
-    "AB Tasty": "Experimentation",
+    "Wingify (ex AB Tasty)": "Experimentation",
     "Kameleoon": "Experimentation",
     "Microsoft Clarity": "Experience Analytics",
     "Contentsquare": "Experience Analytics",
@@ -221,7 +222,7 @@ window.SITE = {
     "Piwik": "piwik.pro",
     "Salesforce Commerce Cloud": "salesforce.com",
     "Sport 2000": "sport2000.fr",
-    "AB Tasty": "abtasty.com",
+    "Wingify (ex AB Tasty)": "wingify.com",
     "Microsoft Clarity": "clarity.microsoft.com",
     "Piano Analytics": "piano.io",
     "IBM Cognos": "ibm.com",

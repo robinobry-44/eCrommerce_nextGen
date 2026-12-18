@@ -1138,7 +1138,7 @@ a.po-pill:hover{border-color:var(--pink)}
 .ib-grp+.ib .ib-row .rtype{display:none}
 .ib-grp+.ib .ib-row:nth-child(-n+2){border-top:0}
 /* Ressources en 2 colonnes (maquette D, Robin 2026-12-18) */
-.ib-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:6px 36px;margin-top:6px}.ib-cols.one{grid-template-columns:1fr}
+.ib-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 36px;margin-top:6px}.ib-cols.one{grid-template-columns:1fr}
 .ib-cols .ib-grp{margin:12px 0 4px}
 .ib-l2 .ib-lr{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .ib-l2 .ib-lr:first-child{border-top:0}

@@ -211,6 +211,7 @@ window.SITE = {
     "E-commerce de cosmétique naturelle": "cosmetique-naturelle",
     "Secteur culturel": "secteur-culturel",
     "Université Bordeaux Montaigne": "bordeaux-montaigne",
+    "Wingify (ex AB Tasty)": "wingify",
     "Simulateur de téléphone": "simulateur-telephone"
   },
 
@@ -222,7 +223,6 @@ window.SITE = {
     "Piwik": "piwik.pro",
     "Salesforce Commerce Cloud": "salesforce.com",
     "Sport 2000": "sport2000.fr",
-    "Wingify (ex AB Tasty)": "wingify.com",
     "Microsoft Clarity": "clarity.microsoft.com",
     "Piano Analytics": "piano.io",
     "IBM Cognos": "ibm.com",

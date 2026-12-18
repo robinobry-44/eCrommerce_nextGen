@@ -752,7 +752,15 @@ function buildSite(SITE, RAW, opts) {
         // Inspirations et contenus : 1-2 éléments = « affiches » (image en grand) ; 3 ou plus = une vedette + une liste. Liens multiples = puces (la première est la principale).
         const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), event: tr('Découvrir', 'Discover'), media: tr('Lire', 'Read') };
         const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(utm(l.url))}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
-        const ibGrid = items => { const n = items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? ' ib-row' : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
+        const ibRows = (items, N) => { const n = N || items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? ' ib-row' : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
+        // 3 éléments ou plus : regroupés par typologie (newsletters, puis podcasts, livres… événements en dernier), un intitulé par groupe
+        const IB_ORD = ['m', 'newsletter', 'podcast', 'book', 'video', 'website', 'media', 'event'];
+        const ibGrid = items => {
+          const n = items.length, ty = it => it.type || 'm';
+          const types = [...new Set(items.map(ty))];
+          if (n < 3 || types.length < 2) return ibRows(items);
+          return types.sort((a, c) => IB_ORD.indexOf(a) - IB_ORD.indexOf(c)).map(t => { const g = items.filter(it => ty(it) === t); return (t === 'm' ? '' : `<p class="ib-grp">${esc((TYPES_FR[t] || t).replace(/^./, c => c.toUpperCase()))}</p>`) + ibRows(g, n); }).join('');
+        };
         if (p.mentors.length) {
           const items = p.mentors.map(m => {
             const fiche = byName[norm(m.nom)], mo = mentorOf(m.nom);
@@ -765,7 +773,7 @@ function buildSite(SITE, RAW, opts) {
           const items = p.ressources.map(r => {
             const ro = resOf(r.titre);
             const links = (r.lien ? [{ label: IB_LINK[r.type] || tr('Voir', 'View'), url: r.lien }] : []).concat(r.liens.map(l => ({ label: l.label || tr('Voir', 'View'), url: l.url })));
-            return { kind: 'r', img: r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`, top: `<span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}`, title: `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`, sub: esc(r.auteur), quote: r.raison ? `${OQ}${esc(r.raison)}${CQ}` : '', links };
+            return { kind: 'r', type: r.type, img: r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`, top: `<span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}`, title: `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`, sub: esc(r.auteur), quote: r.raison ? `${OQ}${esc(r.raison)}${CQ}` : '', links };
           });
           add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), ibGrid(items)), { ord: 6 });
         }

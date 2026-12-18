@@ -753,13 +753,20 @@ function buildSite(SITE, RAW, opts) {
         const IB_LINK = { book: tr('Découvrir', 'Discover'), podcast: tr('Écouter', 'Listen'), newsletter: tr("S'abonner", 'Subscribe'), video: tr('Voir', 'Watch'), website: tr('Visiter', 'Visit'), event: tr('Découvrir', 'Discover'), media: tr('Lire', 'Read') };
         const chips = ls => ls.map((l, k) => `<a class="ib-c${k === 0 ? ' pri' : ''}" href="${esc(utm(l.url))}" target="_blank" rel="noopener"${l.attrs || ''}>${esc(l.label)} ↗</a>`).join('');
         const ibRows = (items, N) => { const n = N || items.length; return `<div class="ib ${n === 1 ? 'ib-1' : n === 2 ? 'ib-2' : 'ib-n'}">${items.map((it, k) => `<div class="ib-i ${it.kind}${n >= 3 ? ' ib-row' : ''}"><div class="ib-img">${it.img}</div><div class="ib-b">${it.top ? `<div class="rwl-top">${it.top}</div>` : ''}<h3>${it.title}</h3>${it.sub ? `<p class="insp-x">${it.sub}</p>` : ''}${it.quote ? `<p class="ib-q">${it.quote}</p>` : ''}${it.links.length ? `<div class="ib-l">${chips(it.links)}</div>` : ''}</div></div>`).join('')}</div>`; };
-        // 3 éléments ou plus : regroupés par typologie (newsletters, puis podcasts, livres… événements en dernier), un intitulé par groupe
         const IB_ORD = ['m', 'newsletter', 'podcast', 'book', 'video', 'website', 'media', 'event'];
+        // Ressources (3 ou plus, plusieurs types) : deux colonnes, newsletters et autres à gauche, événements à droite ; ligne = pastille carrée + nom + flèche
+        const ibList = (items, k) => items.map(it => {
+          const inner = `<span class="ib-lg">${it.img}</span><span class="ib-ln"><b>${it.plain}</b>${it.sub ? `<small>${it.sub}</small>` : ''}</span>`;
+          return it.href ? `<a class="ib-lr" href="${esc(utm(it.href))}" target="_blank" rel="noopener">${inner}<span class="go" aria-hidden="true">↗</span><span class="vh"> (${esc(it.hrefLabel)})</span></a>` : `<a class="ib-lr" href="${it.intHref}">${inner}</a>`;
+        }).join('');
         const ibGrid = items => {
           const n = items.length, ty = it => it.type || 'm';
-          const types = [...new Set(items.map(ty))];
+          const types = [...new Set(items.map(ty))].sort((a, c) => IB_ORD.indexOf(a) - IB_ORD.indexOf(c));
           if (n < 3 || types.length < 2) return ibRows(items);
-          return types.sort((a, c) => IB_ORD.indexOf(a) - IB_ORD.indexOf(c)).map(t => { const g = items.filter(it => ty(it) === t); return (t === 'm' ? '' : `<p class="ib-grp">${esc((TYPES_FR[t] || t).replace(/^./, c => c.toUpperCase()))}</p>`) + ibRows(g, n); }).join('');
+          if (items.some(it => it.kind !== 'r')) return ibRows(items);
+          const grp = t => `<div class="ib-g"><p class="ib-grp">${esc((TYPES_FR[t] || t).replace(/^./, c => c.toUpperCase()))}</p><div class="ib-l2">${ibList(items.filter(it => ty(it) === t))}</div></div>`;
+          const hasEv = types.indexOf('event') >= 0, left = hasEv ? types.filter(t => t !== 'event') : types.slice(0, 1), right = hasEv ? ['event'] : types.slice(1);
+          return `<div class="ib-cols${right.length ? '' : ' one'}"><div>${left.map(grp).join('')}</div>${right.length ? `<div>${right.map(grp).join('')}</div>` : ''}</div>`;
         };
         if (p.mentors.length) {
           const items = p.mentors.map(m => {
@@ -773,7 +780,7 @@ function buildSite(SITE, RAW, opts) {
           const items = p.ressources.map(r => {
             const ro = resOf(r.titre);
             const links = (r.lien ? [{ label: IB_LINK[r.type] || tr('Voir', 'View'), url: r.lien }] : []).concat(r.liens.map(l => ({ label: l.label || tr('Voir', 'View'), url: l.url })));
-            return { kind: 'r', type: r.type, img: r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`, top: `<span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}`, title: `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`, sub: esc(r.auteur), quote: r.raison ? `${OQ}${esc(r.raison)}${CQ}` : '', links };
+            return { kind: 'r', type: r.type, plain: esc(r.titre), href: links[0] ? links[0].url : '', hrefLabel: links[0] ? links[0].label : '', intHref: `${L('inspirations/')}#r-${ro.slug}`, img: r.image ? `<img class="rwl-thumb" src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}" width="128" height="170" loading="lazy">` : `<span class="rwl-ph" aria-hidden="true">${esc(initials(r.titre))}</span>`, top: `<span class="rtype">${TYPES[r.type]}</span>${SHOWREL[r.relation] ? `<span class="rel">${REL[r.relation].tag}</span>` : ''}`, title: `<a href="${L('inspirations/')}#r-${ro.slug}">${esc(r.titre)}</a>`, sub: esc(r.auteur), quote: r.raison ? `${OQ}${esc(r.raison)}${CQ}` : '', links };
           });
           add('inspirations', sec('Read · Watch · Listen', tr(`Les contenus cités par ${esc(P)}`, `The content ${esc(P)} mentions`), ibGrid(items)), { ord: 6 });
         }

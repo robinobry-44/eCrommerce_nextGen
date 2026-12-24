@@ -1148,3 +1148,4 @@ a.po-pill:hover{border-color:var(--pink)}
 .ib-l2 .go{margin-left:auto;color:var(--pinkd);font-weight:700;font-size:18px}
 .ib-l2 .ib-lr:hover b{color:var(--pinkd)}
 @media(max-width:760px){.ib-cols{grid-template-columns:1fr}}
+.career .c-steps .logo img[src$="encg-casablanca.webp"]{padding:0!important;transform:scale(1.04)}

@@ -810,7 +810,7 @@ function buildSite(SITE, RAW, opts) {
           if (v === 'duel') { const iw = txt.search(/«?\s*waouh/i), ia = txt.search(/«?\s*a[iï]e\b/i); if (iw >= 0 && ia > iw) { const cut = x => x.replace(/[,;]?\s*(mais|et)?\s*$/i, '').trim(), intro = txt.slice(0, iw).trim(); put(sec(esc(lbl0), T0, q(r0, T0) + (intro ? `<p class="v-duel-i">${esc(intro)}</p>` : '') + `<div class="v-duel"><div class="w"><b>${tr('Waouh', 'Wow')}</b><p>${esc(cut(txt.slice(iw, ia).replace(/^«?\s*waouh\s*»?\s*/i, '')))}</p></div><div class="a"><b>${tr('Aïe', 'Ouch')}</b><p>${esc(cut(txt.slice(ia).replace(/^«?\s*a[iï]e\s*»?\s*/i, '')))}</p></div></div>`, 'v-duelc', r0.question)); return; } }
           if (v === 'kpi' && lines(r0.reponse).length >= 2) { const tag = l => /pr[ée]f[ée]r/i.test(l) ? tr('Le préféré', 'Favourite') : /n[ée]glig/i.test(l) ? tr('Le plus négligé', 'Most overlooked') : /mal utilis/i.test(l) ? tr('Le plus mal utilisé', 'Most misused') : ''; put(sec(esc(lbl0), T0, q(r0, T0) + `<div class="v-kpi"><img class="v-kpi-m" src="${L.a('images/mascottes/m-loupe.webp')}" alt="" width="120" height="104" loading="lazy" decoding="async">${lines(r0.reponse).map((l, i) => `<div class="k${i}">${tag(l) ? `<span class="v-kpi-t">${tag(l)}</span>` : ''}<p>${esc(l)}</p></div>`).join('')}</div>`, 'v-kpic', r0.question)); return; }
           if (v === 'figs') { const figs = []; txt.replace(/([+−–-]\s?\d+(?:[.,]\d+)?\s?%)([^.,;:!?]*)/g, (m0, num, rest) => { const lab = rest.split(/\s(?:et|mais|alors)\s/)[0].trim().split(/\s+/).slice(0, 5).join(' '); if (figs.length < 3 && !figs.some(f => f[0] === num)) figs.push([num.replace('-', '−'), lab]); return m0; }); if (figs.length >= 2) { put(sec(esc(lbl0), T0, `<div class="v-figs">${figs.map(f => `<div><b>${esc(f[0])}</b>${f[1] ? `<span>${esc(f[1])}</span>` : ''}</div>`).join('')}</div>` + plain(), 'v-figc', r0.question)); return; } }
-          put(sec(esc(lbl0), T0, plain(), '', r0.question), { tile: true });
+          put(sec(esc(lbl0), T0, plain(), '', r0.question), { tile: true, force: !!(LB[lbl0] || {}).tuile });
         });
         let xxlDone = !xxlHtml, cn = 0;
         const tocData = [];
@@ -824,7 +824,7 @@ function buildSite(SITE, RAW, opts) {
           bl.forEach(b => { const mid = /^<section[^>]*\sid="([^"]+)"/.exec(b.html); if (!mid) return; const lab = /<(?:p|h3) class="(?:q-sub|hot-question)">(.*?)<\/(?:p|h3)>/.exec(b.html) || /<h2 class="(?:sec-h|mind-h)"[^>]*>(.*?)(?:<span class="vh">|<\/h2>)/.exec(b.html); items.push([mid[1], lab ? lab[1].replace(/<[^>]+>/g, '') : '']); });
           tocData.push({ id: c[0], n: pad(cn), t: c[1], items });
           let streak = 0; // pas plus de deux tuiles blanches d'affilée : la troisième est « à plat » (sans carte)
-          bl.forEach(b => { if (b.tile) { if (streak >= 2) { h += b.html.replace('%%F%%', ' flat'); streak = 0; } else { h += b.html.replace('%%F%%', ''); streak++; } } else { h += b.html.replace('%%F%%', ''); streak = 0; } });
+          bl.forEach(b => { if (b.tile && b.force) { h += b.html.replace('%%F%%', ''); streak = 1; } else if (b.tile) { if (streak >= 2) { h += b.html.replace('%%F%%', ' flat'); streak = 0; } else { h += b.html.replace('%%F%%', ''); streak++; } } else { h += b.html.replace('%%F%%', ''); streak = 0; } });
         });
         if (!xxlDone) h += xxlHtml;
         // Sommaire « Aller à… » (menu repliable collé sous l'en-tête + fil de progression de lecture)

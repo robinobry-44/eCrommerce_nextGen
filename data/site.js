@@ -212,6 +212,7 @@ window.SITE = {
     "Secteur culturel": "secteur-culturel",
     "Université Bordeaux Montaigne": "bordeaux-montaigne",
     "Wingify (ex AB Tasty)": "wingify",
+    "ENCG Casablanca": "encg-casablanca",
     "Simulateur de téléphone": "simulateur-telephone"
   },
 

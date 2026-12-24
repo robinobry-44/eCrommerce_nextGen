@@ -87,6 +87,7 @@ window.MISE_EN_PAGE = {
   "fahd-gueddi": {
     fusions: { "Le CRO, au croisement des disciplines": "mindset" },
     blocs: {
+      "Et demain ?": { tuile: true },
       "Son parcours": { mots: ["double approche : comprendre les enjeux marketing tout en apprenant à exploiter la donnée"] },
       "La leçon apprise sur le tas": { extrait: "un chiffre, à lui seul, ne suffit pas pour tirer une conclusion" },
       "Son plus gros défi": { mots: ["croiser différentes sources de données"] },

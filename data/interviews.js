@@ -381,7 +381,7 @@ window.INTERVIEWS = [
     marques: [],
     outils: [],
     mentors: [
-      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation, une communauté de femmes dans l'expérimentation, et fondé The Initial. Elle enseigne aussi chez CXL, où j'ai suivi ma formation en expérimentation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation et enseigne chez CXL, où j'ai suivi ma formation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
     ],
     ressources: [
       { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "images/logos/cxl.webp", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
@@ -513,8 +513,8 @@ window.INTERVIEWS = [
       { nom: "Similarweb", usage: "La veille concurrentielle et l'analyse des tendances de trafic" }
     ],
     mentors: [                           // les deux intervenantes d'un même cours à KEDGE (Robin, 2026-12-24)
-      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "", citation: "", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
-      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "", citation: "", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
+      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
+      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
     ],
     ressources: [],                      // il cite des articles scientifiques, sans titre précis
     sujets: ["IA", "Personnalisation", "Psychologie cognitive", "Checkout", "Priorisation"],

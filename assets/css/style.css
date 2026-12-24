@@ -1149,3 +1149,7 @@ a.po-pill:hover{border-color:var(--pink)}
 .ib-l2 .ib-lr:hover b{color:var(--pinkd)}
 @media(max-width:760px){.ib-cols{grid-template-columns:1fr}}
 .career .c-steps .logo img[src$="encg-casablanca.webp"]{padding:0!important;transform:scale(1.04)}
+
+/* Chapôs : pas de ligne orpheline (Robin, 2026-12-24) */
+.lead,.phead .ph-t p{text-wrap:balance}
+.ip-head .note,.note{text-wrap:balance}

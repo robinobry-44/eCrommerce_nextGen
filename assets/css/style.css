@@ -1153,3 +1153,10 @@ a.po-pill:hover{border-color:var(--pink)}
 /* Chapôs : pas de ligne orpheline (Robin, 2026-12-24) */
 .lead,.phead .ph-t p{text-wrap:balance}
 .ip-head .note,.note{text-wrap:balance}
+
+/* Contenus : visuels ronds (sauf livres) + filtre par type */
+.rwl-i[hidden]{display:none}
+.rwl-filters{margin:0 0 22px}
+.rwl-i>.cover:not(.t-book){aspect-ratio:1;border-radius:50%;padding:0;box-shadow:0 0 0 1px var(--line);background:#fff}
+.rwl-i>.cover:not(.t-book) img{border-radius:50%}
+.rwl-i>.cover img[src$="nngroup.webp"],.rwl-i>.cover img[src$="reforge.webp"],.rwl-i>.cover img[src$="rundown-ai.webp"]{transform:scale(.74)}

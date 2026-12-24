@@ -273,6 +273,7 @@ window.INTERVIEWS = [
     lienLinkedin: "https://www.linkedin.com/in/baptiste-bugnicourt/",
     expertises: ["CRO", "Experimentation", "Data", "UX"],
     citation: "Le CRO sans mise en production rapide, ce n'est pas du CRO.",
+    citationCarte: "Ne pas avoir d'a priori et se mettre à la place du client.", // sa phrase de conseil, pour la carte des talents (pas le mot-clé)
     accroche: "Il ne faut pas avoir d'a priori sur les résultats que peuvent donner des petites variations de parcours.",
     intro: "Baptiste pilote le CRO des parcours de suivi de la demande de crédit et des parcours assurances chez Cofidis. Son profil hybride, technique, commerce puis digital, consolidé par une alternance chez Bonduelle, l'aide à parler le même langage que les équipes tech et business. Sa conviction : un test gagnant doit partir vite en production.",
     careerPath: [
@@ -418,6 +419,7 @@ window.INTERVIEWS = [
     lienLinkedin: "https://fr.linkedin.com/in/laurine-perris-71464b174",
     expertises: ["CRO", "Data"],
     citation: "Le CRO sans méthodologie, ce n'est plus du CRO.",
+    citationCarte: "Ce sont vraiment les process qui permettent de garder le cap.",
     accroche: "Ce sont vraiment les process qui permettent de garder le cap.",
     intro: "Laurine Perris est consultante confirmée Data & Optimisation chez Welyft. Formée à l'IAE de Lille puis à Skema, elle a fait ses armes en alternance chez Decathlon Pro et Sisley avant de rejoindre l'agence pour approfondir le CRO et la data. Sa conviction : la rigueur des process permet de profiter de l'IA sans sacrifier la fiabilité.",
     careerPath: [
@@ -539,6 +541,7 @@ window.INTERVIEWS = [
     lienLinkedin: "https://www.linkedin.com/in/enora-guillemot-4b208517b/",
     expertises: ["CRO", "Data"],
     citation: "Le CRO sans enseignements, ce n'est plus du CRO.",
+    citationCarte: "L'IA exécute, l'humain imagine et valide.",
     accroche: "L'IA exécute, l'humain imagine et valide.",
     intro: "Enora Guillemot est consultante confirmée Data & Optimisation chez Welyft, où elle est entrée en alternance avant de signer en CDI. Passée par un DUT à Quimper, une année aux Pays-Bas, l'IAE de Lille (avec une alternance SEO chez Auchan) puis Skema, elle a découvert que le format agence lui correspondait. Sa conviction : un test perdant n'est jamais du temps perdu.",
     careerPath: [

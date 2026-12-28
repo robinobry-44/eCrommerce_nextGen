@@ -121,8 +121,8 @@ window.INTERVIEWS = [
       { nom: "IBM Cognos", usage: "Analyses data business plus poussées" }
     ],
     mentors: [
-      { nom: "Sébastien Tortu", expertise: "CRO · Experimentation", organisation: "Boost Conversion", citation: "Une référence pour la méthodologie CRO et l'A/B testing en France, avec des contenus très orientés pratique et cas concrets.", lienLinkedin: "https://www.linkedin.com/in/sebastientortu/", photo: "images/inspirations/sebastien-tortu.jpg" },
-      { nom: "Florent Kiecken", expertise: "E-commerce · Growth", organisation: "La Cargaison", citation: "Pour une vision plus large du e-commerce et de la croissance, complémentaire à l'approche pure CRO.", lienLinkedin: "https://www.linkedin.com/in/florent-kiecken/", photo: "images/inspirations/florent-kiecken.jpg" }
+      { nom: "Sébastien Tortu", expertise: "Fondateur", organisation: "Boost Conversion", citation: "Une référence pour la méthodologie CRO et l'A/B testing en France, avec des contenus très orientés pratique et cas concrets.", lienLinkedin: "https://www.linkedin.com/in/sebastientortu/", photo: "images/inspirations/sebastien-tortu.jpg" },
+      { nom: "Florent Kiecken", expertise: "Expert CRO indépendant", organisation: "SDLV", citation: "Pour une vision plus large du e-commerce et de la croissance, complémentaire à l'approche pure CRO.", lienLinkedin: "https://www.linkedin.com/in/florent-kiecken/", photo: "images/inspirations/florent-kiecken.jpg" }
     ],
     sujets: ["IA", "GEO"],
     aRetenir: {
@@ -382,7 +382,7 @@ window.INTERVIEWS = [
     marques: [],
     outils: [],
     mentors: [
-      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation et enseigne chez CXL, où j'ai suivi ma formation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Founder The Initial", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation et enseigne chez CXL, où j'ai suivi ma formation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
     ],
     ressources: [
       { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "images/logos/cxl.webp", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },
@@ -512,11 +512,12 @@ window.INTERVIEWS = [
       { nom: "Hotjar", usage: "Comprendre les interactions grâce aux heatmaps et aux enregistrements de sessions" },
       { nom: "Power BI", usage: "Croiser différentes sources de données et visualiser les performances" },
       { nom: "Excel", usage: "Explorer, manipuler et approfondir rapidement les données" },
-      { nom: "Similarweb", usage: "La veille concurrentielle et l'analyse des tendances de trafic" }
+      { nom: "Similarweb", usage: "La veille concurrentielle et l'analyse des tendances de trafic" },
+      { nom: "PIE", usage: "La matrice pour prioriser les optimisations" }
     ],
     mentors: [                           // les deux intervenantes d'un même cours à KEDGE (Robin, 2026-12-24)
-      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
-      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
+      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "Converteo", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
+      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "Converteo", citation: "Son approche pédagogique m'a aidé à mieux comprendre la logique du CRO, ses enjeux et surtout sa dimension très concrète.", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
     ],
     ressources: [],                      // il cite des articles scientifiques, sans titre précis
     sujets: ["IA", "Personnalisation", "Psychologie cognitive", "Checkout", "Priorisation"],

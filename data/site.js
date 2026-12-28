@@ -175,6 +175,7 @@ window.SITE = {
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
     "RICE": "Matrice de priorisation",
+    "PIE": "Matrice de priorisation",
     "IA": "Intelligence artificielle",
     "Son téléphone": "Mobile",
     "Simulateur de téléphone": "Extension Chrome"
@@ -197,6 +198,10 @@ window.SITE = {
     "Inditex": "inditex",
     "Decathlon Pro": "decathlon-pro",
     "Welyft": "welyft",
+    "Converteo": "converteo",
+    "SDLV": "sdlv",
+    "Boost Conversion": "boost-conversion",
+    "Women in Experimentation": "women-in-experimentation",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
     "Sisley": "sisley",

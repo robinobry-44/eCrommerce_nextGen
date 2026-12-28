@@ -709,7 +709,7 @@ function buildSite(SITE, RAW, opts) {
         h += '<div class="wrap pbody">%%TOC%%<div class="tgrid"><article class="fiche">';
         let side = '';
         // En bref (bloc court : l'intro seule)
-        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${briefIntro(p.intro || autoIntro)}</p></section>`;
+        h += `<section class="brief" aria-labelledby="brief-h"><h2 class="sec-h" id="brief-h">${tr('En bref', 'At a glance')}<span class="vh"> : ${esc(P)}</span></h2><p class="b-intro">${briefIntro(p.intro || autoIntro)}</p></section>` + (p.lienLinkedin ? `<div class="li-inline"><p>${tr(`Une question, une opportunité ? Échangez directement avec ${esc(P)}.`, `A question or an opportunity? Talk directly with ${esc(P)}.`)}</p>${liBtn(p, P, 'en-bref')}</div>` : '');
         // À retenir
         if (p.aRetenir) {
           const pts = list(p.aRetenir.points);

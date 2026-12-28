@@ -1,0 +1,175 @@
+/* ==========================================================================
+   MÉTHODES & FRAMEWORKS (section de la page Ressources + une page par fiche)
+
+   Les notions citées par les talents qui ne sont pas des outils.
+   Chaque fiche génère /ressources/methodes/[slug]/ et une carte dans Ressources.
+
+   type        "framework", "méthode" ou "principe"
+   definition  deux phrases, compréhensibles hors contexte (reprises par Google et les IA)
+   exemple     cas d'école rédigé par NextGen, jamais attribué à un talent
+   motifs      mots exacts des interviews : la première occurrence devient un lien vers la fiche
+   outil       nom utilisé dans les « outils » d'un talent (la notion quitte alors la liste des outils)
+   citePar     talents qui citent la notion. Les extraits sont repris mot pour mot : le build avertit sinon.
+   ========================================================================== */
+
+window.METHODES = {
+  nom: "Méthodes & frameworks",
+  fiches: [
+    {
+      slug: "rice",
+      nom: "RICE",
+      titre: "La méthode de priorisation RICE",
+      titreSeo: "Méthode RICE : définition, calcul et exemple CRO",
+      type: "framework",
+      maj: "2026-12-28",
+      resume: "Classer ses tests selon leur portée, leur impact, la confiance et l'effort.",
+      definition: "RICE est un framework de priorisation qui note chaque idée selon quatre critères : Reach (portée), Impact, Confidence (confiance) et Effort. Le score s'obtient en multipliant les trois premiers, puis en divisant par l'effort : plus il est élevé, plus l'idée promet d'impact pour le temps investi.",
+      formule: "Score RICE = (Reach × Impact × Confidence) ÷ Effort",
+      origine: "RICE a été mis au point par l'équipe produit d'Intercom et présenté par Sean McBride sur le blog de l'entreprise. Pensé pour des projets produit, il s'applique aussi à une backlog de tests.",
+      utilite: [
+        "Une backlog d'A/B tests se remplit vite, et chaque équipe pense que son idée passe en premier. RICE pose les mêmes questions à toutes les idées et rend l'arbitrage discutable, chiffres à l'appui.",
+        "Le score reste une estimation. Une dépendance technique ou une obligation légale peut justifier de faire passer une idée moins bien notée."
+      ],
+      pointsTitre: "Les quatre critères",
+      points: [
+        { titre: "Reach (portée)", texte: "Combien de personnes seront touchées sur une période donnée, par exemple un trimestre." },
+        { titre: "Impact", texte: "L'effet attendu sur chaque personne, noté de 0,25 (minime) à 3 (massif)." },
+        { titre: "Confidence (confiance)", texte: "La solidité des preuves : 100 % (élevée), 80 % (moyenne) ou 50 % (faible)." },
+        { titre: "Effort", texte: "Le temps de travail nécessaire, toutes équipes confondues, en mois-personne." }
+      ],
+      exemple: {
+        titre: "Deux tests en concurrence sur un site e-commerce",
+        texte: [
+          "Test A, afficher les délais de livraison sur la fiche produit : 40 000 visiteurs par trimestre, impact 1, confiance 80 %, effort 0,5 mois. Score : 64 000.",
+          "Test B, refondre le checkout : 12 000 visiteurs par trimestre, impact 2, confiance 50 %, effort 3 mois. Score : 4 000.",
+          "Le test A passe devant. Le test B n'est pas abandonné : une analyse du tunnel peut augmenter la confiance, et un découpage en étapes peut réduire l'effort."
+        ]
+      },
+      motifs: ["matrice de priorisation (RICE)"],
+      outil: "RICE",
+      citePar: [
+        { slug: "enora-guillemot", extraits: ["J'utilise une matrice de priorisation (RICE). Chaque test est évalué sur plusieurs critères : reach, impact, confidence et effort (dev & design). On voit tout de suite quels tests ont le plus de potentiel."] }
+      ],
+      sources: [
+        { titre: "RICE: Simple prioritization for product managers", auteur: "Sean McBride, Intercom", url: "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" }
+      ]
+    },
+    {
+      slug: "lift",
+      nom: "Méthode LIFT",
+      titre: "La méthode LIFT",
+      titreSeo: "Méthode LIFT : définition et 6 facteurs de conversion",
+      type: "méthode",
+      maj: "2026-12-28",
+      resume: "Passer une page au crible de six facteurs qui aident ou freinent la conversion.",
+      definition: "La méthode LIFT (ou modèle LIFT) analyse une page à travers six facteurs de conversion : proposition de valeur, pertinence, clarté, urgence, anxiété et distraction. La proposition de valeur fixe le potentiel de la page ; la pertinence, la clarté et l'urgence l'augmentent, tandis que l'anxiété et la distraction le réduisent.",
+      origine: "Le modèle LIFT a été présenté en 2009 par Chris Goward, fondateur de l'agence d'optimisation WiderFunnel.",
+      utilite: [
+        "LIFT donne une grille de lecture commune pour un audit de page. Au lieu de lister des avis, on rattache chaque problème repéré à un facteur, puis on le transforme en hypothèse de test.",
+        "La grille aide à formuler des hypothèses, pas à les valider : il faut ensuite la data et le test pour trancher."
+      ],
+      pointsTitre: "Les six facteurs",
+      points: [
+        { titre: "Proposition de valeur", texte: "Ce que le visiteur gagne, comparé à ce que cela lui coûte. C'est le cœur du modèle." },
+        { titre: "Pertinence", texte: "La page correspond-elle à ce que le visiteur attendait en cliquant ?" },
+        { titre: "Clarté", texte: "L'offre et l'action attendue se comprennent-elles tout de suite ?" },
+        { titre: "Urgence", texte: "Y a-t-il une raison d'agir maintenant plutôt que plus tard ?" },
+        { titre: "Anxiété (frein)", texte: "Qu'est-ce qui peut faire douter : paiement, retours, manque de confiance ?" },
+        { titre: "Distraction (frein)", texte: "Quels éléments détournent de l'action principale ?" }
+      ],
+      exemple: {
+        titre: "Une page d'atterrissage pour une publicité « -20 % sur les sneakers »",
+        texte: [
+          "Pertinence : la page n'affiche pas la promotion annoncée. Anxiété : les conditions de retour sont introuvables. Distraction : un carrousel met en avant une autre collection.",
+          "Hypothèse à tester : si la promotion est rappelée en haut de page et les retours gratuits affichés près du bouton, davantage de visiteurs ajouteront une paire au panier, car ils retrouvent l'offre et hésitent moins."
+        ]
+      },
+      motifs: ["méthode LIFT"],
+      citePar: [
+        { slug: "fahd-gueddi", extraits: ["Je m'appuie notamment sur des articles scientifiques, des principes d'ergonomie et de psychologie cognitive comme les lois de Gestalt, les principes de Bastien et Scapin, ainsi que la méthode LIFT.", "Ces méthodes me permettent de structurer mes réflexions, de construire des hypothèses solides et de mieux justifier mes recommandations auprès des équipes."] }
+      ],
+      sources: [
+        { titre: "The LIFT Model", auteur: "Conversion", url: "https://www.conversion.com/framework/the-lift-model/" }
+      ]
+    },
+    {
+      slug: "lois-de-gestalt",
+      nom: "Lois de la Gestalt",
+      titre: "Les lois de la Gestalt",
+      titreSeo: "Lois de la Gestalt : définition et exemples en UX",
+      type: "principe",
+      maj: "2026-12-28",
+      resume: "Comprendre comment l'œil regroupe les éléments d'une page.",
+      definition: "Les lois de la Gestalt décrivent la façon dont nous regroupons spontanément des éléments visuels en ensembles cohérents, selon leur proximité, leur ressemblance ou leur alignement. En UX, elles aident à organiser une interface pour que sa structure se comprenne d'un coup d'œil.",
+      origine: "Elles viennent de la psychologie de la forme (« Gestalt » signifie « forme » en allemand), développée au début du XXe siècle par Max Wertheimer, Kurt Koffka et Wolfgang Köhler.",
+      utilite: [
+        "Un visiteur parcourt une page avant de la lire. Si le prix, la livraison et le bouton d'achat semblent appartenir à des blocs différents, il doit faire l'effort de les relier.",
+        "Ces lois aident à expliquer pourquoi une page paraît confuse, et à proposer une correction de mise en page argumentée plutôt qu'une préférence esthétique."
+      ],
+      pointsTitre: "Les principes les plus utiles en interface",
+      points: [
+        { titre: "Proximité", texte: "Des éléments proches sont perçus comme liés." },
+        { titre: "Similarité", texte: "Des éléments de même forme, taille ou couleur semblent avoir la même fonction." },
+        { titre: "Région commune", texte: "Des éléments placés dans un même cadre forment un groupe." },
+        { titre: "Continuité", texte: "L'œil suit naturellement une ligne ou un alignement." },
+        { titre: "Clôture", texte: "Nous complétons mentalement une forme incomplète." },
+        { titre: "Figure et fond", texte: "Nous distinguons un élément principal de son arrière-plan." }
+      ],
+      exemple: {
+        titre: "Un formulaire de livraison de douze champs",
+        texte: [
+          "Présentés d'un seul bloc, les douze champs paraissent longs à remplir. Séparés en trois groupes espacés (coordonnées, adresse, mode de livraison), ils se lisent comme trois petites étapes.",
+          "Le nombre de champs n'a pas changé : seule la proximité a été utilisée. C'est une hypothèse simple à tester sur un checkout."
+        ]
+      },
+      motifs: ["lois de Gestalt"],
+      citePar: [
+        { slug: "fahd-gueddi", extraits: ["Je m'appuie notamment sur des articles scientifiques, des principes d'ergonomie et de psychologie cognitive comme les lois de Gestalt, les principes de Bastien et Scapin, ainsi que la méthode LIFT.", "Ces méthodes me permettent de structurer mes réflexions, de construire des hypothèses solides et de mieux justifier mes recommandations auprès des équipes."] }
+      ],
+      sources: [
+        { titre: "Proximity Principle in Visual Design", auteur: "Nielsen Norman Group", url: "https://www.nngroup.com/articles/gestalt-proximity/" },
+        { titre: "The Gestalt Principles", auteur: "Interaction Design Foundation", url: "https://ixdf.org/literature/topics/gestalt-principles" }
+      ]
+    },
+    {
+      slug: "criteres-bastien-scapin",
+      nom: "Critères de Bastien et Scapin",
+      titre: "Les critères de Bastien et Scapin",
+      titreSeo: "Critères de Bastien et Scapin : définition et exemple",
+      type: "principe",
+      maj: "2026-12-28",
+      resume: "Évaluer l'ergonomie d'une interface avec huit critères.",
+      definition: "Les critères de Bastien et Scapin sont une grille de huit critères ergonomiques qui sert à évaluer la qualité d'une interface. Ils permettent de repérer ce qui gêne l'utilisateur, du manque de guidage à la mauvaise gestion des erreurs, sans attendre un test utilisateur.",
+      origine: "Ils ont été établis par les chercheurs Christian Bastien et Dominique Scapin et publiés en 1993 dans un rapport de l'Inria, l'institut français de recherche en informatique.",
+      utilite: [
+        "En audit UX, la grille évite d'oublier un sujet et donne un vocabulaire précis pour décrire un point de friction. Dire « il manque un feedback immédiat » est plus facile à corriger que « ce n'est pas clair ».",
+        "Elle complète l'analyse de données : la data montre où les visiteurs abandonnent, les critères aident à formuler pourquoi."
+      ],
+      pointsTitre: "Les huit critères",
+      points: [
+        { titre: "Guidage", texte: "Orienter l'utilisateur et lui montrer l'effet de ses actions." },
+        { titre: "Charge de travail", texte: "Limiter ce qu'il doit lire, retenir et saisir." },
+        { titre: "Contrôle explicite", texte: "Le laisser décider et garder la main sur ce qui se passe." },
+        { titre: "Adaptabilité", texte: "S'ajuster au contexte, aux besoins et au niveau d'expérience." },
+        { titre: "Gestion des erreurs", texte: "Les éviter, les expliquer et aider à les corriger." },
+        { titre: "Homogénéité et cohérence", texte: "Garder les mêmes choix de conception dans les mêmes contextes." },
+        { titre: "Signifiance des codes", texte: "Utiliser des mots, icônes et abréviations qui correspondent à ce qu'ils désignent." },
+        { titre: "Compatibilité", texte: "S'accorder avec les habitudes et les tâches de l'utilisateur." }
+      ],
+      exemple: {
+        titre: "Un code promo refusé dans le panier",
+        texte: [
+          "Le site affiche « Erreur » en haut de page et vide le champ. Trois critères sont en cause : gestion des erreurs (la raison n'est pas donnée), guidage (le message est loin du champ) et charge de travail (il faut ressaisir le code).",
+          "Correction à tester : garder le code saisi et afficher juste en dessous « Ce code a expiré » ou « Valable à partir de 50 € d'achat »."
+        ]
+      },
+      motifs: ["principes de Bastien et Scapin"],
+      citePar: [
+        { slug: "fahd-gueddi", extraits: ["Je m'appuie notamment sur des articles scientifiques, des principes d'ergonomie et de psychologie cognitive comme les lois de Gestalt, les principes de Bastien et Scapin, ainsi que la méthode LIFT.", "Ces méthodes me permettent de structurer mes réflexions, de construire des hypothèses solides et de mieux justifier mes recommandations auprès des équipes."] }
+      ],
+      sources: [
+        { titre: "Critères ergonomiques pour l'évaluation d'interfaces utilisateurs (rapport RT-0156, 1993)", auteur: "Christian Bastien et Dominique Scapin, Inria", url: "https://inria.hal.science/inria-00070012v1" }
+      ]
+    }
+  ]
+};

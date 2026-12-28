@@ -1167,7 +1167,13 @@ a.po-pill:hover{border-color:var(--pink)}
 .m-card:hover{border-color:var(--pink);color:inherit}
 .m-card p{font-size:14.5px}
 .m-card small{font-size:13px;color:var(--mut)}
-.m-fiche .sec-b{max-width:52em}
+.m-fiche p{text-wrap:wrap}
+.m-cas{margin-top:0}
+.m-cas h3{color:var(--pinkd)}
+.m-cas p{font-size:16px;color:var(--ink)}
+.m-cas .m-score{font-weight:700}
+.m-suite{display:grid;gap:6px;background:var(--lil);border-radius:14px;padding:16px}
+.m-suite h3{font-size:17px}
 .m-formule{justify-self:start;font-weight:700;background:var(--lil);border-radius:12px;padding:10px 16px}
 .m-points{grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}
 @media(max-width:900px){.m-points{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -6,7 +6,7 @@
 
    type        "framework", "méthode" ou "principe"
    definition  deux phrases, compréhensibles hors contexte (reprises par Google et les IA)
-   exemple     cas d'école rédigé par NextGen, jamais attribué à un talent
+   exemple     cas d'école rédigé par NextGen, jamais attribué à un talent : « cas » = blocs titrés, « suite » = encadré final
    motifs      mots exacts des interviews : la première occurrence devient un lien vers la fiche
    outil       nom utilisé dans les « outils » d'un talent (la notion quitte alors la liste des outils)
    sources     références de vérification, pour nous : elles ne sont pas affichées sur le site
@@ -40,11 +40,11 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Deux tests en concurrence sur un site e-commerce",
-        texte: [
-          "Test A, afficher les délais de livraison sur la fiche produit : 40 000 visiteurs par trimestre, impact 1, confiance 80 %, effort 0,5 mois. Score : 64 000.",
-          "Test B, refondre le checkout : 12 000 visiteurs par trimestre, impact 2, confiance 50 %, effort 3 mois. Score : 4 000.",
-          "Le test A passe devant. Le test B n'est pas abandonné : une analyse du tunnel peut augmenter la confiance, et un découpage en étapes peut réduire l'effort."
-        ]
+        cas: [
+          { titre: "Test A : afficher les délais de livraison sur la fiche produit", texte: "40 000 visiteurs par trimestre, impact 1, confiance 80 %, effort 0,5 mois.", score: "Score : 64 000" },
+          { titre: "Test B : refondre le checkout", texte: "12 000 visiteurs par trimestre, impact 2, confiance 50 %, effort 3 mois.", score: "Score : 4 000" }
+        ],
+        suite: { titre: "Résultat", texte: "Le test A passe devant. Le test B n'est pas abandonné : une analyse du tunnel peut augmenter la confiance, et un découpage en étapes peut réduire l'effort." }
       },
       motifs: ["matrice de priorisation (RICE)"],
       outil: "RICE",
@@ -78,11 +78,11 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Deux idées pour la version mobile d'un site",
-        texte: [
-          "Idée A, garder le bouton d'ajout au panier visible au défilement : impact 5, confiance 6, facilité 9. Score : 270.",
-          "Idée B, repenser tout le menu : impact 8, confiance 5, facilité 3. Score : 120.",
-          "L'idée A passe en premier. L'idée B a plus d'impact potentiel : on peut la garder pour plus tard et renforcer la confiance avec des tests utilisateurs."
-        ]
+        cas: [
+          { titre: "Idée A : garder le bouton d'ajout au panier visible au défilement", texte: "Impact 5, confiance 6, facilité 9.", score: "Score : 270" },
+          { titre: "Idée B : repenser tout le menu", texte: "Impact 8, confiance 5, facilité 3.", score: "Score : 120" }
+        ],
+        suite: { titre: "Résultat", texte: "L'idée A passe en premier. L'idée B a plus d'impact potentiel : on peut la garder pour plus tard et renforcer la confiance avec des tests utilisateurs." }
       },
       motifs: ["méthode type ICE"],
       citePar: [
@@ -115,11 +115,11 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Fiche produit ou page FAQ ?",
-        texte: [
-          "Fiche produit : potentiel 7, importance 9, facilité 5. Score : 7.",
-          "Page FAQ : potentiel 8, importance 2, facilité 8. Score : 6.",
-          "La FAQ est plus facile à améliorer, mais peu de visiteurs la consultent avant d'acheter. La fiche produit passe en premier."
-        ]
+        cas: [
+          { titre: "Fiche produit", texte: "Potentiel 7, importance 9, facilité 5.", score: "Score : 7" },
+          { titre: "Page FAQ", texte: "Potentiel 8, importance 2, facilité 8.", score: "Score : 6" }
+        ],
+        suite: { titre: "Résultat", texte: "La FAQ est plus facile à améliorer, mais peu de visiteurs la consultent avant d'acheter. La fiche produit passe en premier." }
       },
       motifs: ["matrice PIE"],
       outil: "PIE",
@@ -155,10 +155,12 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Une page d'atterrissage pour une publicité « -20 % sur les sneakers »",
-        texte: [
-          "Pertinence : la page n'affiche pas la promotion annoncée. Anxiété : les conditions de retour sont introuvables. Distraction : un carrousel met en avant une autre collection.",
-          "Hypothèse à tester : si la promotion est rappelée en haut de page et les retours gratuits affichés près du bouton, davantage de visiteurs ajouteront une paire au panier, car ils retrouvent l'offre et hésitent moins."
-        ]
+        cas: [
+          { titre: "Pertinence", texte: "La page n'affiche pas la promotion annoncée." },
+          { titre: "Anxiété", texte: "Les conditions de retour sont introuvables." },
+          { titre: "Distraction", texte: "Un carrousel met en avant une autre collection." }
+        ],
+        suite: { titre: "Hypothèse à tester", texte: "Si la promotion est rappelée en haut de page et les retours gratuits affichés près du bouton, davantage de visiteurs ajouteront une paire au panier, car ils retrouvent l'offre et hésitent moins." }
       },
       motifs: ["méthode LIFT"],
       citePar: [
@@ -193,10 +195,11 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Un formulaire de livraison de douze champs",
-        texte: [
-          "Présentés d'un seul bloc, les douze champs paraissent longs à remplir. Séparés en trois groupes espacés (coordonnées, adresse, mode de livraison), ils se lisent comme trois petites étapes.",
-          "Le nombre de champs n'a pas changé : seule la proximité a été utilisée. C'est une hypothèse simple à tester sur un checkout."
-        ]
+        cas: [
+          { titre: "Avant : un seul bloc", texte: "Les douze champs se suivent sans séparation et paraissent longs à remplir." },
+          { titre: "Après : trois groupes espacés", texte: "Coordonnées, adresse, mode de livraison : ils se lisent comme trois petites étapes." }
+        ],
+        suite: { titre: "Ce qui a changé", texte: "Le nombre de champs est le même : seule la proximité a été utilisée. C'est une hypothèse simple à tester sur un checkout." }
       },
       motifs: ["lois de Gestalt"],
       citePar: [
@@ -234,10 +237,13 @@ window.METHODES = {
       ],
       exemple: {
         titre: "Un code promo refusé dans le panier",
-        texte: [
-          "Le site affiche « Erreur » en haut de page et vide le champ. Trois critères sont en cause : gestion des erreurs (la raison n'est pas donnée), guidage (le message est loin du champ) et charge de travail (il faut ressaisir le code).",
-          "Correction à tester : garder le code saisi et afficher juste en dessous « Ce code a expiré » ou « Valable à partir de 50 € d'achat »."
-        ]
+        intro: "Le site affiche « Erreur » en haut de page et vide le champ. Trois critères sont en cause.",
+        cas: [
+          { titre: "Gestion des erreurs", texte: "La raison du refus n'est pas donnée." },
+          { titre: "Guidage", texte: "Le message est loin du champ concerné." },
+          { titre: "Charge de travail", texte: "Il faut ressaisir le code." }
+        ],
+        suite: { titre: "Correction à tester", texte: "Garder le code saisi et afficher juste en dessous « Ce code a expiré » ou « Valable à partir de 50 € d'achat »." }
       },
       motifs: ["principes de Bastien et Scapin"],
       citePar: [

@@ -1161,10 +1161,10 @@ a.po-pill:hover{border-color:var(--pink)}
 .rwl-i>.cover:not(.t-book) img{border-radius:50%}
 .rwl-i>.cover img[src$="nngroup.webp"],.rwl-i>.cover img[src$="reforge.webp"],.rwl-i>.cover img[src$="rundown-ai.webp"]{transform:scale(.74)}
 
-/* Cartes talents : picto de l'entreprise sous le poste */
-.tc-co{display:flex;margin-top:4px}.tc-co .logo{width:38px;height:38px}
-.tc-co .ph-lg{height:38px;width:auto;max-width:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px 6px}
-
-/* CTA LinkedIn juste après « En bref » */
-.li-inline{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:14px 0 0;padding:12px 16px;border:1px dashed var(--pink);border-radius:var(--r);background:color-mix(in srgb,var(--card) 70%,var(--bg))}
-.li-inline p{margin:0;color:var(--mut);font-size:15px}
+/* Cartes talents : médaillon rond du logo de l'entreprise, à cheval sur le bas droit de la photo */
+.tc .tph{overflow:visible}
+.tc-med{position:absolute;right:16px;bottom:-26px;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 18px -8px #1E1528aa;display:grid;place-items:center;overflow:hidden}
+.tc-med img{width:36px;height:36px;object-fit:contain;display:block}
+.tc-med .logo{width:36px;height:36px;border:0;background:none;border-radius:0}
+.tc-med .logo img{width:100%;height:100%;object-fit:contain}
+.tc:has(.tc-med) .tcb{padding-top:18px}

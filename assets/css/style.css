@@ -443,6 +443,7 @@ li.job{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 
 /* page d'une offre */
 .offer-h1{font-size:clamp(28px,3.8vw,44px);max-width:20em}
+@media(min-width:760px){.offer-h1+.lead{max-width:calc(100% - 200px)}}
 .offer-closed{border:1px dashed var(--pink);border-radius:14px;padding:14px 18px;background:var(--card)}
 .offer-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(20px,4vw,40px);align-items:start}
 .offer-main{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px);box-shadow:var(--sh)}

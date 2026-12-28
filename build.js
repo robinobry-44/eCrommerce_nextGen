@@ -870,7 +870,8 @@ function buildSite(SITE, RAW, opts) {
 
   // Espaces insécables : ponctuation double, guillemets, pourcentages et milliers
   const typo = t => esc(t).replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
-  const methodeCard = (m, L) => `<a class="m-card" href="${L(m.path)}"><span class="job-badge">${esc(m.typeNom)}</span><h3>${esc(m.nom)}</h3><p>${typo(m.resume)}</p>${m.by.length ? `<small>Cité par ${esc(m.by.map(b => b.p.nom).join(', '))}</small>` : ''}</a>`;
+  // Carte entièrement cliquable (lien du titre étendu en CSS) ; les pastilles visage mènent aux portraits
+  const methodeCard = (m, L) => `<div class="m-card">${m.by.length ? faces(m.by, L, 'Cité par') : ''}<span class="job-badge">${esc(m.typeNom)}</span><h3><a href="${L(m.path)}">${esc(m.nom)}</a></h3><p>${typo(m.resume)}</p></div>`;
   /* ---------- INSPIRATIONS (People to Follow · Toolbox · Read Watch Listen) + pages outil ---------- */
   page({
     path: 'inspirations/', nav: 'inspirations', priority: '0.8', crumbs: [[tr('Ressources', 'Resources'), 'inspirations/']],

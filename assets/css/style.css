@@ -1164,9 +1164,12 @@ a.po-pill:hover{border-color:var(--pink)}
 /* ---------- Méthodes & frameworks (Ressources + fiches) ---------- */
 .m-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .m-card{display:grid;gap:8px;align-content:start;height:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;transition:border-color .2s}
-.m-card:hover{border-color:var(--pink);color:inherit}
+.m-card{position:relative}
+.m-card:hover{border-color:var(--pink)}
+.m-card h3 a{text-decoration:none}
+.m-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.m-card .tfaces{z-index:1}
 .m-card p{font-size:14.5px}
-.m-card small{font-size:13px;color:var(--mut)}
 .m-fiche p{text-wrap:wrap}
 .m-cas{margin-top:0}
 .m-cas h3{color:var(--pinkd)}

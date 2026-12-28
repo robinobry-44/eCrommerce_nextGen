@@ -195,6 +195,7 @@ window.SITE = {
     "Cewe": "cewe",
     "Decathlon Pro": "decathlon-pro",
     "Welyft": "welyft",
+    "Converteo": "converteo",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
     "Sisley": "sisley",

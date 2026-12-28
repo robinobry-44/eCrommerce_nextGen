@@ -514,8 +514,8 @@ window.INTERVIEWS = [
       { nom: "PIE", usage: "La matrice pour prioriser les optimisations" }
     ],
     mentors: [                           // les deux intervenantes d'un même cours à KEDGE (Robin, 2026-12-24)
-      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
-      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
+      { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "Converteo", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },
+      { nom: "Sophie Blanc", relation: "mentor", expertise: "Consultante Senior Analytics x Conversion", organisation: "Converteo", citation: "Son approche pédagogique m'a aidé à mieux comprendre la logique du CRO, ses enjeux et surtout sa dimension très concrète.", lienLinkedin: "https://www.linkedin.com/in/sophie-blanc-6253431ba/", photo: "images/inspirations/sophie-blanc.jpg" }
     ],
     ressources: [],                      // il cite des articles scientifiques, sans titre précis
     sujets: ["IA", "Personnalisation", "Psychologie cognitive", "Checkout", "Priorisation"],

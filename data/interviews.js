@@ -414,7 +414,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 7,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "images/interviews/laurine-perris.jpg", 
+    photo: "images/interviews/laurine-perris-2.jpg", 
     photos: [],
     lienLinkedin: "https://fr.linkedin.com/in/laurine-perris-71464b174",
     expertises: ["CRO", "Data"],

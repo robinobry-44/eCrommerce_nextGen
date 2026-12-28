@@ -171,6 +171,7 @@ function buildSite(SITE, RAW, opts) {
       lienLinkedin: it.lienLinkedin || '',
       expertises: list(it.expertises).filter(has).map(canon),
       citation: String(it.citation || '').trim().replace(/^[«"“]\s*|\s*[»"”]$/g, ''),
+      citationCarte: String(it.citationCarte || '').trim().replace(/^[«"“]\s*|\s*[»"”]$/g, ''),
       accroche: it.accroche || '', intro: it.intro || '',
       careerPath: list(it.careerPath).map(c => typeof c === 'string' ? { etape: c } : c).filter(c => c && has(c.etape)),
       reponses: list(it.reponses).filter(r => r && typeof r === 'object'),
@@ -450,7 +451,7 @@ function buildSite(SITE, RAW, opts) {
     h = h || 'h3';
     return `<a class="tc" href="${L(p.path)}"${filterable ? ` data-item data-num="${p.numeroFixe}" data-prenom="${esc(norm(p.prenom || p.nom))}" data-fam="${esc(norm(String(p.nom).slice(String(p.prenom || '').length).trim() || p.nom))}" data-exp="${esc(p.expertises.map(norm).join('|'))}" data-search="${esc(searchText(p))}"` : ''}>` +
       `<span class="tph">${portrait(p, L, { sizes: '(max-width: 600px) 50vw, 300px' })}</span><span class="tcb"><span class="tnum">NextGen #${p.num}${XPT(p, 1) ? ' · ' + esc(XPT(p, 1)) : ''}</span>` +
-      `<${h} class="tn">${esc(p.nom)}</${h}><small>${esc(PC(p))}</small>` + (p.citation ? `<em>${OQ}${esc(p.citation)}${CQ}</em>` : '') + sample(p) + '</span></a>';
+      `<${h} class="tn">${esc(p.nom)}</${h}><small>${esc(PC(p))}</small>` + (p.citation ? `<em>${OQ}${esc(p.citationCarte || p.citation)}${CQ}</em>` : '') + sample(p) + '</span></a>';
   }
   // Entreprise facultative (talent qui ne souhaite pas la nommer) : on n'affiche alors que le poste
   const PC = (p, sep) => p.poste + (p.entreprise ? (sep || ' · ') + p.entreprise : '');

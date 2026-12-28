@@ -121,8 +121,8 @@ window.INTERVIEWS = [
       { nom: "IBM Cognos", usage: "Analyses data business plus poussées" }
     ],
     mentors: [
-      { nom: "Sébastien Tortu", expertise: "CRO · Experimentation", organisation: "Boost Conversion", citation: "Une référence pour la méthodologie CRO et l'A/B testing en France, avec des contenus très orientés pratique et cas concrets.", lienLinkedin: "https://www.linkedin.com/in/sebastientortu/", photo: "images/inspirations/sebastien-tortu.jpg" },
-      { nom: "Florent Kiecken", expertise: "E-commerce · Growth", organisation: "La Cargaison", citation: "Pour une vision plus large du e-commerce et de la croissance, complémentaire à l'approche pure CRO.", lienLinkedin: "https://www.linkedin.com/in/florent-kiecken/", photo: "images/inspirations/florent-kiecken.jpg" }
+      { nom: "Sébastien Tortu", expertise: "Fondateur", organisation: "Boost Conversion", citation: "Une référence pour la méthodologie CRO et l'A/B testing en France, avec des contenus très orientés pratique et cas concrets.", lienLinkedin: "https://www.linkedin.com/in/sebastientortu/", photo: "images/inspirations/sebastien-tortu.jpg" },
+      { nom: "Florent Kiecken", expertise: "Expert CRO indépendant", organisation: "SDLV", citation: "Pour une vision plus large du e-commerce et de la croissance, complémentaire à l'approche pure CRO.", lienLinkedin: "https://www.linkedin.com/in/florent-kiecken/", photo: "images/inspirations/florent-kiecken.jpg" }
     ],
     sujets: ["IA", "GEO"],
     aRetenir: {
@@ -381,7 +381,7 @@ window.INTERVIEWS = [
     marques: [],
     outils: [],
     mentors: [
-      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Experimentation", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation et enseigne chez CXL, où j'ai suivi ma formation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
+      { nom: "Lucia van den Brink", relation: "inspired_by", expertise: "Founder The Initial", organisation: "Women in Experimentation", citation: "Elle a cofondé Women in Experimentation et enseigne chez CXL, où j'ai suivi ma formation. Elle m'inspire parce qu'elle construit du collectif dans un métier encore très masculin.", lienLinkedin: "", photo: "images/inspirations/lucia-van-den-brink.jpg" }
     ],
     ressources: [
       { titre: "CXL", type: "website", auteur: "", lien: "https://cxl.com/", image: "images/logos/cxl.webp", raison: "Où Chaza a suivi sa formation en expérimentation.", relation: "recommends" },

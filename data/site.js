@@ -196,7 +196,7 @@ window.SITE = {
     "Decathlon Pro": "decathlon-pro",
     "Welyft": "welyft",
     "Converteo": "converteo",
-    "La Cargaison": "la-cargaison",
+    "SDLV": "sdlv",
     "Boost Conversion": "boost-conversion",
     "Women in Experimentation": "women-in-experimentation",
     "IAE de Lille": "iae-lille",

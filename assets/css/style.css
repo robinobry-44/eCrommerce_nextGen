@@ -1169,9 +1169,12 @@ a.po-pill:hover{border-color:var(--pink)}
 .tc-med .logo img{width:100%;height:100%;object-fit:contain}
 .tc:has(.tc-med) .tcb{padding-top:18px}
 
-/* CTA LinkedIn juste après « En bref » : une seule petite ligne */
-.li-inline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 34px;padding:7px 8px 7px 16px;border:1px dashed var(--pink);border-radius:12px;background:transparent}
-.li-inline p{margin:0;color:var(--mut);font-size:14px;line-height:1.3}
-.li-inline .btn-li{flex:none;min-height:34px;padding:6px 12px;font-size:14px;border-radius:9px;gap:7px}
+/* CTA LinkedIn juste après « En bref » : une seule ligne avec la photo du talent */
+.li-inline{display:flex;align-items:center;gap:12px;margin:14px 0 34px;padding:9px 10px 9px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 14px 26px -20px #E3437E}
+.li-inline .li-av{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #FFD3E3;flex:none;background:var(--hl)}
+.li-inline .li-av.ini{display:grid;place-items:center;font-weight:800;color:var(--pinkd)}
+.li-inline p{margin:0;flex:1;min-width:0;color:var(--mut);font-size:14px;line-height:1.35}
+.li-inline p b{color:var(--ink);font-size:14.5px}
+.li-inline .btn-li{flex:none;min-height:36px;padding:7px 13px;font-size:14px;border-radius:10px;gap:7px}
 .li-inline .btn-li svg{width:16px;height:16px}
-@media(max-width:520px){.li-inline{flex-wrap:wrap;padding:10px 12px}}
+@media(max-width:560px){.li-inline{flex-wrap:wrap}.li-inline .btn-li{width:100%;justify-content:center}}

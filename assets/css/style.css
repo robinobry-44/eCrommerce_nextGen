@@ -1202,3 +1202,8 @@ a.po-pill:hover{border-color:var(--pink)}
 .rwl-i>.cover.t-book{justify-self:center;width:auto;height:110px;aspect-ratio:400/520}
 .rwl-i h3{font-size:17px;margin-top:4px;text-wrap:wrap}
 @media(max-width:700px){.rwl-grid{grid-auto-rows:auto}.rwl-i{min-height:132px}.rwl-i>.cover.t-book{height:84px}}
+
+/* Ressources : introductions et textes des cartes sur toute la largeur, sans retour à la ligne anticipé (Robin, 2026-12-28) */
+.ip-head{justify-items:stretch}
+.ip-head .note{max-width:none;text-wrap:wrap}
+.ip-i p,.itb p{text-wrap:wrap}

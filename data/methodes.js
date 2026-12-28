@@ -9,6 +9,7 @@
    exemple     cas d'école rédigé par NextGen, jamais attribué à un talent
    motifs      mots exacts des interviews : la première occurrence devient un lien vers la fiche
    outil       nom utilisé dans les « outils » d'un talent (la notion quitte alors la liste des outils)
+   sources     références de vérification, pour nous : elles ne sont pas affichées sur le site
    citePar     talents qui citent la notion. Les extraits sont repris mot pour mot : le build avertit sinon.
    ========================================================================== */
 
@@ -52,6 +53,81 @@ window.METHODES = {
       ],
       sources: [
         { titre: "RICE: Simple prioritization for product managers", auteur: "Sean McBride, Intercom", url: "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" }
+      ]
+    },
+    {
+      slug: "ice",
+      nom: "ICE",
+      titre: "La méthode de priorisation ICE",
+      titreSeo: "Méthode ICE : définition, calcul et exemple CRO",
+      type: "framework",
+      maj: "2026-12-28",
+      resume: "Trier vite ses idées de tests selon l'impact, la confiance et la facilité.",
+      definition: "ICE est un framework de priorisation qui note chaque idée de 1 à 10 selon trois critères : Impact, Confidence (confiance) et Ease (facilité). Les trois notes sont multipliées : plus le score est élevé, plus l'idée mérite d'être testée tôt.",
+      formule: "Score ICE = Impact × Confidence × Ease",
+      origine: "La méthode a été popularisée par Sean Ellis, à qui l'on doit aussi le terme « growth hacking ».",
+      utilite: [
+        "ICE sert à trier rapidement une longue liste d'idées, sans calculer le trafic concerné par chacune. C'est sa différence avec RICE, qui ajoute la portée (Reach) et divise par l'effort.",
+        "Les notes restent subjectives : deux personnes peuvent évaluer la même idée très différemment. Mieux vaut définir ensemble ce que vaut un 3 ou un 8, et appuyer la confiance sur des données."
+      ],
+      pointsTitre: "Les trois critères",
+      points: [
+        { titre: "Impact", texte: "L'effet attendu sur l'indicateur visé, si l'idée fonctionne." },
+        { titre: "Confidence (confiance)", texte: "À quel point on est sûr d'obtenir cet effet, preuves à l'appui." },
+        { titre: "Ease (facilité)", texte: "La simplicité de mise en place : plus c'est simple, plus la note est haute." }
+      ],
+      exemple: {
+        titre: "Deux idées pour la version mobile d'un site",
+        texte: [
+          "Idée A, garder le bouton d'ajout au panier visible au défilement : impact 5, confiance 6, facilité 9. Score : 270.",
+          "Idée B, repenser tout le menu : impact 8, confiance 5, facilité 3. Score : 120.",
+          "L'idée A passe en premier. L'idée B a plus d'impact potentiel : on peut la garder pour plus tard et renforcer la confiance avec des tests utilisateurs."
+        ]
+      },
+      motifs: ["méthode type ICE"],
+      citePar: [
+        { slug: "salome-klein", extraits: ["Pour éviter les choix à l'affect, je m'appuie sur une méthode type ICE et un protocole simple : croiser systématiquement data quantitative et qualitative avant de valider une hypothèse."] }
+      ],
+      sources: [
+        { titre: "ICE Scoring Model", auteur: "ProductPlan", url: "https://www.productplan.com/glossary/ice-scoring-model" }
+      ]
+    },
+    {
+      slug: "pie",
+      nom: "PIE",
+      titre: "La matrice de priorisation PIE",
+      titreSeo: "Matrice PIE : définition, calcul et exemple CRO",
+      type: "framework",
+      maj: "2026-12-28",
+      resume: "Choisir où tester en premier selon le potentiel, l'importance et la facilité.",
+      definition: "La matrice PIE est un framework de priorisation qui note chaque page ou idée de test de 1 à 10 selon trois critères : Potential (potentiel), Importance et Ease (facilité). Le score est la moyenne des trois notes : il indique par où commencer ses optimisations.",
+      formule: "Score PIE = (Potential + Importance + Ease) ÷ 3",
+      origine: "Elle a été créée par Chris Goward chez WiderFunnel, comme la méthode LIFT.",
+      utilite: [
+        "PIE est utile au début d'un programme de tests, quand il faut choisir sur quelles pages concentrer ses efforts. L'importance tient compte du trafic et de sa valeur, ce qui évite d'optimiser une page que presque personne ne voit.",
+        "Le potentiel est le critère le plus délicat à noter. Il gagne à s'appuyer sur la data, les retours clients et un audit de la page plutôt que sur une impression."
+      ],
+      pointsTitre: "Les trois critères",
+      points: [
+        { titre: "Potential (potentiel)", texte: "La marge d'amélioration de la page ou de l'élément." },
+        { titre: "Importance", texte: "Le volume de trafic concerné et sa valeur pour l'entreprise." },
+        { titre: "Ease (facilité)", texte: "La simplicité du test, côté technique comme côté organisation." }
+      ],
+      exemple: {
+        titre: "Fiche produit ou page FAQ ?",
+        texte: [
+          "Fiche produit : potentiel 7, importance 9, facilité 5. Score : 7.",
+          "Page FAQ : potentiel 8, importance 2, facilité 8. Score : 6.",
+          "La FAQ est plus facile à améliorer, mais peu de visiteurs la consultent avant d'acheter. La fiche produit passe en premier."
+        ]
+      },
+      motifs: ["matrice PIE"],
+      outil: "PIE",
+      citePar: [
+        { slug: "fahd-gueddi", extraits: ["Côté méthodologie, je garderais la matrice PIE pour prioriser les optimisations."] }
+      ],
+      sources: [
+        { titre: "PIE framework", auteur: "Growth Method", url: "https://growthmethod.com/pie-framework/" }
       ]
     },
     {

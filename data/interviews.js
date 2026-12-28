@@ -510,7 +510,8 @@ window.INTERVIEWS = [
       { nom: "Hotjar", usage: "Comprendre les interactions grâce aux heatmaps et aux enregistrements de sessions" },
       { nom: "Power BI", usage: "Croiser différentes sources de données et visualiser les performances" },
       { nom: "Excel", usage: "Explorer, manipuler et approfondir rapidement les données" },
-      { nom: "Similarweb", usage: "La veille concurrentielle et l'analyse des tendances de trafic" }
+      { nom: "Similarweb", usage: "La veille concurrentielle et l'analyse des tendances de trafic" },
+      { nom: "PIE", usage: "La matrice pour prioriser les optimisations" }
     ],
     mentors: [                           // les deux intervenantes d'un même cours à KEDGE (Robin, 2026-12-24)
       { nom: "Camille Lanternier", relation: "mentor", expertise: "Manager Analytics & Conversion", organisation: "", citation: "Intervenante lors d'un cours à KEDGE, elle m'a permis d'avoir une vision beaucoup plus claire et concrète du CRO.", lienLinkedin: "https://fr.linkedin.com/in/camille-lanternier", photo: "images/inspirations/camille-lanternier.jpg" },

@@ -175,6 +175,7 @@ window.SITE = {
     "Excel": "Tableur",
     "Similarweb": "Veille concurrentielle",
     "RICE": "Matrice de priorisation",
+    "PIE": "Matrice de priorisation",
     "IA": "Intelligence artificielle",
     "Son téléphone": "Mobile",
     "Simulateur de téléphone": "Extension Chrome"

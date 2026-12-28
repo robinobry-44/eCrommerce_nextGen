@@ -241,7 +241,7 @@ function buildSite(SITE, RAW, opts) {
       return { p, extraits: list(c.extraits) };
     }).filter(Boolean);
     ALL.forEach(p => { if (list(m.motifs).some(x => talentText(p).indexOf(x) >= 0) && !by.some(b => b.p === p)) warn(who + ' : citée par ' + p.nom + ', à ajouter dans citePar.'); });
-    return Object.assign({}, m, { path: 'ressources/methodes/' + m.slug + '/', typeNom: METH_TYPES[norm(m.type)] || '', motifs: list(m.motifs), utilite: list(m.utilite), points: list(m.points), sources: list(m.sources), by });
+    return Object.assign({}, m, { path: 'ressources/methodes/' + m.slug + '/', typeNom: METH_TYPES[norm(m.type)] || '', motifs: list(m.motifs), utilite: list(m.utilite), points: list(m.points), by });
   });
   const methodeOf = n => METHODES.find(m => has(m.outil) && norm(m.outil) === norm(canon(n)));
   // Première mention d'une notion dans un portrait → lien vers sa fiche (html : texte déjà échappé, « done » : notions déjà liées sur la page)
@@ -938,7 +938,7 @@ function buildSite(SITE, RAW, opts) {
       path: m.path, nav: 'inspirations', priority: '0.7', ogType: 'article', lastmod: m.maj, crumbs: [['Ressources', 'inspirations/'], [m.nom, m.path]],
       title: T60(m.titreSeo || m.titre || m.nom), desc: clamp(m.definition),
       ld: [{ '@type': 'WebPage', '@id': id, url: id, name: m.titre || m.nom, description: clamp(m.definition), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, dateModified: m.maj, author: ROBIN, publisher: { '@id': ORG['@id'] }, mainEntity: { '@id': id + '#notion' },
-          mentions: m.by.map(b => ({ '@type': 'Person', '@id': abs(b.p.path) + '#personne', name: b.p.nom, url: U(b.p.path) })), citation: m.sources.map(x => ({ '@type': 'CreativeWork', name: x.titre, url: x.url })) },
+          mentions: m.by.map(b => ({ '@type': 'Person', '@id': abs(b.p.path) + '#personne', name: b.p.nom, url: U(b.p.path) })) },
         { '@type': 'DefinedTerm', '@id': id + '#notion', name: m.nom, description: m.definition, url: id, inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': U('inspirations/') + '#methodes', name: METH_NOM, url: U('inspirations/') + '#methodes' } }, ORG],
       main: L => {
         const paras = a => a.map(t => `<p>${typo(t)}</p>`).join('');
@@ -952,7 +952,6 @@ function buildSite(SITE, RAW, opts) {
           (m.exemple ? bloc('Exemple', typo(m.exemple.titre), paras(list(m.exemple.texte)) + '<p class="note">Cas fictif rédigé par NextGen pour illustrer la méthode.</p>') : '') +
           '</article>' +
           (m.by.length ? `<section><h2 class="eyebrow rule">Les talents qui en parlent</h2><div class="uses">${m.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(PC(b.p))}</p>${b.extraits.length ? `<blockquote>${b.extraits.map(e => `<p>${OQ}${typo(e)}${CQ}</p>`).join('')}</blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}">Lire le portrait ${esc(de(b.p.prenom))} →</a></div></div>`).join('')}</div></section>` : '') +
-          (m.sources.length ? `<section><h2 class="eyebrow rule">Pour aller plus loin</h2><ul class="m-src">${m.sources.map(x => `<li><a href="${esc(utm(x.url))}" target="_blank" rel="noopener">${esc(x.titre)} ↗</a><span class="note">${esc(x.auteur)}</span></li>`).join('')}</ul></section>` : '') +
           (autres.length ? `<section><h2 class="eyebrow rule">Les autres méthodes</h2><ul class="m-list">${autres.map(x => `<li>${methodeCard(x, L)}</li>`).join('')}</ul><p class="m-all"><a class="link-arrow" href="${L('inspirations/')}#methodes">Toutes les ressources →</a></p></section>` : '');
       }
     });

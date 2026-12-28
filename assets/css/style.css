@@ -1162,7 +1162,7 @@ a.po-pill:hover{border-color:var(--pink)}
 .rwl-i>.cover img[src$="nngroup.webp"],.rwl-i>.cover img[src$="reforge.webp"],.rwl-i>.cover img[src$="rundown-ai.webp"]{transform:scale(.74)}
 
 /* ---------- Méthodes & frameworks (Ressources + fiches) ---------- */
-.m-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.m-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .m-card{display:grid;gap:8px;align-content:start;height:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;transition:border-color .2s}
 .m-card:hover{border-color:var(--pink);color:inherit}
 .m-card p{font-size:14.5px}
@@ -1172,7 +1172,5 @@ a.po-pill:hover{border-color:var(--pink)}
 .m-points{grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}
 @media(max-width:900px){.m-points{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.m-points{grid-template-columns:minmax(0,1fr)}}
-.m-src{display:grid;gap:10px}
-.m-src li{display:grid;gap:2px}
 .m-all{margin-top:16px}
 .m-link{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}

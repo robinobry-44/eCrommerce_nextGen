@@ -198,6 +198,7 @@ window.SITE = {
     "Converteo": "converteo",
     "La Cargaison": "la-cargaison",
     "Boost Conversion": "boost-conversion",
+    "Women in Experimentation": "women-in-experimentation",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
     "Sisley": "sisley",

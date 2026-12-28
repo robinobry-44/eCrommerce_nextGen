@@ -1161,7 +1161,6 @@ a.po-pill:hover{border-color:var(--pink)}
 .rwl-i>.cover:not(.t-book) img{border-radius:50%}
 .rwl-i>.cover img[src$="nngroup.webp"],.rwl-i>.cover img[src$="reforge.webp"],.rwl-i>.cover img[src$="rundown-ai.webp"]{transform:scale(.74)}
 
-/* Header fiche talent : picto de l'entreprise plutôt que son nom */
-.ph-role .ph-co{display:inline-flex;vertical-align:middle;margin-left:2px}
-.ph-role .ph-co .logo{box-shadow:0 6px 14px -8px #1E152880}
-.ph-role .ph-co .ph-lg{height:40px;width:auto;max-width:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px 6px;box-shadow:0 6px 14px -8px #1E152880}
+/* Cartes talents : picto de l'entreprise sous le poste */
+.tc-co{display:flex;margin-top:4px}.tc-co .logo{width:38px;height:38px}
+.tc-co .ph-lg{height:38px;width:auto;max-width:130px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px 6px}

@@ -414,7 +414,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 7,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "images/interviews/laurine-perris.jpg", // source 200×200 : une photo plus grande serait plus nette
+    photo: "images/interviews/laurine-perris.jpg", 
     photos: [],
     lienLinkedin: "https://fr.linkedin.com/in/laurine-perris-71464b174",
     expertises: ["CRO", "Data"],
@@ -462,7 +462,7 @@ window.INTERVIEWS = [
     promo: "2026",
     numero: 8,                           // À CONFIRMER par Robin
     featured: true,
-    photo: "images/interviews/fahd-gueddi.jpg", // source 200×200 : une photo plus grande serait plus nette
+    photo: "images/interviews/fahd-gueddi.jpg", 
     photos: [],
     lienLinkedin: "https://www.linkedin.com/in/fahd-gueddi-892023216/",
     expertises: ["CRO", "Data", "E-commerce"],

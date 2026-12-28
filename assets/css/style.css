@@ -1160,3 +1160,50 @@ a.po-pill:hover{border-color:var(--pink)}
 .rwl-i>.cover:not(.t-book){aspect-ratio:1;border-radius:50%;padding:0;box-shadow:0 0 0 1px var(--line);background:#fff}
 .rwl-i>.cover:not(.t-book) img{border-radius:50%}
 .rwl-i>.cover img[src$="nngroup.webp"],.rwl-i>.cover img[src$="reforge.webp"],.rwl-i>.cover img[src$="rundown-ai.webp"]{transform:scale(.74)}
+
+/* ---------- Méthodes & frameworks (Ressources + fiches) ---------- */
+.m-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.m-card{display:grid;gap:8px;align-content:start;height:100%;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);text-decoration:none;transition:border-color .2s}
+.m-card{position:relative}
+.m-card:hover{border-color:var(--pink)}
+.m-card h3 a{text-decoration:none}
+.m-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.m-card .tfaces{z-index:1}
+.m-card p{font-size:14.5px}
+.m-fiche p{text-wrap:wrap}
+.m-cas{margin-top:0}
+.m-cas h3{color:var(--pinkd)}
+.m-cas p{font-size:16px;color:var(--ink)}
+.m-cas .m-score{font-weight:700}
+.m-suite{display:grid;gap:6px;background:var(--lil);border-radius:14px;padding:16px}
+.m-suite h3{font-size:17px}
+.m-formule{justify-self:start;font-weight:700;background:var(--lil);border-radius:12px;padding:10px 16px}
+.m-points{grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}
+@media(max-width:900px){.m-points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.m-points{grid-template-columns:minmax(0,1fr)}}
+.m-all{margin-top:16px}
+.m-link{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Personnes (Ressources) : nom sur une ligne, entreprise avec son logo, LinkedIn en badge sur la photo (Robin, 2026-12-28) */
+.ip-i{grid-template-columns:96px minmax(0,1fr);column-gap:16px}
+.ip-ph{position:relative;width:96px}
+.ip-ph .ip-portrait{width:96px;height:96px}
+.ip-li{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);color:#0A66C2;box-shadow:0 0 0 1px var(--line)}
+.ip-li .li-ico{width:17px;height:17px}
+.ip-li:hover{color:var(--pinkd)}
+.ip-id{display:grid;gap:5px;justify-items:start}
+.ip-id h3{font-size:18px;text-wrap:wrap}
+.ip-co{font-size:14px;margin-top:3px}
+
+/* Contenus (Ressources) : toutes les cartes à la même hauteur, la couverture d'un livre tient dans la hauteur des visuels ronds (Robin, 2026-12-28) */
+.rwl-grid{grid-auto-rows:1fr}
+.rwl-i{gap:0 18px;align-content:start}
+.rwl-i .insp-x{margin-top:5px;font-size:14px;line-height:1.4}
+.rwl-i>.cover.t-book{justify-self:center;width:auto;height:110px;aspect-ratio:400/520}
+.rwl-i h3{font-size:17px;margin-top:4px;text-wrap:wrap}
+@media(max-width:700px){.rwl-grid{grid-auto-rows:auto}.rwl-i{min-height:132px}.rwl-i>.cover.t-book{height:84px}}
+
+/* Ressources : introductions et textes des cartes sur toute la largeur, sans retour à la ligne anticipé (Robin, 2026-12-28) */
+.ip-head{justify-items:stretch}
+.ip-head .note{max-width:none;text-wrap:wrap}
+.ip-i p,.itb p{text-wrap:wrap}

@@ -8,6 +8,7 @@ Site statique **pré-rendu** : `build.js` (Node, sans dépendance npm) lit `data
 build.js              Générateur (node build.js → dist/)
 data/interviews.js    ← les Talents (un objet = une personne + son interview)
 data/site.js          ← réglages globaux (URL, WhatsApp, liens, À propos, alias, catégories d'outils)
+data/methodes.js      ← Méthodes & frameworks cités par les talents (une fiche par notion)
 data/insights.js      ← Insights transversaux (facultatif, vide par défaut)
 assets/css/style.css
 assets/js/app.js      Recherche + filtres (amélioration progressive)
@@ -23,6 +24,7 @@ talents/index.html            Meet the Next Gen : recherche, filtres par experti
 talents/[slug]/index.html     Fiche Talents
 inspirations/index.html      Inspirations : People to Follow · Toolbox · Read · Watch · Listen
 outils/[slug]/index.html     Une page par outil cité par au moins 2 Talents (réglable : seuilPageOutil)
+ressources/methodes/[slug]/  Une fiche par méthode, framework ou principe (index : section « Méthodes & frameworks » de inspirations/)
 mur-de-mots/  communaute/  a-propos/  insights/ (si data/insights.js n'est pas vide)
 404.html  sitemap.xml  robots.txt  llms.txt
 _redirects                   Redirections 301 des anciennes URL (/interviews/… → /talents/…)
@@ -60,6 +62,10 @@ Avant la mise en production : `afficherExemples: false` dans `data/site.js` masq
 **Vérifier :** `node build.js` affiche un message `[NextGen]` pour chaque champ obligatoire manquant, slug en double, date mal formée, `typeProfil` inconnu ou photo introuvable. Une erreur de syntaxe (virgule, guillemet) est signalée avec le nom du fichier.
 
 Attention aux virgules : chaque interview `{ … }` est suivie d'une virgule, et chaque texte est entre guillemets. Si un texte contient un guillemet `"`, écrivez `\"` ou utilisez « ».
+
+## Ajouter une méthode ou un framework
+
+Dans `data/methodes.js`, copiez une fiche et remplissez-la (chaque champ est expliqué en haut du fichier). Le build crée la page, la carte dans Ressources, l'entrée du sitemap et de llms.txt. `motifs` transforme la première mention dans les portraits en lien ; `citePar` affiche les talents, avec des extraits repris mot pour mot (vérifiés par le build). Le nom de la section se change avec `nom`.
 
 ## Version anglaise : retirée
 

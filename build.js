@@ -9,7 +9,7 @@
    Version anglaise : data/en.js (facultatif) contient les traductions. Le site
    anglais est généré dans dist/en/ (URL /en/…), avec hreflang et sitemap bilingue.
 
-   Sources : data/interviews.js (Talents), data/site.js (réglages), data/insights.js (facultatif)
+   Sources : data/interviews.js (Talents), data/site.js (réglages), data/insights.js et data/methodes.js (facultatifs)
    ========================================================================== */
 'use strict';
 
@@ -226,10 +226,31 @@ function buildSite(SITE, RAW, opts) {
   });
   const FEATURED = ALL.filter(p => p.featured).concat(ALL.filter(p => !p.featured));
 
+  /* ---------- Méthodes & frameworks (facultatif, data/methodes.js) : notions citées par les talents qui ne sont pas des outils ---------- */
+  const METH = opts.methodes || {}, METH_NOM = METH.nom || 'Méthodes & frameworks';
+  const METH_TYPES = { framework: 'Framework', methode: 'Méthode', principe: 'Principe' };
+  const talentText = p => p.reponses.map(r => list(r.reponse).join(' ')).join(' ');
+  const METHODES = list(METH.fiches).filter(m => m && has(m.slug) && has(m.nom) && has(m.definition)).map(m => {
+    const who = 'Méthode « ' + m.nom + ' »';
+    if (!METH_TYPES[norm(m.type)]) warn(who + ' : type « ' + m.type + ' » inconnu (framework, méthode, principe).');
+    const by = list(m.citePar).map(c => {
+      const p = bySlug[c.slug];
+      if (!p) { warn(who + ' : talent inconnu « ' + c.slug + ' ».'); return null; }
+      const txt = talentText(p).toLowerCase();
+      list(c.extraits).forEach(e => { if (txt.indexOf(e.toLowerCase()) < 0) warn(who + ' : extrait introuvable mot pour mot chez ' + p.nom + ' : « ' + e.slice(0, 60) + '… »'); });
+      return { p, extraits: list(c.extraits) };
+    }).filter(Boolean);
+    ALL.forEach(p => { if (list(m.motifs).some(x => talentText(p).indexOf(x) >= 0) && !by.some(b => b.p === p)) warn(who + ' : citée par ' + p.nom + ', à ajouter dans citePar.'); });
+    return Object.assign({}, m, { path: 'ressources/methodes/' + m.slug + '/', typeNom: METH_TYPES[norm(m.type)] || '', motifs: list(m.motifs), utilite: list(m.utilite), points: list(m.points), by });
+  });
+  const methodeOf = n => METHODES.find(m => has(m.outil) && norm(m.outil) === norm(canon(n)));
+  // Première mention d'une notion dans un portrait → lien vers sa fiche (html : texte déjà échappé, « done » : notions déjà liées sur la page)
+  const linkMethodes = (html, L, done) => { METHODES.forEach(m => { if (done[m.slug]) return; const e = m.motifs.map(esc).find(x => html.indexOf(x) >= 0); if (!e) return; done[m.slug] = 1; html = html.replace(e, () => `<a class="m-link" href="${L(m.path)}">${e}</a>`); }); return html; };
+
   /* ---------- agrégats ---------- */
   const TOOLS = (() => {
     const m = {}, slugs = {};
-    ALL.forEach(p => p.outils.filter(o => !o.horsPage).forEach(o => {
+    ALL.forEach(p => p.outils.filter(o => !o.horsPage && !methodeOf(o.nom)).forEach(o => {
       const k = norm(o.nom);
       if (!m[k]) { let s = slugify(o.nom), s2 = s, c = 2; while (slugs[s2]) s2 = s + '-' + (c++); slugs[s2] = 1; m[k] = { name: o.nom, slug: s2, cat: TOOLCAT[k] || '', by: [] }; }
       if (!m[k].by.some(b => b.p === p)) m[k].by.push({ p, usage: o.usage });
@@ -688,7 +709,8 @@ function buildSite(SITE, RAW, opts) {
         const q = () => ''; // la question (pastille violette) est affichée par sec(), avant le titre
         const ttl = (rs, def) => esc((rs.find(r => has(r.titreSection)) || {}).titreSection || def);
         // Mots mis en avant (expressions reprises mot pour mot de la réponse, voir data/mise-en-page.js)
-        const rich = (name, txt) => { let s = esc(txt); ((LB[name] || {}).mots || []).forEach(m => { const e = esc(m), i = s.indexOf(e); if (i >= 0) s = s.slice(0, i) + '<mark class="u">' + e + '</mark>' + s.slice(i + e.length); }); return s; };
+        const methDone = {};
+        const rich = (name, txt) => { let s = esc(txt); ((LB[name] || {}).mots || []).forEach(m => { const e = esc(m), i = s.indexOf(e); if (i >= 0) s = s.slice(0, i) + '<mark class="u">' + e + '</mark>' + s.slice(i + e.length); }); return linkMethodes(s, L, methDone); };
         const pullOf = name => { const e = (LB[name] || {}).extrait; return e ? `<figure class="pull"><blockquote><p>${OQ}${esc(e.charAt(0).toUpperCase() + e.slice(1)).replace(/\s([:;!?»])/g, '\u00a0$1')}${CQ}</p></blockquote></figure>` : ''; };
         // Chapitres : parcours → apprentissages → vécu → expertise → inspirations → vision et partis pris → conseils
         const CH = [['parcours', tr('Formation et débuts', 'Education and early days')], ['appris', tr('Sur le terrain', 'On the job')], ['vecu', tr('Réussites, défis et erreurs', 'Wins, challenges and mistakes')], ['expertise', tr('Expertise et méthode', 'Expertise and method')], ['inspirations', tr('Inspirations', 'Inspirations')], ['vision', tr('Vision et partis pris', 'Vision and hot takes')], ['conseils', tr('Conseils', 'Advice')]];
@@ -745,7 +767,7 @@ function buildSite(SITE, RAW, opts) {
         let tbSide = '';
         if (p.outils.length) {
           tbSide = `<section class="tb tb-side" aria-labelledby="tb-h"><p class="eyebrow pinkd">Toolbox</p><h2 class="h2" id="tb-h">${tr(`Les outils ${esc(dP)}`, `${esc(poss(P))} tools`)}<span class="vh">${tr(` : ce que ${esc(P)} utilise au quotidien`, ` : what ${esc(P)} uses every day`)}</span></h2><div class="tb-list">` +
-            p.outils.map(o => { const t = toolOf(o.nom), cat = TOOLCAT[norm(o.nom)]; return `<div class="tb-i">${logo(o.nom, 36)}<div><h3>${t && t.page ? `<a href="${L(t.path)}">${esc(o.nom)}</a>` : esc(o.nom)}</h3>${cat ? `<p class="tb-cat">${esc(cat)}</p>` : ''}${o.usage ? `<p>${esc(o.usage)}</p>` : ''}</div></div>`; }).join('') +
+            p.outils.map(o => { const m = methodeOf(o.nom), t = m ? { page: true, path: m.path } : toolOf(o.nom), cat = TOOLCAT[norm(o.nom)]; return `<div class="tb-i">${logo(o.nom, 36)}<div><h3>${t && t.page ? `<a href="${L(t.path)}">${esc(o.nom)}</a>` : esc(o.nom)}</h3>${cat ? `<p class="tb-cat">${esc(cat)}</p>` : ''}${o.usage ? `<p>${esc(o.usage)}</p>` : ''}</div></div>`; }).join('') +
             `</div><a class="link-arrow" href="${L('inspirations/')}#toolbox">${tr('Les outils des autres talents →', 'The other talents\' tools →')}</a></section>`;
         }
         // Inspirations
@@ -846,44 +868,57 @@ function buildSite(SITE, RAW, opts) {
     });
   });
 
+  // Espaces insécables : ponctuation double, guillemets, pourcentages et milliers
+  const typo = t => esc(t).replace(/ ([:;!?»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0');
+  // Carte entièrement cliquable (lien du titre étendu en CSS) ; les pastilles visage mènent aux portraits
+  const methodeCard = (m, L) => `<div class="m-card">${m.by.length ? faces(m.by, L, 'Cité par') : ''}<span class="job-badge">${esc(m.typeNom)}</span><h3><a href="${L(m.path)}">${esc(m.nom)}</a></h3><p>${typo(m.resume)}</p></div>`;
   /* ---------- INSPIRATIONS (People to Follow · Toolbox · Read Watch Listen) + pages outil ---------- */
+  // Ordre alphabétique du nom affiché sur la page Ressources ; ailleurs, les plus cités restent en premier
+  const az = (l, k) => l.slice().sort((a, b) => a[k].localeCompare(b[k], 'fr', { sensitivity: 'base', ignorePunctuation: true }));
+  const MENTORS_AZ = az(MENTORS, 'nom'), RESS_AZ = az(RESS, 'titre'), TOOLS_AZ = az(TOOLS, 'name');
   page({
     path: 'inspirations/', nav: 'inspirations', priority: '0.8', crumbs: [[tr('Ressources', 'Resources'), 'inspirations/']],
     title: T60(tr('Ressources CRO : experts, outils, lectures', 'CRO resources: experts, tools, reads')),
     desc: tr('Découvrez les experts, outils, livres, podcasts et newsletters cités par les professionnels du CRO et du e-commerce interviewés sur ', 'Discover the experts, tools, books, podcasts and newsletters cited by the CRO and e-commerce professionals interviewed on ') + BRAND + '.',
     ld: [{ '@type': 'CollectionPage', name: tr('Inspirations de la Next Gen', 'Next Gen Inspirations'), url: U('inspirations/'), inLanguage: INLANG, isPartOf: { '@id': abs('#website') },
       hasPart: [
-        MENTORS.length && { '@type': 'ItemList', name: 'People to Follow', numberOfItems: MENTORS.length, itemListElement: MENTORS.map((m, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#p-' + m.slug, item: { '@type': 'Person', name: m.nom, jobTitle: m.expertise || undefined, sameAs: m.lien ? [m.lien] : undefined } })) },
-        TOOLS.length && { '@type': 'ItemList', name: 'Toolbox', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, k) => ({ '@type': 'ListItem', position: k + 1, url: t.page ? U(t.path) : abs('inspirations/') + '#t-' + t.slug, item: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined } })) },
-        RESS.length && { '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) }
+        MENTORS.length && { '@type': 'ItemList', name: 'People to Follow', numberOfItems: MENTORS.length, itemListElement: MENTORS_AZ.map((m, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#p-' + m.slug, item: { '@type': 'Person', name: m.nom, jobTitle: m.expertise || undefined, sameAs: m.lien ? [m.lien] : undefined } })) },
+        TOOLS.length && { '@type': 'ItemList', name: 'Toolbox', numberOfItems: TOOLS.length, itemListElement: TOOLS_AZ.map((t, k) => ({ '@type': 'ListItem', position: k + 1, url: t.page ? U(t.path) : abs('inspirations/') + '#t-' + t.slug, item: { '@type': 'SoftwareApplication', name: t.name, applicationCategory: t.cat || undefined } })) },
+        RESS.length && { '@type': 'ItemList', name: 'Read · Watch · Listen', numberOfItems: RESS.length, itemListElement: RESS_AZ.map((r, k) => ({ '@type': 'ListItem', position: k + 1, url: U('inspirations/') + '#r-' + r.slug, item: { '@type': SCHEMA[r.type], name: r.titre, author: r.auteur ? { '@type': 'Person', name: r.auteur } : undefined, sameAs: r.lien || undefined } })) },
+        METHODES.length && { '@type': 'DefinedTermSet', '@id': U('inspirations/') + '#methodes', name: METH_NOM, url: U('inspirations/') + '#methodes', hasDefinedTerm: METHODES.map(m => ({ '@type': 'DefinedTerm', '@id': U(m.path) + '#notion', name: m.nom, url: U(m.path) })) }
       ].filter(Boolean) }],
     main: L => {
-      const secs = [MENTORS.length && ['people', tr('Les personnes', 'People'), MENTORS.length], RESS.length && ['rwl', tr('Les contenus', 'Content'), RESS.length], TOOLS.length && ['toolbox', tr('Les outils', 'Tools'), TOOLS.length]].filter(Boolean);
+      const secs = [MENTORS.length && ['people', tr('Les personnes', 'People'), MENTORS.length], RESS.length && ['rwl', tr('Les contenus', 'Content'), RESS.length], TOOLS.length && ['toolbox', tr('Les outils', 'Tools'), TOOLS.length], METHODES.length && ['methodes', esc(METH_NOM), METHODES.length]].filter(Boolean);
       const kinds = [].concat(MENTORS.length ? [tr('personnes à suivre', 'people to follow')] : [], TOOLS.length ? [tr('outils', 'tools')] : [], Object.keys(TYPES).filter(t => RESS.some(r => r.type === t)).map(t => TYPES_FR[t]));
       let h = `<section class="page-head insp-head"><p class="eyebrow">${tr("Ressources · le carnet d'inspirations de la Promo", "Resources · the class's inspiration notebook")}</p><h1>${tr('Leurs inspirations, <span class="hl">à portée de main.</span>', 'Their inspirations, <span class="hl">within reach.</span>')}</h1>` +
-        `<p class="lead">${tr("Les personnes qu'ils suivent, les outils qu'ils utilisent et les contenus qui nourrissent leur pratique.", 'The people they follow, the tools they use and the content that feeds their practice.')}</p>` +
+        `<p class="lead">${tr("Les personnes qu'ils suivent, les outils et les méthodes qu'ils utilisent, et les contenus qui nourrissent leur pratique.", 'The people they follow, the tools they use and the content that feeds their practice.')}</p>` +
         '</section>' + (secs.length > 1 ? `<nav class="insp-idx" aria-label="${tr('Sections de la page', 'Page sections')}">${secs.map(s => `<a href="#${s[0]}">${s[1]}<em>${s[2]}</em></a>`).join('')}</nav>` : '');
       let k = 0;
       if (MENTORS.length) {
         k++;
         h += `<section class="ip" id="people" aria-labelledby="people-h"><div class="ip-head"><p class="eyebrow">People to Follow</p><h2 id="people-h">${tr('Les personnes <span class="hl2">qui les inspirent.</span>', 'The people <span class="hl2">who inspire them.</span>')}</h2><p class="note">${tr('Les personnes citées comme références ou inspirations par les talents NextGen, avec leurs mots.', 'The people NextGen talents cite as references or inspirations, in their own words.')}</p></div><div class="ip-grid">` +
-          MENTORS.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}<div class="ip-txt"><h3>${esc(m.nom)}</h3>` +
-            `<p class="insp-x">${[m.expertise, m.organisation].filter(Boolean).map(esc).join(' · ')}${(m.expertise || m.organisation) ? '<br>' : ''}<a class="li-ico-l" href="${esc(utm(m.lien || liSearch(m.nom)))}" target="_blank" rel="noopener" aria-label="${tr('LinkedIn de ' + esc(m.nom), esc(m.nom) + ' on LinkedIn')}" title="LinkedIn" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${LI_ICON}</a></p>` +
+          MENTORS_AZ.map(m => `<article class="ip-i${m.by.length > 1 ? ' multi' : ''}" id="p-${m.slug}"><div class="ip-ph">${portrait({ nom: m.nom, photo: m.photo, photos: [] }, L, { cls: 'ip-portrait' })}` +
+            `<a class="ip-li" href="${esc(utm(m.lien || liSearch(m.nom)))}" target="_blank" rel="noopener" aria-label="LinkedIn ${esc(de(m.nom))}" title="LinkedIn" data-umami-event="linkedin-mentor" data-umami-event-mentor="${esc(m.nom)}">${LI_ICON}</a></div><div class="ip-txt"><div class="ip-id"><h3>${esc(m.nom)}</h3>` +
+            (m.expertise ? `<p class="insp-x">${esc(m.expertise)}</p>` : '') + (m.organisation ? co(m.organisation, 28, 'ip-co') : '') + '</div>' +
             m.by.filter(x => x.citation).map(x => `<p class="ip-q">${OQ}${esc(x.citation)}${CQ}</p>`).join('') + `</div></article>`).join('') + '</div></section>';
       }
       if (RESS.length) {
         k++;
         const rTypes = Object.keys(TYPES).filter(t => RESS.some(r => r.type === t));
         h += `<section class="rwl" id="rwl" aria-labelledby="rwl-h"><div class="ip-head"><p class="eyebrow">Read · Watch · Listen</p><h2 id="rwl-h">${tr('Les contenus <span class="hl2">qui nourrissent leur pratique.</span>', 'The content <span class="hl2">that feeds their practice.</span>')}</h2><p class="note">${tr('Les livres, podcasts, newsletters et contenus cités par les talents NextGen.', 'The books, podcasts, newsletters and content cited by NextGen talents.')}</p></div>${rTypes.length > 1 ? `<div class="filters js-only rwl-filters" role="group" aria-label="${tr('Filtrer par type de contenu', 'Filter by content type')}"><button type="button" class="filter on" data-rf="" aria-pressed="true">${tr('Tous', 'All')} <small>${RESS.length}</small></button>${rTypes.map(t => `<button type="button" class="filter" data-rf="${t}" aria-pressed="false">${TYPES[t]} <small>${RESS.filter(r => r.type === t).length}</small></button>`).join('')}</div>` : ''}<div class="rwl-grid">` +
-          RESS.map((r, i) => `<article class="rwl-i" data-rtype="${r.type}" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
-            `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(utm(r.lien))}" target="_blank" rel="noopener">${esc(r.titre)} ↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
+          RESS_AZ.map((r, i) => `<article class="rwl-i" data-rtype="${r.type}" id="r-${r.slug}"><div class="cover c${i % 4} t-${r.type}${r.image ? ' has-img' : ''}">${r.image ? `<img src="${esc(L.a(r.image))}" alt="${tr('Couverture : ', 'Cover: ')}${esc(r.titre)}${r.auteur ? ' (' + esc(r.auteur) + ')' : ''}" width="400" height="520" loading="lazy">` : `<span class="cv-type" aria-hidden="true">${TYPES[r.type]}</span><span class="cv-t" aria-hidden="true">${esc(r.titre)}</span>${r.auteur ? `<span class="cv-a" aria-hidden="true">${esc(r.auteur)}</span>` : ''}`}</div>` +
+            `<span class="rtype">${TYPES[r.type]}</span><h3>${r.lien ? `<a href="${esc(utm(r.lien))}" target="_blank" rel="noopener">${esc(r.titre)}\u00a0↗</a>` : esc(r.titre)}</h3>${r.auteur ? `<p class="insp-x">${esc(r.auteur)}</p>` : ''}` +
             faces(r.by, L) + '</article>').join('') + '</div><script>(function(){var b=[].slice.call(document.querySelectorAll("[data-rf]")),c=[].slice.call(document.querySelectorAll(".rwl-i[data-rtype]"));b.forEach(function(x){x.addEventListener("click",function(){var t=x.getAttribute("data-rf");c.forEach(function(e){e.hidden=!!t&&e.getAttribute("data-rtype")!==t});b.forEach(function(y){var on=y===x;y.classList.toggle("on",on);y.setAttribute("aria-pressed",on)})})})})();</script></section>';
       }
       if (TOOLS.length) {
         k++;
         h += `<section class="itb" id="toolbox" aria-labelledby="toolbox-h"><div class="ip-head"><p class="eyebrow">Toolbox</p><h2 id="toolbox-h">${tr('Les outils <span class="hl">qu\'ils utilisent.</span>', 'The tools <span class="hl">they use.</span>')}</h2><p class="note">${tr("Les outils utilisés et cités par les professionnels CRO et e-commerce interviewés sur NextGen, et l'usage qu'ils en décrivent.", 'The tools used and cited by the CRO and e-commerce professionals interviewed on NextGen, and how they describe using them.')}</p></div><ol class="itb-list">` +
-          TOOLS.map(t => `<li id="t-${t.slug}">${faces(t.by, L, tr('Utilisé par', 'Used by'))}<div class="itb-name">${logo(t.name, 64)}<div><h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3>${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}</div></div>` +
+          TOOLS_AZ.map(t => `<li id="t-${t.slug}">${faces(t.by, L, tr('Utilisé par', 'Used by'))}<div class="itb-name">${logo(t.name, 64)}<div><h3>${t.page ? `<a href="${L(t.path)}">${esc(t.name)}</a>` : esc(t.name)}</h3>${t.cat ? `<span class="tb-cat">${esc(t.cat)}</span>` : ''}</div></div>` +
             (t.by.some(x => x.usage) ? `<ul class="itb-uses">${t.by.filter(x => x.usage).map(x => `<li><p>${esc(x.usage)}</p></li>`).join('')}</ul>` : '') + '</li>').join('') + '</ol></section>';
+      }
+      if (METHODES.length) {
+        h += `<section class="itb" id="methodes" aria-labelledby="methodes-h"><div class="ip-head"><p class="eyebrow">${esc(METH_NOM)}</p><h2 id="methodes-h">Les méthodes <span class="hl2">sur lesquelles ils s'appuient.</span></h2><p class="note">Les frameworks, méthodes et principes cités par les talents NextGen, expliqués simplement : définition, utilité en CRO et exemple.</p></div><ul class="m-list">` +
+          METHODES.map(m => `<li>${methodeCard(m, L)}</li>`).join('') + '</ul></section>';
       }
       return h;
     }
@@ -898,6 +933,32 @@ function buildSite(SITE, RAW, opts) {
       main: L => `<section class="page-head"><div class="row">${logo(t.name, 56)}${t.cat ? `<p class="eyebrow">${esc(t.cat)}</p>` : ''}</div><h1>${esc(t.name)}</h1><p class="lead">${esc(synth(t))}</p></section>` +
         `<section><h2 class="eyebrow rule">${tr('Comment ils utilisent', 'How they use')} ${esc(t.name)}</h2><div class="uses">${t.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(b.p.poste)}</p>${b.p.entreprise ? co(b.p.entreprise, 24) : ''}${b.usage ? `<blockquote><p>${OQ}${esc(b.usage)}${CQ}</p></blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}#tb-h">${tr('Voir la toolbox de ' + esc(b.p.prenom), 'See ' + esc(poss(b.p.prenom)) + ' toolbox')} →</a></div></div>`).join('')}</div></section>` +
         offersBlock(L, JOBS.filter(j => j.outils.some(o => norm(o) === norm(t.name))).slice(0, 3), tr('Jobs : offres qui citent ', 'Jobs: offers that mention ') + esc(t.name), 'pj-h')
+    });
+  });
+
+  /* ---------- FICHES MÉTHODES (/ressources/methodes/[slug]/) ---------- */
+  METHODES.forEach(m => {
+    const id = U(m.path);
+    page({
+      path: m.path, nav: 'inspirations', priority: '0.7', ogType: 'article', lastmod: m.maj, crumbs: [['Ressources', 'inspirations/'], [m.nom, m.path]],
+      title: T60(m.titreSeo || m.titre || m.nom), desc: clamp(m.definition),
+      ld: [{ '@type': 'WebPage', '@id': id, url: id, name: m.titre || m.nom, description: clamp(m.definition), inLanguage: INLANG, isPartOf: { '@id': abs('#website') }, dateModified: m.maj, author: ROBIN, publisher: { '@id': ORG['@id'] }, mainEntity: { '@id': id + '#notion' },
+          mentions: m.by.map(b => ({ '@type': 'Person', '@id': abs(b.p.path) + '#personne', name: b.p.nom, url: U(b.p.path) })) },
+        { '@type': 'DefinedTerm', '@id': id + '#notion', name: m.nom, description: m.definition, url: id, inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': U('inspirations/') + '#methodes', name: METH_NOM, url: U('inspirations/') + '#methodes' } }, ORG],
+      main: L => {
+        const paras = a => a.map(t => `<p>${typo(t)}</p>`).join('');
+        const bloc = (label, titre, body) => `<section class="sec"><div class="sec-l"><p class="eyebrow pinkd">${label}</p><h2 class="sec-h">${titre}</h2></div><div class="sec-b">${body}</div></section>`;
+        const autres = METHODES.filter(x => x !== m);
+        return `<section class="page-head"><p class="eyebrow">${esc(METH_NOM)} · ${esc(m.typeNom)}</p><h1>${esc(m.titre || m.nom)}</h1><p class="lead">${typo(m.resume)}</p></section>` +
+          '<article class="m-fiche">' +
+          bloc('Définition', `${esc(m.nom)}\u00a0: de quoi s'agit-il\u00a0?`, `<p class="big">${typo(m.definition)}</p>${m.formule ? `<p class="m-formule">${typo(m.formule)}</p>` : ''}${m.origine ? `<p>${typo(m.origine)}</p>` : ''}`) +
+          (m.points.length ? `<section class="method"><h2 class="sec-h">${esc(m.pointsTitre)}</h2><ul class="steps m-points" style="--c:${m.points.length % 4 ? 3 : 4}">${m.points.map(x => `<li><h3>${esc(x.titre)}</h3><p>${typo(x.texte)}</p></li>`).join('')}</ul></section>` : '') +
+          (m.utilite.length ? bloc('Utilité', 'À quoi ça sert en CRO et en UX\u00a0?', paras(m.utilite)) : '') +
+          (m.exemple ? bloc('Exemple', typo(m.exemple.titre), (has(m.exemple.intro) ? paras([m.exemple.intro]) : '') + `<ul class="steps m-points m-cas" style="--c:${list(m.exemple.cas).length}">${list(m.exemple.cas).map(x => `<li><h3>${typo(x.titre)}</h3><p>${typo(x.texte)}</p>${x.score ? `<p class="m-score">${typo(x.score)}</p>` : ''}</li>`).join('')}</ul>` + (m.exemple.suite ? `<div class="m-suite"><h3>${typo(m.exemple.suite.titre)}</h3><p>${typo(m.exemple.suite.texte)}</p></div>` : '') + '<p class="note">Cas fictif rédigé par NextGen pour illustrer la méthode.</p>') : '') +
+          '</article>' +
+          (m.by.length ? `<section><h2 class="eyebrow rule">Les talents qui en parlent</h2><div class="uses">${m.by.map(b => `<div class="use">${portrait(b.p, L, { cls: 'sm' })}<div><h3><a href="${L(b.p.path)}">${esc(b.p.nom)}</a></h3><p class="pc-role">${esc(PC(b.p))}</p>${b.extraits.length ? `<blockquote>${b.extraits.map(e => `<p>${OQ}${typo(e)}${CQ}</p>`).join('')}</blockquote>` : ''}<a class="link-arrow" href="${L(b.p.path)}">Lire le portrait ${esc(de(b.p.prenom))} →</a></div></div>`).join('')}</div></section>` : '') +
+          (autres.length ? `<section><h2 class="eyebrow rule">Les autres méthodes</h2><ul class="m-list">${autres.map(x => `<li>${methodeCard(x, L)}</li>`).join('')}</ul><p class="m-all"><a class="link-arrow" href="${L('inspirations/')}#methodes">Toutes les ressources →</a></p></section>` : '');
+      }
     });
   });
 
@@ -1151,6 +1212,7 @@ function buildSite(SITE, RAW, opts) {
   FILES['_redirects'] = [
     // Portrait retiré du site le 2026-12-10 (demande de Robin) : l'ancienne URL renvoie vers la liste des talents
     '/outils/ab-tasty /outils/wingify-ex-ab-tasty/ 301', '/outils/ab-tasty/ /outils/wingify-ex-ab-tasty/ 301', '/talents/lisa-kolodziejczak /talents/ 301', '/talents/lisa-kolodziejczak/ /talents/ 301', '/talents/lisa-kolodziejczak/* /talents/ 301',
+    '/ressources /inspirations/ 301', '/ressources/ /inspirations/ 301', '/ressources/methodes /inspirations/#methodes 301', '/ressources/methodes/ /inspirations/#methodes 301',
     '/people /talents/ 301', '/people/ /talents/ 301', '/people/* /talents/:splat 301', '/interviews /talents/ 301', '/interviews/ /talents/ 301', '/interviews/* /talents/:splat 301', '/profils/ /talents/ 301', '/profils /talents/ 301', '/mentors/ /inspirations/ 301', '/mentors /inspirations/ 301', '/outils /inspirations/ 301', '/outils/ /inspirations/ 301', '/marques-outils/ /inspirations/ 301', '/marques-outils /inspirations/ 301', '/interviews.html /talents/ 301', '/profils.html /talents/ 301', '/mentors.html /inspirations/ 301', '/marques-outils.html /inspirations/ 301', '/mur-de-mots.html /mur-de-mots/ 301', '/a-propos.html /a-propos/ 301'].concat(COMMU ? [] : ['/communaute/ / 302', '/communaute / 302'],
     // Version anglaise retirée : chaque ancienne URL /en/ renvoie vers son équivalent français
     ['/en / 301', '/en/ / 301', '/en/talents /talents/ 301', '/en/talents/* /talents/:splat 301', '/en/inspirations /inspirations/ 301', '/en/inspirations/* /inspirations/ 301',
@@ -1167,12 +1229,13 @@ function buildSite(SITE, RAW, opts) {
     '## Talents\n\n' + ALL.map(p => `- [${p.nom} — ${PC(p, ', ')}](${U(p.path)})${p.date ? ' (' + p.date + ')' : ''}${p.expertises.length ? ' · ' + p.expertises.join(', ') : ''}${p.citation ? tr(' : « ', ': “') + p.citation + CQ : ''}${p.exemple ? tr(' [profil d\'exemple]', ' [sample profile]') : ''}`).join('\n') + '\n\n' +
     tr('## Pages principales\n\n', '## Main pages\n\n') + [[tr('Accueil', 'Home'), ''], [tr('Meet the Next Gen (tous les Talents)', 'Meet the Next Gen (all Talents)'), 'talents/'], [tr('Inspirations : experts, outils et ressources cités', 'Inspirations: experts, tools and resources cited'), 'inspirations/'], [tr('Mur des mots', 'Word wall'), 'mur-de-mots/'], [tr('À propos', 'About'), 'a-propos/']].concat(JOBS_RAW ? [[tr('Jobs : parcours des talents et offres sélectionnées, du premier job au prochain cap', 'Jobs: how the talents started and hand-picked offers, from first job to next step'), 'premier-job/']] : [], COMMU ? [[tr('Communauté', 'Community'), 'communaute/']] : [], EMAIL ? [[tr('Proposer un talent', 'Suggest a talent'), 'proposer-un-talent/']] : []).concat(INSIGHTS.length ? [['Insights', 'insights/']] : []).map(x => `- [${x[0]}](${U(x[1])})`).join('\n') + '\n\n' +
     (TOOLS.length ? tr('## Outils les plus cités\n\n', '## Most cited tools\n\n') + TOOLS.slice(0, 10).map(t => `- ${t.page ? `[${t.name}](${U(t.path)})` : t.name}${tr(' : ', ': ')}${synth(t)}`).join('\n') + '\n' : '') +
+    (METHODES.length ? '\n## ' + METH_NOM + '\n\n' + METHODES.map(m => `- [${m.nom}](${U(m.path)}) : ${m.definition}${m.by.length ? ' Cité par ' + m.by.map(b => b.p.nom).join(', ') + '.' : ''}`).join('\n') + '\n' : '') +
     (MENTORS.length ? tr('\n## People to Follow (cités par les talents)\n\n', '\n## People to Follow (cited by the talents)\n\n') + MENTORS.map(m => `- ${m.nom}${m.expertise ? ' (' + m.expertise + ')' : ''}${tr(' : ', ': ')}${m.by.map(x => REL[x.relation].by.toLowerCase() + ' ' + x.p.nom).join(', ')}`).join('\n') + '\n' : '') +
     (RESS.length ? '\n## Read · Watch · Listen\n\n' + RESS.map(r => `- ${r.titre} [${TYPES[r.type]}]${r.auteur ? ', ' + r.auteur : ''}${tr(' : ', ': ')}${r.by.map(x => REL[x.relation].by.toLowerCase() + ' ' + x.p.nom).join(', ')}`).join('\n') + '\n' : '') +
     (JOBS.length ? tr('\n## Jobs : premier job et prochain cap (stage, alternance, CDI), avec notre avis sur chacune\n\n', '\n## Jobs: first job and next step (internship, work-study, permanent), each with our take\n\n') + JOBS.map(j => `- [${j.titre} — ${j.entreprise}](${U(j.path)}) (${CONTRATS[j.contrat] || j.contrat}${j.ville ? ', ' + j.ville : ''})${j.pourquoi ? ' : ' + j.pourquoi : ''}`).join('\n') + '\n' : '') +
     (INSIGHTS.length ? '\n## Insights\n\n' + INSIGHTS.map(x => `- [${x.titre}](${U(x.path)})`).join('\n') + '\n' : '');
 
-  return { files: FILES, sitemap: SITEMAP, warnings, count: { mentors: MENTORS.length, ressources: RESS.length, people: N, outils: TOOLS.length, pagesOutils: TOOLS.filter(t => t.page).length, insights: INSIGHTS.length } };
+  return { files: FILES, sitemap: SITEMAP, warnings, count: { mentors: MENTORS.length, ressources: RESS.length, people: N, outils: TOOLS.length, methodes: METHODES.length, pagesOutils: TOOLS.filter(t => t.page).length, insights: INSIGHTS.length } };
 }
 
 if (typeof module !== 'undefined') module.exports = { buildSite, sitemapXml, deepMerge };
@@ -1192,7 +1255,7 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   };
   const SITE = load('data/site.js', 'SITE'), INTERVIEWS = load('data/interviews.js', 'INTERVIEWS'), EN = null; // version anglaise retirée le 2026-12-04 (redirections 301 dans _redirects)
   const ver = require('crypto').createHash('md5').update(['assets/css/style.css', 'assets/js/app.js'].map(f => fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f)) : '').join('')).digest('hex').slice(0, 8);
-  const common = { ver, jobs: load('data/jobs.js', 'JOBS', true), insights: load('data/insights.js', 'INSIGHTS', true), layout: load('data/mise-en-page.js', 'MISE_EN_PAGE', true), local: args.indexOf('--local') >= 0, exists: p => fs.existsSync(path.join(ROOT, p)) };
+  const common = { ver, jobs: load('data/jobs.js', 'JOBS', true), insights: load('data/insights.js', 'INSIGHTS', true), methodes: load('data/methodes.js', 'METHODES', true), layout: load('data/mise-en-page.js', 'MISE_EN_PAGE', true), local: args.indexOf('--local') >= 0, exists: p => fs.existsSync(path.join(ROOT, p)) };
   const res = buildSite(SITE, INTERVIEWS, Object.assign({}, common, { lang: 'fr', bilingue: !!EN }));
   if (EN) {
     // Version anglaise : seuls les avertissements propres à la traduction sont affichés (les autres l'ont déjà été en français)
@@ -1215,6 +1278,6 @@ if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.m
   }
   // favicon.ico à la racine : c'est là que Google et les navigateurs le cherchent par défaut
   if (fs.existsSync(path.join(ROOT, 'images', 'favicon.ico'))) fs.copyFileSync(path.join(ROOT, 'images', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
-  console.log(`✓ ${Object.keys(res.files).length} fichiers générés dans dist/${EN ? ' (FR + EN)' : ''} · ${res.count.people} Talents, ${res.count.outils} outils (${res.count.pagesOutils} pages), ${res.count.insights} insights` + (res.warnings.length ? ` · ⚠ ${res.warnings.length} avertissement(s) ci-dessus` : ''));
+  console.log(`✓ ${Object.keys(res.files).length} fichiers générés dans dist/${EN ? ' (FR + EN)' : ''} · ${res.count.people} Talents, ${res.count.outils} outils (${res.count.pagesOutils} pages), ${res.count.methodes} méthodes, ${res.count.insights} insights` + (res.warnings.length ? ` · ⚠ ${res.warnings.length} avertissement(s) ci-dessus` : ''));
   if (args.indexOf('--strict') >= 0 && res.warnings.length) process.exit(1);
 }

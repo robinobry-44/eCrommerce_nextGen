@@ -12,6 +12,9 @@ window.SITE = {
   accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
   // Mention « Nouveau + nom du dernier talent » sous le bouton du hero. false = seulement les photos (Robin, 2026-12-28). Mettre true pour la réafficher.
   heroNouveau: false,
+  // « Top 3 du moment » (offres) : slugs choisis à la main par Robin, dans l'ordre d'affichage (2026-12-28).
+  // Une offre archivée est retirée et remplacée par la sélection automatique (entreprise identifiée + logo, CRO d'abord). Liste vide [] = tout automatique.
+  top3Offres: ["welyft-consultant-data-optimisation-cro", "balenciaga-stage-e-merchandiser", "viseo-stage-business-analyst-cro"],
   // Bandeau qui défile sous le hero : entreprises des talents (ajoutées automatiquement) + celles-ci (interviews à venir, parcours)
   entreprisesEnPlus: ["Zara", "Cofidis", "Croix-Rouge", "Fitness Park"],
   // Bloc « Ce qui les fait avancer » : pictos des tuiles Outils et Contenus (images dans images/logos/).
@@ -211,6 +214,10 @@ window.SITE = {
     "Avans Hogeschool": "avans",
     "Auchan": "auchan",
     "Normandise Petfood": "normandise-petfood",
+    "Balenciaga": "balenciaga",
+    "VISEO": "viseo",
+    "Swapn": "swapn",
+    "BWH Hotel Group": "bwh-hotel-group",
     "Lycée Ozanam Lille": "lycee-ozanam",
     "CEPRECO": "cepreco",
     "Bonduelle": "bonduelle",

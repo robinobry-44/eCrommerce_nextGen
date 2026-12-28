@@ -13,7 +13,7 @@ const REDIRECT_HOSTS = ['ecrommerce-nextgen.pages.dev', 'www.ecrommerce-nextgen.
 //                 qui reprend le titre, la description et le canonical de l'accueil).
 // Pour voir le vrai site pendant que la page est active : ajouter ?apercu=nextgen à l'adresse (un cookie le retient 7 jours),
 // et ?apercu=off pour revoir la page d'attente.
-const ATTENTE = { actif: true, portee: 'accueil', statut: 200, retryAfter: 86400, cleApercu: 'nextgen' };
+const ATTENTE = { actif: false, portee: 'accueil', statut: 200, retryAfter: 86400, cleApercu: 'nextgen' };
 
 // Fichiers jamais masqués : la page d'attente elle-même, les images, le CSS, et surtout robots.txt
 // (Google conseille de ne jamais renvoyer 503 sur robots.txt, sinon il arrête d'explorer tout le site).
@@ -27,6 +27,8 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
+  // Page d'attente désactivée : son adresse directe renvoie vers l'accueil (302 : elle pourra resservir)
+  if (!ATTENTE.actif && /^\/attente(\/(index\.html)?)?$/.test(url.pathname)) return Response.redirect(new URL('/', url).toString(), 302);
   if (!ATTENTE.actif || !['GET', 'HEAD'].includes(request.method)) return context.next();
 
   // La page d'attente ouverte directement à son adresse (/attente/) ne doit pas être indexée en doublon de l'accueil

@@ -10,6 +10,8 @@ window.SITE = {
 
   // Accueil
   accroche: "Leurs parcours, leurs méthodes, leurs convictions.",
+  // Mention « Nouveau + nom du dernier talent » sous le bouton du hero. false = seulement les photos (Robin, 2026-12-28). Mettre true pour la réafficher.
+  heroNouveau: false,
   // Bandeau qui défile sous le hero : entreprises des talents (ajoutées automatiquement) + celles-ci (interviews à venir, parcours)
   entreprisesEnPlus: ["Zara", "Cofidis", "Croix-Rouge", "Fitness Park"],
   // Bloc « Ce qui les fait avancer » : pictos des tuiles Outils et Contenus (images dans images/logos/).

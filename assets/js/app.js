@@ -99,50 +99,62 @@
   update();
 })();
 
-/* Premier job : fiche rapide à droite + filtre en phrase (contrat, domaine, lieu). */
+/* Jobs : recherche, filtres et affichage par paquets de 20. */
 (function () {
-  'use strict';
   var root = document.querySelector('[data-po]');
   if (!root) return;
   var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-  var rows = $$('[data-po-item]'), dets = $$('.po-d'), sels = $$('select[data-pf]');
+  var form = root.querySelector('.jf'), search = root.querySelector('[data-pq]');
+  if (!form) return;
+  var rows = $$('[data-po-item]'), sels = $$('select[data-pf]'), checks = $$('[data-pc]'), tabs = $$('[data-niv]');
   var count = document.getElementById('po-count'), empty = document.getElementById('po-empty');
-  var desk = window.matchMedia('(min-width: 901px)');
-  var params = new URLSearchParams(location.search);
-  function select(slug) {
-    rows.forEach(function (r) {
-      var on = r.getAttribute('data-slug') === slug, a = r.querySelector('a');
-      r.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-    dets.forEach(function (d) { d.hidden = d.getAttribute('data-slug') !== slug; });
-  }
+  var more = document.getElementById('po-more'), reset = document.getElementById('po-reset');
+  var PAS = 20, params = new URLSearchParams(location.search), niveau = '';
+  // Retour depuis une offre : on retrouve le nombre d'offres déjà affichées
+  var shown = (history.state && history.state.jobs) || PAS;
+  var plain = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
   function apply() {
-    var st = {}, n = 0, first = null, curVisible = false;
-    sels.forEach(function (s) {
-      st[s.getAttribute('data-pf')] = s.value;
-      var v = s.parentNode.querySelector('.pf-v'); if (v) v.textContent = s.options[s.selectedIndex].text;
-    });
+    var u = new URLSearchParams(), words = plain(search.value).split(/\s+/).filter(Boolean), n = 0;
+    if (niveau) u.set('niveau', niveau);
+    sels.forEach(function (s) { if (s.value) u.set(s.getAttribute('data-pf'), s.value); s.parentNode.classList.toggle('on', !!s.value); });
+    checks.forEach(function (c) { if (c.checked) u.set(c.getAttribute('data-pc'), '1'); });
+    var filters = Array.from(u.entries());
     rows.forEach(function (r) {
-      var ok = Object.keys(st).every(function (k) { return !st[k] || r.getAttribute('data-' + k) === st[k]; });
-      r.hidden = !ok;
-      if (ok) { n++; if (!first) first = r.getAttribute('data-slug'); if (r.classList.contains('on')) curVisible = true; }
+      var q = r.getAttribute('data-q');
+      var ok = filters.every(function (f) { return r.getAttribute('data-' + f[0]).split(' ').indexOf(f[1]) > -1; }) &&
+        words.every(function (w) { return q.indexOf(w) > -1; });
+      if (ok) n++;
+      r.hidden = !ok || n > shown;
     });
-    if (!curVisible && first) select(first);
-    if (count) count.textContent = n + ' ' + (n > 1 ? count.getAttribute('data-many') : count.getAttribute('data-one'));
-    if (empty) empty.classList.toggle('hidden', n > 0);
-    var u = new URLSearchParams();
-    Object.keys(st).forEach(function (k) { if (st[k]) u.set(k, st[k]); });
-    try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file:// */ }
+    tabs.forEach(function (b) { var on = b.getAttribute('data-niv') === niveau; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (search.value.trim()) u.set('q', search.value.trim());
+    count.textContent = n + ' ' + (n > 1 ? count.getAttribute('data-many') : count.getAttribute('data-one'));
+    empty.classList.toggle('hidden', n > 0);
+    more.hidden = n <= shown;
+    more.textContent = more.getAttribute('data-txt') + ' (' + (n - shown) + ')';
+    reset.hidden = !String(u);
+    try { history.replaceState({ jobs: shown }, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* file:// */ }
   }
+  function change() { shown = PAS; apply(); }
+  niveau = params.get('niveau') || '';
+  if (!tabs.some(function (b) { return b.getAttribute('data-niv') === niveau; })) niveau = '';
+  search.value = params.get('q') || '';
   sels.forEach(function (s) {
-    var q = params.get(s.getAttribute('data-pf'));
-    if (q) for (var i = 0; i < s.options.length; i++) if (s.options[i].value === q) s.value = q;
-    s.addEventListener('change', apply);
+    // « zone » : ancien nom du filtre de lieu, gardé pour les liens déjà partagés
+    var k = s.getAttribute('data-pf'), q = params.get(k) || (k === 'lieu' && params.get('zone'));
+    s.value = q || ''; if (s.selectedIndex < 0) s.value = '';
+    s.addEventListener('change', change);
   });
-  rows.forEach(function (r) {
-    var a = r.querySelector('a');
-    a.addEventListener('click', function (e) { if (desk.matches) { e.preventDefault(); select(r.getAttribute('data-slug')); } });
-    a.addEventListener('focus', function () { if (desk.matches) select(r.getAttribute('data-slug')); });
+  checks.forEach(function (c) { c.checked = params.get(c.getAttribute('data-pc')) === '1'; c.addEventListener('change', change); });
+  tabs.forEach(function (b) { b.addEventListener('click', function () { niveau = b.getAttribute('data-niv'); change(); }); });
+  search.addEventListener('input', change);
+  form.addEventListener('submit', function (e) { e.preventDefault(); search.blur(); });
+  reset.addEventListener('click', function () { niveau = ''; search.value = ''; sels.forEach(function (s) { s.value = ''; }); checks.forEach(function (c) { c.checked = false; }); change(); search.focus(); });
+  more.addEventListener('click', function () {
+    var first = rows.filter(function (r) { return !r.hidden; }).length;
+    shown += PAS; apply();
+    var next = rows.filter(function (r) { return !r.hidden; })[first];
+    if (next) next.querySelector('a').focus({ preventScroll: true });
   });
   apply();
 })();

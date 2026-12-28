@@ -266,7 +266,7 @@ window.INTERVIEWS = [
     secteur: "Crédit & assurance",
     date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 6,                           // décalé : Chaza est #05 dans le post LinkedIn
+    numero: 4,                           // décalé selon l'ordre des posts LinkedIn (Robin, 2026-12-28)
     featured: true,
     photo: "images/interviews/baptiste-bugnicourt.jpg",
     photos: [],
@@ -412,7 +412,7 @@ window.INTERVIEWS = [
     secteur: "Agence data marketing",
     date: "2026-12-04",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 7,                           // À CONFIRMER par Robin
+    numero: 6, // ordre validé par Robin 2026-12-28
     featured: true,
     photo: "images/interviews/laurine-perris-2.jpg", 
     photos: [],
@@ -460,7 +460,7 @@ window.INTERVIEWS = [
     secteur: "Mode",
     date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 8,                           // À CONFIRMER par Robin
+    numero: 7, // ordre validé par Robin 2026-12-28
     featured: true,
     photo: "images/interviews/fahd-gueddi.jpg", 
     photos: [],
@@ -534,7 +534,7 @@ window.INTERVIEWS = [
     secteur: "Agence data marketing",
     date: "2026-12-07",                  // À CONFIRMER par Robin (date de publication)
     promo: "2026",
-    numero: 9,
+    numero: 8,
     featured: true,
     photo: "images/interviews/enora-guillemot.jpg",
     photos: [],

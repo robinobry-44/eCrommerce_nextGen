@@ -1163,8 +1163,8 @@ a.po-pill:hover{border-color:var(--pink)}
 
 /* Cartes talents : médaillon rond du logo de l'entreprise, à cheval sur le bas droit de la photo */
 .tc .tph{overflow:visible}
-.tc-med{position:absolute;right:16px;bottom:-26px;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 18px -8px #1E1528aa;display:grid;place-items:center;overflow:hidden}
-.tc-med img{width:36px;height:36px;object-fit:contain;display:block}
+.tc-med{position:absolute;right:16px;bottom:-30px;z-index:2;width:62px;height:62px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 8px 18px -8px #1E1528aa;display:grid;place-items:center;overflow:hidden}
+.tc-med img{width:46px;height:46px;object-fit:contain;display:block}
 .tc-med .logo{width:36px;height:36px;border:0;background:none;border-radius:0}
 .tc-med .logo img{width:100%;height:100%;object-fit:contain}
 .tc:has(.tc-med) .tcb{padding-top:18px}

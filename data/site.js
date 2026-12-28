@@ -181,6 +181,7 @@ window.SITE = {
   },
 
   // LOGOS LOCAUX : nom officiel (outil, école ou entreprise) → fichier images/logos/<fichier>.webp. Prioritaires sur les logos récupérés par domaine.
+  logosMedaillon: ["cofidis", "welyft", "sport2000", "inditex"], // versions recentrées (-med.webp) pour les médaillons des cartes talents
   logosLocaux: {
     "Google Analytics": "google-analytics",
     "KEDGE": "kedge",
@@ -192,6 +193,8 @@ window.SITE = {
     "Orange": "orange",
     "Croix-Rouge française": "croix-rouge",
     "Cewe": "cewe",
+    "Sport 2000": "sport2000",
+    "Inditex": "inditex",
     "Decathlon Pro": "decathlon-pro",
     "Welyft": "welyft",
     "IAE de Lille": "iae-lille",

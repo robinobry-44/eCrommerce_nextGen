@@ -426,9 +426,11 @@ function buildSite(SITE, RAW, opts) {
     if (n < 1) return court ? tr("< 1 an d'XP", '< 1 yr exp.') : tr("Moins d'1 an d'expérience", 'Under 1 year of experience');
     return court ? tr(n + (n > 1 ? ' ans' : ' an') + " d'XP", n + ' yr' + (n > 1 ? 's' : '') + ' exp.') : tr(n + (n > 1 ? ' ans' : ' an') + " d'expérience", n + ' year' + (n > 1 ? 's' : '') + ' of experience');
   };
+  const MED = new Set(list(SITE.logosMedaillon)); // logos recentrés pour les médaillons (images/logos/<f>-med.webp)
+  const medLogo = n => { const u = LOCAL_LOGO(n); const f = (u.match(/([^/]+)\.webp$/) || [])[1]; return f && MED.has(f) ? u.replace(/\.webp$/, '-med.webp') : u; };
   const hasCoLogo = p => !!(p.entreprise && !p.entrepriseMasquee && (LOCAL_LOGO(p.entreprise) || LOGOS[norm(canon(p.entreprise))]));
   const cardCo = p => hasCoLogo(p) ? `<small>${esc(p.poste)}</small>` : `<small>${esc(PC(p))}</small>`;
-  const cardMed = p => hasCoLogo(p) ? `<span class="tc-med"><span class="vh">${esc(p.entreprise)}</span>${LOCAL_LOGO(p.entreprise) ? `<img src="${LOCAL_LOGO(p.entreprise)}" alt="" width="40" height="40" loading="lazy">` : logo(p.entreprise, 36, true)}</span>` : '';
+  const cardMed = p => hasCoLogo(p) ? `<span class="tc-med"><span class="vh">${esc(p.entreprise)}</span>${LOCAL_LOGO(p.entreprise) ? `<img src="${medLogo(p.entreprise)}" alt="" width="46" height="46" loading="lazy">` : logo(p.entreprise, 36, true)}</span>` : '';
   function pcard(p, L, h, filterable) {
     h = h || 'h3';
     return `<a class="tc" href="${L(p.path)}"${filterable ? ` data-item data-num="${p.numeroFixe}" data-prenom="${esc(norm(p.prenom || p.nom))}" data-fam="${esc(norm(String(p.nom).slice(String(p.prenom || '').length).trim() || p.nom))}" data-exp="${esc(p.expertises.map(norm).join('|'))}" data-search="${esc(searchText(p))}"` : ''}>` +

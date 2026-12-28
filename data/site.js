@@ -197,6 +197,7 @@ window.SITE = {
     "Welyft": "welyft",
     "Converteo": "converteo",
     "La Cargaison": "la-cargaison",
+    "Boost Conversion": "boost-conversion",
     "IAE de Lille": "iae-lille",
     "Showroomprivé": "showroomprive",
     "Sisley": "sisley",

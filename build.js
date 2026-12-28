@@ -362,7 +362,7 @@ function buildSite(SITE, RAW, opts) {
       list(f.conditions).length ? `<p><strong>${tr('Conditions', 'Terms')}</strong></p><ul>${list(f.conditions).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
       j.avis.length ? j.avis.map(t => `<p>${esc(t)}</p>`).join('') : (j.pourquoi ? `<p>${esc(j.pourquoi)}</p>` : '')].join('');
     const o = { '@type': 'JobPosting', '@id': U(j.path) + '#offre', title: j.titre, description: desc || esc(j.titre), datePosted: j.vuLe, validThrough: (j.expire || addDays(j.vuLe, 60)) + 'T23:59:59+01:00',
-      employmentType: EMPLOI[j.contrat] || ['OTHER'], hiringOrganization: { '@type': 'Organization', name: j.entreprise }, jobLocation: { '@type': 'Place', address: addr }, directApply: false, url: U(j.path), inLanguage: INLANG };
+      employmentType: EMPLOI[j.contrat] || ['OTHER'], hiringOrganization: { '@type': 'Organization', name: /\(via /.test(j.entreprise) ? 'confidential' : j.entreprise }, jobLocation: { '@type': 'Place', address: addr }, directApply: false, url: U(j.path), inLanguage: INLANG };
     if (j.domaine) o.hiringOrganization.sameAs = 'https://www.' + j.domaine.replace(/^www\./, '');
     if (f.debut) o.jobStartDate = f.debut;
     if (xpMin(j.xp)) o.experienceRequirements = { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: xpMin(j.xp) * 12 };

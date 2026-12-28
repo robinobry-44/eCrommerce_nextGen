@@ -1194,3 +1194,11 @@ a.po-pill:hover{border-color:var(--pink)}
 .ip-id{display:grid;gap:5px;justify-items:start}
 .ip-id h3{font-size:18px;text-wrap:wrap}
 .ip-co{font-size:14px;margin-top:3px}
+
+/* Contenus (Ressources) : toutes les cartes à la même hauteur, la couverture d'un livre tient dans la hauteur des visuels ronds (Robin, 2026-12-28) */
+.rwl-grid{grid-auto-rows:1fr}
+.rwl-i{gap:0 18px;align-content:start}
+.rwl-i .insp-x{margin-top:5px;font-size:14px;line-height:1.4}
+.rwl-i>.cover.t-book{justify-self:center;width:auto;height:110px;aspect-ratio:400/520}
+.rwl-i h3{font-size:17px;margin-top:4px;text-wrap:wrap}
+@media(max-width:700px){.rwl-grid{grid-auto-rows:auto}.rwl-i{min-height:132px}.rwl-i>.cover.t-book{height:84px}}

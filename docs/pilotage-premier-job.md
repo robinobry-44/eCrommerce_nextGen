@@ -26,13 +26,13 @@ Les notes de Robin précisent ou corrigent ces décisions.
 ## Étapes d'application
 1. Lire `releves` (le plus récent) et `offres` ; ne prendre que les décisions dont `decisionPour` = date du relevé.
 2. Se placer sur la branche du relevé, à jour avec main ; appliquer les décisions dans data/jobs.js, `majLe` = date du jour.
-3. `node build.js` sans avertissement ; le nombre d'offres publiées sur main ne doit pas diminuer ; chaque `dist/premier-job/<slug>/index.html` existe.
+3. `node build.js` sans avertissement ; le nombre d'offres publiées sur main ne doit pas diminuer ; chaque `dist/jobs/<slug>/index.html` existe.
 4. Commit, push de la branche, fusion dans main, push (« applique mes choix » vaut validation de la publication).
 5. Mettre à jour la page : `appliqueLe` = date du relevé sur chaque offre traitée, statut à jour (offre ajoutée → `ok`, offre archivée → `archivee`, offre retirée → `ecartee`), et sur le relevé `applique: true`, `publie: true`.
 6. Résumer à Robin ce qui a changé sur le site.
 
 ## Trois niveaux d'offres (Robin, 2026-12-16, troisième niveau ajouté le 2026-12-30)
-La page /premier-job/ (menu « Jobs ») classe les offres en trois niveaux, champ `niveau` de data/jobs.js :
+La page /jobs/ (menu « Jobs ») classe les offres en trois niveaux, champ `niveau` de data/jobs.js :
 - **Premier job** : stage, alternance, CDI ou CDD qui demande 0 à 2 ans d'expérience.
 - **Prochain cap** : CDI ou CDD qui demande 2 à 5 ans d'expérience (chargé·e, chef·fe de projet, consultant·e, analyst, specialist).
 - **Expert & lead** (`expert-lead`) : CDI ou CDD qui demande 6 ans d'expérience ou plus, intitulés Senior, Lead ou Head, ou management d'équipe. But : faire venir des profils experts qui pourront découvrir les talents.

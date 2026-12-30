@@ -1,6 +1,6 @@
 /* ==========================================================================
    JOBS — sélection d'offres en 3 niveaux : Premier job (stage, alternance, premier poste), Prochain cap (2-5 ans) et Expert & lead (6 ans et plus, ou management d'équipe).
-   Page : /premier-job/ (et /en/first-job/).
+   Page : /jobs/ (/premier-job/ redirigée le 2026-12-30).
 
    ► RÈGLES
      - Sélection à la main, sans limite de nombre : offres vraiment CRO / analytics / UX / e-commerce, en France et à l'étranger (indiquer le pays dans ville).
@@ -16,7 +16,7 @@
      - xp (facultatif) : expérience demandée, telle qu'écrite dans l'annonce (« 2 à 5 ans »). Affichée sur la fiche, et en JSON-LD (experienceRequirements).
      - outils : noms des outils cités dans l'annonce (liés aux pages Outils du site s'ils existent)
      - majLe : date de la dernière mise à jour de la sélection (affichée sur la page)
-     - PAGE PAR OFFRE (/premier-job/<slug>/) : chaque offre a sa page, générée depuis ces champs. Le texte est rédigé par NextGen, JAMAIS copié de l'annonce.
+     - PAGE PAR OFFRE (/jobs/<slug>/) : chaque offre a sa page, générée depuis ces champs. Le texte est rédigé par NextGen, JAMAIS copié de l'annonce.
          slug : minuscules-tirets, unique, stable (entreprise + intitulé court)
          avis / avisEn : 2 paragraphes (point de vue + éléments clés : contrat, lieu, outils, ce qu'on y apprend)
          conseil / conseilEn : 1 à 2 phrases pour candidater

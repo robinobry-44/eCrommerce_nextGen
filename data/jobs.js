@@ -30,7 +30,7 @@
    ========================================================================== */
 
 window.JOBS = {
-  majLe: "2026-12-28",
+  majLe: "2026-12-30",
   offres: [
     {
       titre: "CRO Analyst Junior",
@@ -2408,6 +2408,76 @@ window.JOBS = {
       conseilEn: "Shop up to the basket on the Spanish version of the site and note three things a local customer would find odd.",
       fiche: {"luLe": "2026-12-28", "missions": ["Développer les ventes du site en Espagne, au Portugal et en Italie.", "Planifier les offres commerciales.", "Rédiger et traduire les fiches produits.", "Optimiser l'acquisition et suivre chiffre d'affaires et conversion."], "profil": ["Expérience en e-commerce et sensibilité commerciale.", "Espagnol et français ; italien et portugais appréciés."], "conditions": ["CDI à Nancy", "Rémunération à confirmer dans l'annonce"]},
       ficheEn: {"luLe": "2026-12-28", "missions": ["Grow the site's sales in Spain, Portugal and Italy.", "Plan commercial offers.", "Write and translate product pages.", "Optimise acquisition and track revenue and conversion."], "profil": ["E-commerce experience and commercial sense.", "Spanish and French; Italian and Portuguese appreciated."], "conditions": ["Permanent contract in Nancy", "Pay to be confirmed in the listing"]}
+    },
+    {
+      titre: "Digital Performance Analyst",
+      entreprise: "Chanel",
+      domaine: "chanel.com",
+      metier: "cro",
+      contrat: "cdi",
+      niveau: "prochain-cap",
+      xp: "5 ans minimum",
+      ville: "Paris (75)",
+      lien: "https://cc.wd3.myworkdayjobs.com/en-US/ChanelCareers/job/Paris/CDI---Digital-Performance-Analyst--H-F-_JOBREQ00119840-1",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Google Analytics 4", "BigQuery", "Looker Studio", "Contentsquare", "Firebase"],
+      pourquoi: "L'analyse web et la roadmap de tests de chanel.com réunies dans un même poste, à l'échelle de l'Europe.",
+      pourquoiEn: "Web analytics and the chanel.com testing roadmap in a single role, across Europe.",
+      slug: "chanel-digital-performance-analyst",
+      avis: ["Dans beaucoup d'entreprises, une personne analyse et une autre teste. Ici, le même poste repère la friction, écrit l'hypothèse, lance le test et chiffre ce qu'il a rapporté. C'est exigeant, et c'est la meilleure façon de voir si une analyse tenait debout.", "Le luxe ajoute une contrainte intéressante : chaque test doit respecter les standards créatifs de la Maison. Le poste demande aussi de travailler avec les marchés européens, en français et en anglais. Éléments clés : CDI à Paris, expérience 5 ans minimum en digital analytics avec une pratique du CRO, date de début, rémunération et télétravail à confirmer dans l'annonce."],
+      avisEn: ["In many companies, one person analyses and another tests. Here, the same role spots the friction, writes the hypothesis, runs the test and quantifies what it brought in. It is demanding, and it is the best way to see whether an analysis held up.", "Luxury adds an interesting constraint: every test has to respect the Maison's creative standards. The role also means working with European markets, in French and English. Key facts: Permanent contract in Paris, at least 5 years of experience in digital analytics with hands-on CRO, start date, pay and remote work to be confirmed in the listing."],
+      conseil: "Choisissez une page de chanel.com et préparez une hypothèse de test qui améliore le parcours sans toucher à l'univers de la marque. Dites aussi comment vous mesureriez le résultat.",
+      conseilEn: "Pick a page on chanel.com and prepare a test hypothesis that improves the journey without touching the brand's world. Say how you would measure the result too.",
+      fiche: {"luLe": "2026-12-30", "equipe": "Équipe Digital Performance Europe, au sein de l'organisation Data & AI.", "missions": ["Analyser les parcours, les tunnels de conversion, les audiences et l'acquisition.", "Construire et prioriser la roadmap d'A/B tests et de personnalisation de chanel.com.", "Piloter les tests du brief à la mise en ligne, puis en interpréter les résultats.", "Créer et maintenir les tableaux de bord des équipes métier.", "Partager les enseignements avec la communauté CRO européenne."], "profil": ["5 ans au moins en digital analytics, avec une pratique du CRO et de l'expérimentation.", "Expérience d'une plateforme d'A/B testing.", "Bonne compréhension du tracking : tag management, data layer, bases de JavaScript.", "Français et anglais."], "conditions": ["CDI à Paris", "Rémunération à confirmer dans l'annonce", "Référence JOBREQ00119840"]},
+      ficheEn: {"luLe": "2026-12-30", "equipe": "Digital Performance Europe team, within the Data & AI organisation.", "missions": ["Analyse journeys, conversion funnels, audiences and acquisition.", "Build and prioritise the chanel.com A/B testing and personalisation roadmap.", "Run tests from brief to launch, then interpret the results.", "Create and maintain dashboards for business teams.", "Share learnings with the European CRO community."], "profil": ["At least 5 years in digital analytics, with hands-on CRO and experimentation.", "Experience with an A/B testing platform.", "Good understanding of tracking: tag management, data layer, basic JavaScript.", "French and English."], "conditions": ["Permanent contract in Paris", "Pay to be confirmed in the listing", "Reference JOBREQ00119840"]}
+    },
+    {
+      titre: "Data Analyst Commercial, Digital Product",
+      entreprise: "Air France",
+      domaine: "airfrance.com",
+      metier: "analytics",
+      contrat: "cdi",
+      salaire: "48 000 à 55 000 € par an",
+      niveau: "prochain-cap",
+      xp: "3 ans (hors stages et alternance)",
+      ville: "Roissy-en-France (95)",
+      lien: "https://www.linkedin.com/jobs/view/4501459630/",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Google Analytics", "SQL", "Power BI", "Optimizely", "Wingify (ex AB Tasty)"],
+      pourquoi: "Des dizaines de millions de visites par mois à analyser, des A/B tests à mener et un salaire affiché.",
+      pourquoiEn: "Tens of millions of visits a month to analyse, A/B tests to run and the salary shown.",
+      slug: "air-france-data-analyst-digital-product",
+      avis: ["Beaucoup d'analystes récupèrent des données que d'autres ont définies. Ici, on suit toute la chaîne : choisir l'indicateur, organiser sa collecte, l'analyser, puis convaincre l'équipe produit d'en faire quelque chose. Les retours clients et les A/B tests complètent les chiffres de navigation.", "L'équipe est commune à Air France et KLM, l'anglais est donc la langue de travail. Éléments clés : CDI à Roissy avec des déplacements occasionnels à Amsterdam, expérience 3 ans hors stages et alternance, prise de poste souhaitée le 4 janvier 2027, 48 000 à 55 000 € brut par an plus une part variable, télétravail possible selon l'organisation de l'équipe."],
+      avisEn: ["Many analysts pick up data that others have defined. Here you follow the whole chain: choosing the metric, organising its collection, analysing it, then convincing the product team to act on it. Customer feedback and A/B tests complete the browsing data.", "The team is shared between Air France and KLM, so English is the working language. Key facts: Permanent contract in Roissy with occasional trips to Amsterdam, 3 years of experience not counting internships and work-study, preferred start date 4 January 2027, €48,000 to €55,000 gross a year plus a variable bonus, remote work possible depending on the team's organisation."],
+      conseil: "Faites une recherche de vol sur le site puis sur l'application, notez une différence de parcours et dites quel indicateur vous regarderiez pour savoir si elle coûte des ventes.",
+      conseilEn: "Search for a flight on the website and then in the app, note one difference in the journey and say which metric you would check to know whether it costs sales.",
+      fiche: {"debut": "4 janvier 2027", "luLe": "2026-12-30", "equipe": "Performance Insights & Analytics, équipe commune à Air France et KLM.", "missions": ["Définir les indicateurs et organiser leur collecte.", "Analyser la navigation sur le site et les applications.", "Identifier, mettre en place et analyser des A/B tests.", "Exploiter les retours clients et les questionnaires en ligne.", "Concevoir des tableaux de bord interactifs."], "profil": ["Formation orientée data, Bac+4 ou plus.", "3 ans comme data analyst, hors stages et alternance.", "Google Analytics, SQL et Power BI indispensables.", "Anglais courant (B2) ; pratique de l'A/B testing et de l'agile appréciée."], "conditions": ["CDI à Roissy, déplacements occasionnels à Amsterdam", "48 000 à 55 000 € brut par an selon profil, plus une part variable jusqu'à 4,5 % (indiqué dans l'annonce)", "Télétravail : possible selon l'organisation de l'équipe"]},
+      ficheEn: {"debut": "4 January 2027", "luLe": "2026-12-30", "equipe": "Performance Insights & Analytics, a team shared between Air France and KLM.", "missions": ["Define metrics and organise their collection.", "Analyse browsing on the website and apps.", "Identify, set up and analyse A/B tests.", "Use customer feedback and online surveys.", "Design interactive dashboards."], "profil": ["Data-oriented degree, four years of higher education or more.", "3 years as a data analyst, not counting internships and work-study.", "Google Analytics, SQL and Power BI essential.", "Fluent English (B2); A/B testing and agile experience appreciated."], "conditions": ["Permanent contract in Roissy, occasional trips to Amsterdam", "€48,000 to €55,000 gross a year depending on profile, plus a variable bonus of up to 4.5% (stated in the listing)", "Remote work: possible depending on the team's organisation"]}
+    },
+    {
+      titre: "Digital Analytics & Tracking Manager",
+      entreprise: "BforBank",
+      domaine: "bforbank.com",
+      metier: "analytics",
+      contrat: "cdi",
+      niveau: "prochain-cap",
+      xp: "Solide expérience en digital analytics (durée non précisée)",
+      ville: "La Défense (92)",
+      lien: "https://www.linkedin.com/jobs/view/4485368942/",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Piano Analytics", "Looker", "Commanders Act", "Adjust", "Campaign Manager 360", "Didomi"],
+      pourquoi: "Tout le chemin de la donnée, du plan de marquage à la recommandation, dans une banque en ligne.",
+      pourquoiEn: "The full path of data, from tagging plan to recommendation, at an online bank.",
+      slug: "bforbank-digital-analytics-tracking-manager",
+      avis: ["Une analyse ne vaut que ce que vaut la donnée derrière. Ce poste tient les deux bouts : garantir que la collecte est juste, sur le site comme dans l'application, puis expliquer ce que les chiffres disent des parcours. Le consentement et la mesure côté serveur font partie du quotidien, deux sujets que peu de postes permettent d'approfondir.", "Malgré l'intitulé, l'annonce demande de convaincre sans lien hiérarchique et ne mentionne pas d'équipe à encadrer. Éléments clés : CDI à La Défense, solide expérience en digital analytics et tracking (durée non précisée), date de début, rémunération et télétravail à confirmer dans l'annonce."],
+      avisEn: ["An analysis is only worth the data behind it. This role holds both ends: making sure collection is right, on the website and in the app, then explaining what the numbers say about journeys. Consent and server-side measurement are part of daily work, two topics few roles let you explore in depth.", "Despite the title, the listing asks for convincing people without line authority and mentions no team to manage. Key facts: Permanent contract in La Défense, solid experience in digital analytics and tracking (length not stated), start date, pay and remote work to be confirmed in the listing."],
+      conseil: "Racontez une fois où un chiffre était faux : comment vous l'avez vu, d'où venait l'erreur et ce que vous avez mis en place pour qu'elle ne revienne pas.",
+      conseilEn: "Tell the story of a time a number was wrong: how you noticed, where the error came from and what you put in place so it would not come back.",
+      fiche: {"luLe": "2026-12-30", "equipe": "Équipe Marketing Growth de BforBank.", "missions": ["Définir les indicateurs et analyser les parcours web et application.", "Faire évoluer les plans de marquage et administrer le tag management.", "Contrôler la qualité et la continuité de la collecte.", "Contribuer aux tableaux de bord, au CRO et à l'A/B testing.", "Piloter la mesure média, l'attribution et le consentement."], "profil": ["Solide expérience en digital analytics, tracking et mesure de la performance.", "Connaissance de plusieurs outils : web analytics, SQL et BI, tag management, mesure d'application, média, consentement.", "Capacité à rendre simples des sujets de mesure complexes."], "conditions": ["CDI à La Défense", "Rémunération à confirmer dans l'annonce", "25 jours de congés et 15 jours de RTT"]},
+      ficheEn: {"luLe": "2026-12-30", "equipe": "BforBank's Marketing Growth team.", "missions": ["Define metrics and analyse web and app journeys.", "Develop tagging plans and administer tag management.", "Check the quality and continuity of data collection.", "Contribute to dashboards, CRO and A/B testing.", "Lead media measurement, attribution and consent."], "profil": ["Solid experience in digital analytics, tracking and performance measurement.", "Knowledge of several tools: web analytics, SQL and BI, tag management, app measurement, media, consent.", "Ability to make complex measurement topics simple."], "conditions": ["Permanent contract in La Défense", "Pay to be confirmed in the listing", "25 days of leave and 15 additional rest days (RTT)"]}
     }
   ]
 };

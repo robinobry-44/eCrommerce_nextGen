@@ -2482,6 +2482,7 @@ window.JOBS = {
     {
       titre: "UX/UI Designer",
       entreprise: "The Editorialist",
+      domaine: "the-editorialist.com",
       metier: "ux",
       contrat: "cdi",
       salaire: "45 000 à 50 000 € par an",

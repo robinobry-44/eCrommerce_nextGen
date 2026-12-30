@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JOBS — sélection d'offres en 2 niveaux : Premier job (stage, alternance, premier poste) et Prochain cap (2-5 ans).
+   JOBS — sélection d'offres en 3 niveaux : Premier job (stage, alternance, premier poste), Prochain cap (2-5 ans) et Expert & lead (6 ans et plus, ou management d'équipe).
    Page : /premier-job/ (et /en/first-job/).
 
    ► RÈGLES
@@ -8,10 +8,10 @@
        La candidature se fait sur l'annonce d'origine (lien).
      - expire (AAAA-MM-JJ) : date indicative (~6 semaines après vuLe) pour revérifier l'offre. Elle n'archive rien : une offre dont la date est passée reste active.
      - archivee: true : uniquement si l'annonce est indiquée comme pourvue ou a disparu des sites. Jamais pour une autre raison (ni date passée, ni manque de place, ni page illisible). On ne supprime jamais une offre (SEO/GEO) : elle reste sur la page avec un badge.
-     - metier : "cro" · "analytics" · "ux" · "ecommerce"
-     - contrat : "stage" · "alternance" · "cdi" · "cdd"
-     - niveau (facultatif) : "premier-job" (stage, alternance, CDI 0-2 ans) · "prochain-cap" (CDI/CDD 2-5 ans). Déduit si absent :
-         stage/alternance → premier-job ; sinon prochain-cap si xp commence par 2 ou plus. Responsable, Head, Lead, Senior, management d'équipe = exclus.
+     - metier : "cro" · "analytics" · "ux" · "ecommerce" · "conseil" (commercial et conseil client, seulement chez un acteur du CRO)
+     - contrat : "stage" · "alternance" · "cdi" · "cdd" · "temps-plein" (si l'annonce ne précise pas CDI ou CDD)
+     - niveau (facultatif) : "premier-job" (stage, alternance, CDI 0-2 ans) · "prochain-cap" (CDI/CDD 2-5 ans) · "expert-lead" (6 ans et plus, Senior, Lead, Head, management d'équipe ; ouvert par Robin le 2026-12-30). Déduit si absent :
+         stage/alternance → premier-job ; sinon prochain-cap si xp commence par 2 à 5, expert-lead à partir de 6.
      - salaire (facultatif) : salaire, fourchette ou gratification indiqués dans l'annonce, tels quels. Affiché dans le bloc de droite (Robin, 2026-12-16).
      - xp (facultatif) : expérience demandée, telle qu'écrite dans l'annonce (« 2 à 5 ans »). Affichée sur la fiche, et en JSON-LD (experienceRequirements).
      - outils : noms des outils cités dans l'annonce (liés aux pages Outils du site s'ils existent)
@@ -2503,6 +2503,121 @@ window.JOBS = {
       conseilEn: "A case study with a portfolio presentation is planned: open with an editorial project (media, newsletter or long format) and show what you measured after launch.",
       fiche: {"luLe": "2026-12-30", "equipe": "Studio créatif, avec les graphistes, les directeurs artistiques et les responsables éditoriaux.", "missions": ["Animer les ateliers UX et présenter les maquettes aux clients.", "Réaliser des audits, définir l'architecture de l'information et les parcours de lecture.", "Concevoir les interfaces de sites, médias de marque, newsletters et formats longs.", "Bâtir les design systems des clients.", "Contrôler la qualité, l'accessibilité (RGAA) et suivre l'intégration."], "profil": ["4 à 7 ans en UX/UI, idéalement en partie en agence ou en studio.", "Portfolio avec au moins un projet éditorial ou narratif.", "Figma et design systems maîtrisés, notions de CMS, HTML et CSS.", "Usage quotidien d'outils d'IA appliqués au design.", "Français et anglais professionnel."], "conditions": ["CDI à Paris, statut cadre", "45 000 à 50 000 € brut par an selon profil (indiqué dans l'annonce)", "Télétravail : organisation hybride"]},
       ficheEn: {"luLe": "2026-12-30", "equipe": "Creative studio, with graphic designers, art directors and editorial leads.", "missions": ["Run UX workshops and present mock-ups to clients.", "Carry out audits, define information architecture and reading journeys.", "Design interfaces for websites, brand media, newsletters and long formats.", "Build clients' design systems.", "Check quality and accessibility (RGAA) and follow integration."], "profil": ["4 to 7 years in UX/UI, ideally partly in an agency or studio.", "Portfolio with at least one editorial or narrative project.", "Proficiency in Figma and design systems, basic CMS, HTML and CSS.", "Daily use of AI tools applied to design.", "French and professional English."], "conditions": ["Permanent contract in Paris, executive status (cadre)", "€45,000 to €50,000 gross a year depending on profile (stated in the listing)", "Remote work: hybrid organisation"]}
+    },
+    {
+      titre: "Expert Solutions CRO & Customer Experience",
+      entreprise: "Crédit Agricole Business Digital",
+      domaine: "credit-agricole.fr",
+      metier: "cro",
+      contrat: "cdi",
+      niveau: "expert-lead",
+      xp: "8 ans minimum",
+      ville: "Paris (75)",
+      lien: "https://cabusinessdigital.teamtailor.com/jobs/8441725-expert-solutions-cro-customer-experience-h-f",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: [],
+      pourquoi: "Choisir et faire évoluer les outils de CRO, d'A/B testing et d'analyse de parcours au service de 39 Caisses régionales.",
+      pourquoiEn: "Choosing and developing the CRO, A/B testing and journey analytics tools that serve 39 regional banks.",
+      slug: "credit-agricole-business-digital-expert-solutions-cro",
+      avis: ["Dans une grande organisation, un programme CRO dépend autant de ses outils et de ses règles communes que de ses idées de tests. C'est l'objet de ce poste : fixer la vision, comparer les solutions du marché et faire en sorte que les équipes sachent s'en servir. Les analyses du quotidien restent chez le Service Parcours, avec qui tout se construit.", "C'est un rôle d'influence plus que d'exécution, avec une communauté d'experts à animer et des éditeurs à challenger. Éléments clés : CDI à Paris, expérience 8 ans minimum en CRO, customer experience, UX analytics ou solutions digitales, organisation hybride, date de début et rémunération à confirmer dans l'annonce."],
+      avisEn: ["In a large organisation, a CRO programme depends on its tools and shared rules as much as on its test ideas. That is what this role is about: setting the vision, comparing the solutions on the market and making sure teams know how to use them. Day-to-day analysis stays with the journeys team, with whom everything is built.", "It is a role of influence more than execution, with a community of experts to lead and vendors to challenge. Key facts: Permanent contract in Paris, at least 8 years of experience in CRO, customer experience, UX analytics or digital solutions, hybrid organisation, start date and pay to be confirmed in the listing."],
+      conseil: "Préparez le récit d'un choix d'outil que vous avez porté : le besoin de départ, les options écartées, et ce que les équipes en faisaient un an plus tard.",
+      conseilEn: "Prepare the story of a tool choice you led: the initial need, the options you ruled out, and what teams were doing with it a year later.",
+      fiche: {"luLe":"2026-12-30","equipe":"Direction Outils MarTech & Parcours e-Business, avec la Responsable CRO/CX/UI.","missions":["Définir la vision et la roadmap des solutions CRO et Customer Experience.","Mener les études d'opportunité et comparer les outils du marché.","Traduire les besoins des équipes Parcours en évolutions concrètes.","Accompagner les utilisateurs et diffuser les bonnes pratiques.","Piloter la relation avec les éditeurs et partenaires."],"profil":["8 ans au moins en CRO, customer experience, UX analytics ou solutions digitales.","Maîtrise des solutions de CRO, d'A/B testing, d'analyse de parcours et de voix du client.","Capacité à construire une roadmap et à convaincre en transverse.","Formation Bac+5."],"conditions":["CDI à Paris","Rémunération à confirmer dans l'annonce","Télétravail : organisation hybride"]},
+      ficheEn: {"luLe":"2026-12-30","equipe":"MarTech Tools & e-Business Journeys department, with the CRO/CX/UI manager.","missions":["Set the vision and roadmap for CRO and Customer Experience solutions.","Run opportunity studies and compare tools on the market.","Turn the needs of the journeys teams into concrete developments.","Support users and spread good practice.","Manage relationships with vendors and partners."],"profil":["At least 8 years in CRO, customer experience, UX analytics or digital solutions.","Command of CRO, A/B testing, journey analytics and voice-of-customer solutions.","Ability to build a roadmap and convince across teams.","Master's level degree."],"conditions":["Permanent contract in Paris","Pay to be confirmed in the listing","Remote work: hybrid organisation"]}
+    },
+    {
+      titre: "Lead Digital Experience & Analytics",
+      entreprise: "BforBank",
+      domaine: "bforbank.com",
+      metier: "analytics",
+      contrat: "cdi",
+      niveau: "expert-lead",
+      xp: "11 ans et plus",
+      ville: "La Défense (92)",
+      lien: "https://www.linkedin.com/jobs/view/4487287633/",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Piano Analytics", "Didomi", "Adjust", "Commanders Act", "Prismic"],
+      pourquoi: "Le site, les contenus, la data et le CRO d'une banque en ligne réunis sous une même responsabilité.",
+      pourquoiEn: "The website, content, data and CRO of an online bank brought together under one role.",
+      slug: "bforbank-lead-digital-experience-analytics",
+      avis: ["Souvent, le site appartient à une équipe, la mesure à une autre, et l'optimisation se perd entre les deux. BforBank réunit ici la squad web et l'équipe Digital Analytics sous un même pilotage. La personne qui décide de la page en lit aussi les résultats, ce qui raccourcit beaucoup de débats.", "Le poste comprend de l'encadrement, de la stratégie SEO et GEO, et l'installation d'une culture de test. Éléments clés : CDI à La Défense, expérience 11 ans et plus, management d'équipe, date de début, rémunération et télétravail à confirmer dans l'annonce."],
+      avisEn: ["The website often belongs to one team, measurement to another, and optimisation gets lost in between. Here BforBank brings the web squad and the Digital Analytics team under the same lead. Whoever decides on the page also reads its results, which shortens many debates.", "The role includes people management, SEO and GEO strategy, and building a testing culture. Key facts: Permanent contract in La Défense, 11 years of experience or more, team management, start date, pay and remote work to be confirmed in the listing."],
+      conseil: "Parcourez le site public de BforBank comme un futur client et proposez trois priorités : une pour l'expérience, une pour la mesure, une pour le test.",
+      conseilEn: "Go through BforBank's public website as a future customer and suggest three priorities: one for the experience, one for measurement, one for testing.",
+      fiche: {"luLe":"2026-12-30","equipe":"Direction Marketing : pilotage de la squad Web et management de l'équipe Digital Analytics.","missions":["Piloter l'expérience digitale et les contenus marketing du site, de l'espace client et de l'application.","Porter la roadmap Digital Experience.","Définir la stratégie de visibilité SEO et GEO.","Manager l'équipe Digital Analytics et améliorer la mesure web et mobile.","Installer une culture CRO et test & learn, avec l'appui de l'IA."],"profil":["11 ans d'expérience et plus.","Parcours en digital experience, web product management, growth, e-commerce ou web marketing.","Maîtrise du digital analytics, du tracking, du consentement et de l'attribution.","Expérience du management d'équipe."],"conditions":["CDI à La Défense, poste avec management","Rémunération à confirmer dans l'annonce","25 jours de congés et 15 jours de RTT"]},
+      ficheEn: {"luLe":"2026-12-30","equipe":"Marketing department: leads the Web squad and manages the Digital Analytics team.","missions":["Lead the digital experience and marketing content of the website, customer area and app.","Own the Digital Experience roadmap.","Define the SEO and GEO visibility strategy.","Manage the Digital Analytics team and improve web and mobile measurement.","Build a CRO and test & learn culture, with the help of AI."],"profil":["11 years of experience or more.","Background in digital experience, web product management, growth, e-commerce or web marketing.","Command of digital analytics, tracking, consent and attribution.","Experience managing a team."],"conditions":["Permanent contract in La Défense, with people management","Pay to be confirmed in the listing","25 days of leave and 15 additional rest days (RTT)"]}
+    },
+    {
+      titre: "E-Commerce Manager",
+      entreprise: "Polène",
+      domaine: "polene-paris.com",
+      metier: "ecommerce",
+      contrat: "temps-plein",
+      niveau: "expert-lead",
+      xp: "7 ans minimum",
+      ville: "Paris (75)",
+      lien: "https://jobs.ashbyhq.com/polene-paris/0bc3ae7d-92a5-4027-bf80-d9298ef174b8",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: [],
+      pourquoi: "Le site comme première boutique d'une Maison de maroquinerie, avec une roadmap d'A/B tests à piloter.",
+      pourquoiEn: "The website as the first store of a leather goods house, with an A/B testing roadmap to run.",
+      slug: "polene-e-commerce-manager",
+      avis: ["Une marque désirable peut abîmer son image en voulant convertir trop fort. Tout l'intérêt du poste est là : faire progresser le panier moyen et le taux de conversion sans que le site cesse de ressembler à la Maison. Merchandising, contenus, UX et tests passent par la même personne.", "Le poste comprend une équipe à manager et à structurer. Éléments clés : temps plein à Paris (type de contrat à confirmer dans l'annonce), expérience 7 ans minimum en e-commerce ou digital, 100 % en présentiel, anglais courant, date de début et rémunération à confirmer."],
+      avisEn: ["A desirable brand can damage its image by pushing too hard to convert. That is what makes this role interesting: growing average basket and conversion rate while the website keeps feeling like the house. Merchandising, content, UX and testing all go through the same person.", "The role includes a team to manage and structure. Key facts: Full-time in Paris (contract type to be confirmed in the listing), at least 7 years of experience in e-commerce or digital, 100% on site, fluent English, start date and pay to be confirmed."],
+      conseil: "Choisissez une page catégorie du site de Polène et expliquez ce que vous testeriez, puis ce que vous refuseriez de tester pour protéger la marque.",
+      conseilEn: "Pick a category page on the Polène website and explain what you would test, then what you would refuse to test to protect the brand.",
+      fiche: {"luLe":"2026-12-30","equipe":"Rattachement au Digital Director, avec une équipe dédiée à manager.","missions":["Piloter la stratégie e-commerce, le chiffre d'affaires et la rentabilité du canal.","Superviser la plateforme, l'UX et la roadmap technique.","Piloter la roadmap d'A/B tests.","Orchestrer le merchandising et les contenus du site.","Manager et structurer l'équipe e-commerce."],"profil":["7 ans au moins en e-commerce ou en digital, dans un environnement international en croissance.","Maîtrise des CMS et des outils d'analytics.","Pratique du parcours client, de l'UX et de l'A/B testing.","Anglais courant."],"conditions":["Temps plein à Paris, statut cadre au forfait jours (type de contrat à confirmer dans l'annonce)","Rémunération à confirmer dans l'annonce","100 % en présentiel"]},
+      ficheEn: {"luLe":"2026-12-30","equipe":"Reports to the Digital Director, with a dedicated team to manage.","missions":["Lead e-commerce strategy, revenue and profitability of the channel.","Oversee the platform, UX and technical roadmap.","Run the A/B testing roadmap.","Orchestrate the website's merchandising and content.","Manage and structure the e-commerce team."],"profil":["At least 7 years in e-commerce or digital, in a growing international environment.","Command of CMS and analytics tools.","Hands-on customer journey, UX and A/B testing.","Fluent English."],"conditions":["Full-time in Paris, executive status with annual working days (contract type to be confirmed in the listing)","Pay to be confirmed in the listing","100% on site"]}
+    },
+    {
+      titre: "Senior UX/UI Designer",
+      entreprise: "Kering",
+      domaine: "kering.com",
+      metier: "ux",
+      contrat: "cdi",
+      niveau: "expert-lead",
+      xp: "6 à 8 ans",
+      ville: "Paris (75)",
+      lien: "https://www.hellowork.com/fr-fr/emplois/86650820.html",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Figma"],
+      pourquoi: "Un design system partagé et quatre Maisons à faire vivre en ligne : Saint Laurent, Bottega Veneta, Balenciaga et McQueen.",
+      pourquoiEn: "One shared design system and four houses to bring to life online: Saint Laurent, Bottega Veneta, Balenciaga and McQueen.",
+      slug: "kering-senior-ux-ui-designer",
+      avis: ["Quatre Maisons, quatre identités, un socle commun. Le poste oblige à décider ce qui doit être partagé (un tunnel de commande, un filtre) et ce qui doit rester propre à chaque marque. C'est un exercice de design system rarement aussi exigeant, avec des tests utilisateurs et des A/B tests pour trancher.", "Le poste prévoit aussi d'animer les revues de design et d'accompagner d'autres designers. Éléments clés : CDI à Paris, expérience 6 à 8 ans, début le 19 avril 2027, anglais demandé, rémunération et télétravail à confirmer dans l'annonce."],
+      avisEn: ["Four houses, four identities, one common base. The role means deciding what should be shared (a checkout, a filter) and what should stay specific to each brand. Few design system exercises are this demanding, with user tests and A/B tests to settle questions.", "The role also involves leading design reviews and supporting other designers. Key facts: Permanent contract in Paris, 6 to 8 years of experience, starting 19 April 2027, English required, pay and remote work to be confirmed in the listing."],
+      conseil: "Comparez la même étape, par exemple la fiche produit, sur deux des quatre sites et montrez ce que vous mettriez en commun et ce que vous laisseriez différent.",
+      conseilEn: "Compare the same step, such as the product page, on two of the four websites and show what you would share and what you would keep different.",
+      fiche: {"debut":"19 avril 2027","luLe":"2026-12-30","equipe":"Équipe Ecommerce Product, rattachement au Head of Product, E-commerce.","missions":["Concevoir le parcours e-commerce de bout en bout pour quatre Maisons.","Livrer des interfaces haute fidélité pour ordinateur et mobile.","Faire évoluer le design system multi-marques.","Conduire recherches qualitatives et tests d'utilisabilité, exploiter analytics et A/B tests.","Animer les revues de design et accompagner d'autres designers."],"profil":["6 à 8 ans en UX/UI ou design produit, idéalement en e-commerce.","Figma à un niveau avancé et expérience d'un design system.","Accessibilité (WCAG 2.2 AA) intégrée dès la conception.","Anglais maîtrisé, français apprécié."],"conditions":["CDI à Paris","Rémunération à confirmer dans l'annonce"]},
+      ficheEn: {"debut":"19 April 2027","luLe":"2026-12-30","equipe":"Ecommerce Product team, reporting to the Head of Product, E-commerce.","missions":["Design the end-to-end e-commerce journey for four houses.","Deliver high-fidelity interfaces for desktop and mobile.","Develop the multi-brand design system.","Run qualitative research and usability tests, use analytics and A/B tests.","Lead design reviews and support other designers."],"profil":["6 to 8 years in UX/UI or product design, ideally in e-commerce.","Advanced Figma and design system experience.","Accessibility (WCAG 2.2 AA) built in from the start.","Fluent English, French appreciated."],"conditions":["Permanent contract in Paris","Pay to be confirmed in the listing"]}
+    },
+    {
+      titre: "Sales / Account Manager",
+      entreprise: "Welyft",
+      domaine: "welyft.com",
+      metier: "conseil",
+      contrat: "cdi",
+      niveau: "prochain-cap",
+      xp: "3 à 5 ans",
+      ville: "Paris (75)",
+      lien: "https://www.welyft.com/offres-demploi/h-f-sales-account-manager-cdi",
+      vuLe: "2026-12-30",
+      expire: "2027-02-10",
+      outils: ["Pipedrive", "HubSpot"],
+      pourquoi: "Un poste commercial au cœur du CRO : comprendre les enjeux d'une marque avant de lui proposer un programme de tests.",
+      pourquoiEn: "A sales role at the heart of CRO: understanding a brand's challenges before offering it a testing programme.",
+      slug: "welyft-sales-account-manager",
+      avis: ["On entre souvent dans le CRO par la data ou l'UX, plus rarement par la relation client. Ce poste ouvre cette porte : auditer les besoins d'une direction e-commerce, construire la recommandation avec les consultants, puis rester l'interlocuteur du client après la signature.", "Une bonne culture du trafic, de la conversion et de l'UX est demandée pour être crédible face à des experts. Éléments clés : CDI à Paris, expérience 3 à 5 ans dans un rôle commercial ou de gestion de clientèle, démarrage dès que possible, fixe et variable (montants à confirmer dans l'annonce), télétravail 2 jours par semaine."],
+      avisEn: ["People often enter CRO through data or UX, more rarely through client relationships. This role opens that door: auditing the needs of an e-commerce team, building the recommendation with the consultants, then staying the client's contact after signing.", "A good grasp of traffic, conversion and UX is required to be credible with experts. Key facts: Permanent contract in Paris, 3 to 5 years of experience in a sales or client management role, starting as soon as possible, fixed and variable pay (amounts to be confirmed in the listing), remote work 2 days a week."],
+      conseil: "Un jeu de rôle commercial est prévu : choisissez une marque, repérez une friction sur son site et entraînez-vous à en parler par des questions plutôt que par un argumentaire.",
+      conseilEn: "A sales role play is planned: pick a brand, spot a friction on its website and practise raising it through questions rather than a pitch.",
+      fiche: {"debut":"dès que possible","luLe":"2026-12-30","equipe":"Travail direct avec Clément, cofondateur de Welyft, et avec les consultants data et CRO.","missions":["Identifier les marques à fort potentiel et approcher leurs décideurs.","Auditer les besoins et construire la recommandation avec les experts.","Mener les négociations jusqu'à la signature.","Suivre les clients et animer des points stratégiques trimestriels.","Participer aux événements et aux partenariats technologiques."],"profil":["3 à 5 ans dans un rôle commercial ou de gestion de clientèle, idéalement en agence, conseil ou ESN.","Approche de vente consultative.","Bonne culture digitale : trafic, conversion, UX, data.","Une seconde langue est un atout."],"conditions":["CDI à Paris","Fixe et variable non plafonné (montants à confirmer dans l'annonce)","Télétravail : 2 jours par semaine"]},
+      ficheEn: {"debut":"as soon as possible","luLe":"2026-12-30","equipe":"Working directly with Clément, co-founder of Welyft, and with the data and CRO consultants.","missions":["Identify high-potential brands and approach their decision-makers.","Audit needs and build the recommendation with the experts.","Lead negotiations through to signing.","Follow clients and run quarterly strategic reviews.","Take part in events and technology partnerships."],"profil":["3 to 5 years in a sales or client management role, ideally in an agency, consulting or IT services.","Consultative sales approach.","Good digital knowledge: traffic, conversion, UX, data.","A second language is an asset."],"conditions":["Permanent contract in Paris","Fixed and uncapped variable pay (amounts to be confirmed in the listing)","Remote work: 2 days a week"]}
     }
   ]
 };

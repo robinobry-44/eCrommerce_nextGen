@@ -721,26 +721,6 @@ window.JOBS = {
       ficheEn: {"luLe": "2026-12-28", "equipe": "Reporting to the e-commerce project manager.", "debut": "January 2027", "missions": ["Maintain the catalogue: product pages, keywords and new products.", "Follow marketplaces daily: orders, stock, Buy Box and reviews.", "Prepare promotions and the opening of new platforms.", "Produce the monthly sales report and watch competitors."], "profil": ["Master's level in business, e-commerce or digital marketing.", "Comfortable with Excel (pivot tables, lookups) and fluent English.", "A first experience or knowledge of Amazon is appreciated."], "conditions": ["Internship in Les Pennes-Mirabeau", "Length: 6 months", "Start: January 2027", "Pay to be confirmed in the listing"]}
     },
     {
-      titre: "Alternance Assistant·e E-commerce (BTS MCO)",
-      entreprise: "Employeur non communiqué (via Aurlom)",
-      metier: "ecommerce",
-      contrat: "alternance",
-      ville: "Lille (59)",
-      lien: "https://www.hellowork.com/fr-fr/emplois/84933437.html",
-      vuLe: "2026-12-28",
-      expire: "2027-02-08",
-      outils: [],
-      pourquoi: "Un poste d'assistant·e e-commerce en alternance, entre l'entreprise et la formation BTS. Vous apprendrez les gestes de base d'un site marchand : mise en ligne des produits, suivi des commandes, animation du catalogue. C'est une première étape concrète pour construire un parcours dans l'e-commerce.",
-      pourquoiEn: "A work-study e-commerce assistant role, between the company and the BTS course. You will learn the basics of an online shop: publishing products, following orders, running the catalogue. A concrete first step towards an e-commerce career.",
-      slug: "aurlom-alternance-assistant-ecommerce-lille",
-      avis: ["Les offres e-commerce accessibles avec le bac sont rares : la plupart visent un Bac+3 ou un Bac+5. Celle-ci associe un BTS Management commercial opérationnel et la vie d'un site marchand, des produits aux commandes, jusqu'à la lecture des performances en ligne.", "L'annonce est publiée par le centre de formation Aurlom : l'entreprise d'accueil n'est pas nommée, c'est la première question à poser. Éléments clés : Alternance à Lille, durée 2 ans, début rentrée 2027, rémunération à confirmer dans l'annonce."],
-      avisEn: ["E-commerce openings accessible with a secondary school diploma are rare: most target a Bachelor's or Master's level. This one combines a two-year commercial management diploma with the life of an online shop, from products to orders and reading online performance.", "The listing is published by the training centre Aurlom: the host company is not named, so that is the first question to ask. Key facts: Work-study contract in Lille, length 2 years, start autumn 2027, pay to be confirmed in the listing."],
-      conseil: "Demandez le nom de l'entreprise d'accueil et le type de site avant de vous engager, et préparez l'exemple d'un achat en ligne qui vous a marqué, en bien ou en mal.",
-      conseilEn: "Ask for the name of the host company and the type of site before committing, and prepare an example of an online purchase that struck you, for better or worse.",
-      fiche: {"luLe": "2026-12-28", "equipe": "Offre diffusée par le centre de formation Aurlom pour une entreprise partenaire.", "debut": "rentrée 2027", "missions": ["Gérer les produits du site.", "Suivre les commandes des clients.", "Participer aux offres et promotions en ligne.", "Regarder les performances du site et contribuer à l'expérience client."], "profil": ["Bac obtenu ou en cours.", "Goût du commerce et de la relation client, organisation, aisance avec les chiffres.", "Aucune expérience demandée."], "conditions": ["Alternance à Lille", "Durée : 2 ans", "Début : rentrée 2027", "Rémunération à confirmer dans l'annonce"]},
-      ficheEn: {"luLe": "2026-12-28", "equipe": "Listing published by the training centre Aurlom for a partner company.", "debut": "autumn 2027", "missions": ["Manage the products on the site.", "Follow customer orders.", "Contribute to online offers and promotions.", "Look at site performance and contribute to the customer experience."], "profil": ["Secondary school diploma obtained or in progress.", "Taste for retail and customer relations, organisation, ease with numbers.", "No experience required."], "conditions": ["Work-study contract in Lille", "Length: 2 years", "Start: autumn 2027", "Pay to be confirmed in the listing"]}
-    },
-    {
       titre: "E-Merchandiser Intern (février 2027)",
       entreprise: "Balenciaga",
       domaine: "balenciaga.com",

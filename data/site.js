@@ -239,7 +239,8 @@ window.SITE = {
     "Maison Kome": "maison-kome",
     "Yellow Korner": "yellow-korner",
     "Teract": "teract",
-    "Snvintage": "snvintage"
+    "Snvintage": "snvintage",
+    "Ensemble": "ensemble"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

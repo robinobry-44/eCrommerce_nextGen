@@ -23,6 +23,8 @@ Les notes de Robin précisent ou corrigent ces décisions.
 - Ne jamais supprimer de data/jobs.js une offre déjà publiée sur main. Seules les offres proposées et pas encore publiées peuvent être retirées de la branche.
 - Archiver uniquement sur décision de Robin ou preuve explicite (pourvue, fermée, disparue).
 
+- Données structurées (Google Offres d'emploi) : relever dans l'annonce la rue, le code postal ou l'arrondissement, et le salaire fourni par l'employeur, puis remplir `rue`, `codePostal` et `remuneration` (règles en tête de data/jobs.js). Ne rien compléter si l'annonce ne le dit pas : les alertes Search Console correspondantes sont non critiques.
+
 ## Étapes d'application
 1. Lire `releves` (le plus récent) et `offres` ; ne prendre que les décisions dont `decisionPour` = date du relevé.
 2. Se placer sur la branche du relevé, à jour avec main ; appliquer les décisions dans data/jobs.js, `majLe` = date du jour.

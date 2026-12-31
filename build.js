@@ -338,7 +338,7 @@ function buildSite(SITE, RAW, opts) {
     return true;
   }).map(j => {
     const slug = has(j.slug) ? slugify(j.slug) : slugify((j.entreprise || '') + ' ' + j.titre);
-    return { slug, path: 'jobs/' + slug + '/', archivee: !!j.archivee, titre: j.titre, entreprise: j.entreprise || '', metier: norm(j.metier), contrat: norm(j.contrat), ville: j.ville || '', lien: j.lien, domaine: j.domaine || '', vuLe: /^\d{4}-\d{2}-\d{2}$/.test(j.vuLe || '') ? j.vuLe : '', expire: /^\d{4}-\d{2}-\d{2}$/.test(j.expire || '') ? j.expire : '', outils: list(j.outils).map(canon),
+    return { slug, path: 'jobs/' + slug + '/', archivee: !!j.archivee, titre: j.titre, entreprise: j.entreprise || '', metier: norm(j.metier), contrat: norm(j.contrat), ville: j.ville || '', rue: String(j.rue || '').trim(), codePostal: String(j.codePostal || '').trim(), remuneration: j.remuneration || null, lien: j.lien, domaine: j.domaine || '', vuLe: /^\d{4}-\d{2}-\d{2}$/.test(j.vuLe || '') ? j.vuLe : '', expire: /^\d{4}-\d{2}-\d{2}$/.test(j.expire || '') ? j.expire : '', outils: list(j.outils).map(canon),
       xp: String(j.xp || '').trim(), salaire: String(j.salaire || '').trim(), niveau: NIVEAUX[norm(j.niveau)] ? norm(j.niveau) : (/^(stage|alternance)$/.test(norm(j.contrat)) || xpMin(j.xp) < 2 ? 'premier-job' : xpMin(j.xp) < 6 ? 'prochain-cap' : 'expert-lead'),
       pourquoi: ENG ? (j.pourquoiEn || j.pourquoi || '') : (j.pourquoi || ''),
       fiche: (ENG ? (j.ficheEn || j.fiche) : j.fiche) || null, avis: list(ENG ? (j.avisEn || j.avis) : j.avis), conseil: ENG ? (j.conseilEn || j.conseil || '') : (j.conseil || ''),
@@ -348,15 +348,21 @@ function buildSite(SITE, RAW, opts) {
   const JOBS = JOBS_TOUTES.filter(j => !j.archivee);
   // Données structurées JobPosting (offres en cours seulement) : texte rédigé par NextGen, candidature sur l'annonce d'origine
   const EMPLOI = { stage: ['INTERN'], alternance: ['INTERN'], cdi: ['FULL_TIME'], cdd: ['TEMPORARY'], 'temps-plein': ['FULL_TIME'] };
-  const PAYS = { espagne: 'ES', italie: 'IT', belgique: 'BE', suisse: 'CH', allemagne: 'DE', 'royaume-uni': 'GB', luxembourg: 'LU' };
+  const PAYS = { espagne: 'ES', italie: 'IT', belgique: 'BE', suisse: 'CH', allemagne: 'DE', 'royaume-uni': 'GB', luxembourg: 'LU', monaco: 'MC' };
+  // Communes à code postal unique (source : base des codes postaux DGFiP / INSEE). Les villes à plusieurs codes (Paris, Lille, Nancy…) n'y figurent pas : champ codePostal de l'offre.
+  const CODES_POSTAUX = { 'Anais (16)': '16560', 'Boulogne-Billancourt (92)': '92100', 'Colombes (92)': '92700', 'Courbevoie (92)': '92400', 'Guyancourt (78)': '78280', 'Hennebont (56)': '56700', 'Ivry-sur-Seine (94)': '94200', 'Laval (53)': '53000', 'Les Pennes-Mirabeau (13)': '13170', 'Levallois-Perret (92)': '92300', 'Lezennes (59)': '59260', 'Limonest (69)': '69760', 'Massy (91)': '91300', 'Montrouge (92)': '92120', 'Narbonne (11)': '11100', 'Neuilly-sur-Seine (92)': '92200', 'Neuville-en-Ferrain (59)': '59960', 'Nevers (58)': '58000', 'Poissy (78)': '78300', 'Puteaux (92)': '92800', 'Roissy-en-France (95)': '95700', 'Roubaix (59)': '59100', 'Saint-Ouen-sur-Seine (93)': '93400', 'Sainte-Soulle (17)': '17220', 'Suresnes (92)': '92150', 'Tarascon (13)': '13150', 'Tomblaine (54)': '54510', 'Villieu-Loyes-Mollon (01)': '01800', 'Vincennes (94)': '94300', 'Vire Normandie (14)': '14500', 'Voiron (38)': '38500', 'Écully (69)': '69130', 'Monaco': '98000' };
+  const PERIODES = { an: 'YEAR', mois: 'MONTH', heure: 'HOUR' };
   const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const jobLD = j => {
     if (j.archivee || !j.vuLe) return [];
     const m = /^([^(]+?)\s*(?:\(([^)]+)\))?$/.exec(j.ville || ''), paren = m && m[2] ? norm(m[2]) : '';
-    const country = PAYS[paren] || 'FR', city = m && !/^si[eè]ge/i.test(m[1]) ? m[1].trim() : '';
+    const country = PAYS[paren] || PAYS[norm(j.ville)] || 'FR', city = m && !/^si[eè]ge/i.test(m[1]) ? m[1].trim() : '';
     const addr = { '@type': 'PostalAddress', addressCountry: country };
     if (city) addr.addressLocality = city;
     if (/^\d{2,3}$/.test(paren)) addr.addressRegion = paren;
+    const cp = j.codePostal || CODES_POSTAUX[j.ville] || '';
+    if (cp) addr.postalCode = cp;
+    if (j.rue) addr.streetAddress = j.rue;
     const f = j.fiche || {};
     const desc = [f.equipe ? `<p>${esc(f.equipe)}</p>` : '', list(f.missions).length ? `<p><strong>${tr('Missions', 'Missions')}</strong></p><ul>${list(f.missions).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
       list(f.profil).length ? `<p><strong>${tr('Profil recherché', 'Profile')}</strong></p><ul>${list(f.profil).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '',
@@ -366,6 +372,8 @@ function buildSite(SITE, RAW, opts) {
       employmentType: EMPLOI[j.contrat] || ['OTHER'], hiringOrganization: { '@type': 'Organization', name: /\(via /.test(j.entreprise) ? 'confidential' : j.entreprise }, jobLocation: { '@type': 'Place', address: addr }, directApply: false, url: U(j.path), inLanguage: INLANG };
     if (j.domaine) o.hiringOrganization.sameAs = 'https://www.' + j.domaine.replace(/^www\./, '');
     if (f.debut) o.jobStartDate = f.debut;
+    const r = j.remuneration;
+    if (r && r.min && PERIODES[r.par]) o.baseSalary = { '@type': 'MonetaryAmount', currency: 'EUR', value: Object.assign({ '@type': 'QuantitativeValue', unitText: PERIODES[r.par] }, r.max ? { minValue: r.min, maxValue: r.max } : { value: r.min }) };
     if (xpMin(j.xp)) o.experienceRequirements = { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: xpMin(j.xp) * 12 };
     return [o];
   };

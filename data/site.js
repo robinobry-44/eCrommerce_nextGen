@@ -230,7 +230,12 @@ window.SITE = {
     "Université Bordeaux Montaigne": "bordeaux-montaigne",
     "Wingify (ex AB Tasty)": "wingify",
     "ENCG Casablanca": "encg-casablanca",
-    "Simulateur de téléphone": "simulateur-telephone"
+    "Simulateur de téléphone": "simulateur-telephone",
+    "Corania": "corania",
+    "de Bussac Multimedia": "de-bussac",
+    "Ingeniance": "ingeniance",
+    "Personaliz": "personaliz",
+    "Automobile Club de l'Ouest": "automobile-club-ouest"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.

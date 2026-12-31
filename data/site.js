@@ -235,7 +235,11 @@ window.SITE = {
     "de Bussac Multimedia": "de-bussac",
     "Ingeniance": "ingeniance",
     "Personaliz": "personaliz",
-    "Automobile Club de l'Ouest": "automobile-club-ouest"
+    "Automobile Club de l'Ouest": "automobile-club-ouest",
+    "Maison Kome": "maison-kome",
+    "Yellow Korner": "yellow-korner",
+    "Teract": "teract",
+    "Snvintage": "snvintage"
   },
 
   // LOGOS : nom officiel (outil OU entreprise) → nom de domaine (logo récupéré automatiquement). Sinon : initiales.
